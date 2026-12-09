@@ -59,7 +59,7 @@ def page(filename, title, desc, body, current="", search=""):
 </main>
 <footer class="site-footer">
 <div class="wrap">
-<p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。</p>
+<p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。<br>特集の写真はイメージで、掲載店のものではありません。</p>
 <nav aria-label="フッターメニュー">
 <a href="about.html">このサイトについて</a>
 <a href="about.html#contact">店舗・動画投稿者の方へ：掲載の修正・削除依頼</a>
@@ -77,8 +77,17 @@ def load_features():
     return sorted(feats, key=lambda f: f["order"])
 
 
+def img(f, w):
+    return f"{f['image']}?w={w}&q=70&fm=jpg&fit=crop" if f.get("image") else ""
+
+
+def photo_style(f, w=1600):
+    return f' style="--photo:url({img(f, w)})"' if f.get("image") else ""
+
+
 def feature_card(f):
     return f"""<a class="card" href="{f['slug']}.html" data-kind="{f['kind']}" data-lv="{' '.join(str(n) for n in feat_levels(f))}">
+{f'<span class="thumb"{photo_style(f, 800)}></span>' if f.get("image") else ""}
 <div class="badges">{feat_badges(f)}</div>
 <span class="label">{e(f['area'])}</span>
 <span class="title">{e(f['title'])}</span>
@@ -180,7 +189,8 @@ def build_index(feats, soon):
             break
     dark_cards = "".join(feature_card(f) for f in feats[:3])
     dark_cards += "".join(soon_card(s) for s in soon[: max(0, 3 - len(feats))])
-    body = f"""<section class="band wash hero">
+    hero_f = next((f for f in feats if f["kind"] == "market" and f.get("image")), None)
+    body = f"""<section class="band wash hero photo-band"{photo_style(hero_f) if hero_f else ""}>
 <div class="wrap">
 <div class="hero-text">
 <p class="eyebrow">韓国グルメ上級編 ・ 2回目からの食べ歩き</p>
@@ -416,7 +426,7 @@ def build_feature(f):
 </article>"""
     toc = "".join(f'<li><a href="#{s["id"]}">{e(s["name"])}</a></li>' for s in f["shops"])
     info = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in f["info"])
-    body = f"""<section class="band wash tight">
+    body = f"""<section class="band wash tight photo-band"{photo_style(f)}>
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ {e(f['crumb'])}</p>
 <div class="badges">{feat_badges(f)}</div>
@@ -525,7 +535,7 @@ def build_shop(f, s):
     page(shop_file(s), f"{s['name']}（{s['name_ko']}）｜{f['title']}｜{SITE}", f"{s['name']}（{f['crumb']}）の見つけ方、メニューと価格、営業時間、注文のひと言。{s['headline']}。", body)
 
 
-def build_about():
+def build_about(feats=()):
     body = """<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ このサイトについて</p>
@@ -553,6 +563,9 @@ def build_about():
 <p>価格や営業時間は変わることがあります。来店前に最新の情報をご確認ください。</p>
 </section>
 <section>
+<h2>写真について</h2>
+<p>トップページと特集の写真は、素材サイト Unsplash のものです。雰囲気を伝えるためのイメージで、掲載している店や市場そのものの写真ではありません。</p>
+<ul>__CREDITS__</ul>
 <h2>動画について</h2>
 <p>店が登場する動画は、YouTubeの公式プレーヤーで埋め込んでいます。動画は各投稿者のもので、当サイトは投稿者と提携関係にありません。</p>
 </section>
@@ -567,6 +580,8 @@ def build_about():
 </section>
 </div>
 </section>"""
+    credits = "".join(f'<li>{e(f["title"])}：<a href="{f["image_page"]}" target="_blank" rel="noopener">{e(f["image_credit"])}</a>（Unsplash）</li>' for f in feats if f.get("image"))
+    body = body.replace("__CREDITS__", credits)
     page("about.html", f"このサイトについて｜{SITE}", "韓国レベルアップの方針、レベルの考え方、情報の調べ方、掲載の修正・削除依頼の窓口。", body, current="about.html")
 
 
@@ -580,5 +595,5 @@ if __name__ == "__main__":
         build_feature(f)
         for s in f["shops"]:
             build_shop(f, s)
-    build_about()
+    build_about(feats)
     print("built:", ", ".join(["index.html", "features.html", "about.html"] + [f["slug"] + ".html" for f in feats]))

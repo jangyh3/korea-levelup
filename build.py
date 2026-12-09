@@ -296,7 +296,7 @@ def compare_block(f):
 <thead><tr><th>店</th>{head}<th>レベル</th><th>価格の目安</th></tr></thead>
 <tbody>{rows}</tbody>
 </table></div>
-<p class="small">口コミ、動画の字幕、地図アプリの情報をもとにした目安です。辛さの感じ方には個人差があります。</p>
+<p class="small">口コミ、動画の字幕、地図アプリの情報をもとにした目安です。味の感じ方には個人差があります。</p>
 </div>
 </section>
 <script>

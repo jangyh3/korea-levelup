@@ -1,11 +1,5 @@
 [
  {
-  "kind": "market",
-  "level": 3,
-  "area": "ソウル ・ 江北区",
-  "title": "水踰市場"
- },
- {
   "kind": "bakery",
   "area": "パン・カフェ",
   "title": "パン特集"

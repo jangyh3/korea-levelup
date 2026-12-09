@@ -1,0 +1,8 @@
+[
+  {"kind": "market", "level": 3, "area": "ソウル ・ 西大門区", "title": "霊泉市場特集"},
+  {"kind": "market", "level": 3, "area": "ソウル ・ 江北区", "title": "水踰市場特集"},
+  {"kind": "market", "level": 2, "area": "ソウル ・ 麻浦区", "title": "望遠市場特集"},
+  {"kind": "dish", "area": "料理", "title": "トッポッキ特集"},
+  {"kind": "dish", "area": "料理", "title": "クッパ特集"},
+  {"kind": "bakery", "area": "パン・カフェ", "title": "パン特集"}
+]

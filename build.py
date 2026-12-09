@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""韓国レベルアップ: データ(data/*.json)からHTMLを作る。
+使い方: python3 build.py  → index.html / features.html / <特集>.html / about.html を書き出す。
+"""
+import json, html, pathlib
+
+ROOT = pathlib.Path(__file__).parent
+SITE = "韓国レベルアップ"
+TAGLINE = "韓国グルメ・市場ガイド"
+LEVELS = {1: "ガイドブックの定番", 2: "日本語の記事が出始めた場所", 3: "日本語の情報がほとんどない場所"}
+e = html.escape
+
+
+def lv(n):
+    return f'<span class="lv lv{n}">Lv.{n}</span>'
+
+
+def legend():
+    return '<div class="legend">' + "".join(f"<span>{lv(n)}{e(t)}</span>" for n, t in LEVELS.items()) + "</div>"
+
+
+def page(filename, title, desc, body, current="", search=""):
+    nav = [("features.html", "特集"), ("index.html#shops", "新着の店"), ("about.html", "このサイトについて")]
+    cur = ' aria-current="page"'
+    navhtml = "".join(f'<a href="{h}"{cur if h == current else ""}>{e(t)}</a>' for h, t in nav)
+    meta_search = f'\n<meta name="claude:search" content="{e(search)}">' if search else ""
+    doc = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>{meta_search}
+<meta name="description" content="{e(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html">{SITE}<small>{TAGLINE}</small></a>
+<nav class="nav" aria-label="メインメニュー">{navhtml}</nav>
+</div>
+</header>
+<main>
+{body}
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。</p>
+<nav aria-label="フッターメニュー">
+<a href="about.html">このサイトについて</a>
+<a href="about.html#contact">店舗・動画投稿者の方へ：掲載の修正・削除依頼</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
+"""
+    (ROOT / filename).write_text(doc, encoding="utf-8")
+
+
+def load_features():
+    feats = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data").glob("*.json"))]
+    return sorted(feats, key=lambda f: f["order"])
+
+
+def feature_card(f):
+    return f"""<a class="card" href="{f['slug']}.html" data-kind="{f['kind']}" data-lv="{f['level']}">
+{lv(f['level'])}
+<span class="label">{e(f['area'])}</span>
+<span class="title">{e(f['title'])}</span>
+<span class="meta">掲載店 {len(f['shops'])}軒 ・ 確認日 {e(f['checked'])}</span>
+<span class="more">特集を読む →</span>
+</a>"""
+
+
+def soon_card(s):
+    badge = lv(s["level"]) if s.get("level") else '<span class="tag">準備中</span>'
+    lvattr = f' data-lv="{s["level"]}"' if s.get("level") else ""
+    return f"""<div class="card soon" data-kind="{s['kind']}"{lvattr}>
+{badge}
+<span class="label">{e(s['area'])}</span>
+<span class="title">{e(s['title'])}</span>
+<span class="meta">準備中</span>
+</div>"""
+
+
+def build_index(feats, soon):
+    top = feats[0]
+    shops = []
+    for f in feats:
+        for s in f["shops"]:
+            shops.append(f"""<a class="card" href="{f['slug']}.html#{s['id']}">
+<span class="tag">{e(s['genre'])}</span>
+<span class="title">{e(s['name'])}</span>
+<span class="meta">{e(s['headline'])}</span>
+<span class="meta">{e(f['title'])} ・ {e(f['area'])}</span>
+</a>""")
+    dark_cards = "".join(feature_card(f) for f in feats[:3])
+    dark_cards += "".join(soon_card(s) for s in soon[: max(0, 3 - len(feats))])
+    body = f"""<section class="band wash hero">
+<div class="wrap">
+<div class="hero-text">
+<p class="eyebrow">韓国グルメ上級編 ・ 2回目からの食べ歩き</p>
+<h1>観光客から現地人に<br>レベルアップな件。</h1>
+<p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
+</div>
+<a class="hero-card" href="{top['slug']}.html">
+<div class="badges"><span class="tag dark-tag">いまの特集</span>{lv(top['level'])}</div>
+<span class="title">{e(top['title'])}</span>
+<span class="desc">{e(top['summary'])}</span>
+<span class="more">特集を読む →</span>
+</a>
+</div>
+</section>
+
+<section class="band dark" id="features">
+<div class="wrap stack">
+<div class="section-head">
+<h2>特集</h2>
+<p>市場ごと、料理ごとに店をまとめています。レベルが上がるほど、日本語の情報が少ない場所です。</p>
+{legend()}
+</div>
+<div class="cards">{dark_cards}</div>
+<a class="text-link" href="features.html">すべての特集を見る →</a>
+</div>
+</section>
+
+<section class="band" id="shops">
+<div class="wrap stack">
+<div class="section-head">
+<h2>新着の店</h2>
+<p>特集に載せた店です。店名を選ぶと、特集の中のその店の紹介に移動します。</p>
+</div>
+<div class="cards">{''.join(shops)}</div>
+</div>
+</section>"""
+    page(
+        "index.html",
+        f"{SITE}｜地元民が通う韓国グルメ・市場ガイド",
+        "韓国旅行2回目からの食べ歩きガイド。市場の中の一軒や地元で通われる店を、見つけ方・メニュー・営業時間と一緒に特集で紹介します。",
+        body,
+        search="韓国レベルアップは、韓国旅行に慣れた人向けの日本語グルメガイドのサイトです。市場ごと・料理ごとの特集から店を選び、見つけ方、メニューと価格、営業時間、その店が登場する動画を確認できます。白地に濃紺の文字と青いアクセントの、文字中心の旅行メディア風のページです。",
+    )
+
+
+def build_features(feats, soon):
+    def group(title, sub, kind, wash=False):
+        live = [f for f in feats if f["kind"] == kind]
+        wait = [s for s in soon if s["kind"] == kind]
+        if not live and not wait:
+            return ""
+        rows = ""
+        if kind == "market":
+            for n in (3, 2, 1):
+                cs = [feature_card(f) for f in live if f["level"] == n] + [soon_card(s) for s in wait if s.get("level") == n]
+                if cs:
+                    rows += f'<div class="stack" style="gap:16px" data-row-lv="{n}"><h3 class="group-label">Lv.{n} ・ {LEVELS[n]}</h3><div class="cards">{"".join(cs)}</div></div>'
+        else:
+            rows = '<div class="cards">' + "".join([feature_card(f) for f in live] + [soon_card(s) for s in wait]) + "</div>"
+        return f"""<section class="band{' wash' if wash else ''}" data-group="{kind}">
+<div class="wrap stack">
+<div class="section-head"><h2>{e(title)}</h2><p>{e(sub)}</p></div>
+{rows}
+</div>
+</section>"""
+
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 特集</p>
+<h1 class="page-title">特集一覧</h1>
+<p class="lead">市場ごと、料理ごとに、地元で通われている店をまとめています。テーマか、挑戦したいレベルから選んでください。</p>
+<div class="filters" role="group" aria-label="特集の絞り込み">
+<button type="button" data-filter="all" aria-pressed="true">すべて</button>
+<button type="button" data-filter="kind:market" aria-pressed="false">市場</button>
+<button type="button" data-filter="kind:dish" aria-pressed="false">料理</button>
+<button type="button" data-filter="kind:bakery" aria-pressed="false">パン・カフェ</button>
+<button type="button" data-filter="lv:1" aria-pressed="false">Lv.1</button>
+<button type="button" data-filter="lv:2" aria-pressed="false">Lv.2</button>
+<button type="button" data-filter="lv:3" aria-pressed="false">Lv.3</button>
+</div>
+{legend()}
+</div>
+</section>
+{group('市場から選ぶ', '市場ひとつにつき特集ひとつ。中の店を一軒ずつ紹介します。', 'market')}
+{group('料理から選ぶ', 'ひとつの料理を、店ごとの違いで食べ比べる特集です。', 'dish', True)}
+{group('パン・カフェから選ぶ', 'パン屋やカフェをテーマ別にまとめた特集です。', 'bakery')}
+<script>
+(function () {{
+  var buttons = document.querySelectorAll('.filters button');
+  function apply(filter) {{
+    var parts = filter.split(':');
+    document.querySelectorAll('.card[data-kind]').forEach(function (c) {{
+      var show = filter === 'all' || (parts[0] === 'kind' && c.dataset.kind === parts[1]) || (parts[0] === 'lv' && c.dataset.lv === parts[1]);
+      c.hidden = !show;
+    }});
+    document.querySelectorAll('[data-row-lv]').forEach(function (r) {{ r.hidden = !r.querySelector('.card:not([hidden])'); }});
+    document.querySelectorAll('[data-group]').forEach(function (g) {{ g.hidden = !g.querySelector('.card:not([hidden])'); }});
+  }}
+  buttons.forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      buttons.forEach(function (x) {{ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }});
+      apply(b.dataset.filter);
+    }});
+  }});
+}})();
+</script>"""
+    page("features.html", f"特集一覧｜{SITE}", "韓国の市場・料理・パンの特集一覧。日本語の情報の少なさを3段階のレベルで表示しています。", body, current="features.html")
+
+
+def build_feature(f):
+    shops = ""
+    for i, s in enumerate(f["shops"], 1):
+        v = s.get("video")
+        video = ""
+        if v:
+            video = f"""<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{e(s['name'])}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（{e(v['published'])}公開）</strong>
+<span>チャンネル：{e(v['channel'])}</span>
+<a href="https://www.youtube.com/watch?v={v['id']}" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>"""
+        chips = "".join(f'<span class="chip{" warn" if c.get("warn") else ""}">{e(c["text"])}</span>' for c in s.get("chips", []))
+        shops += f"""<article class="shop" id="{s['id']}">
+<div class="shop-no">{i:02d}</div>
+<div class="shop-body">
+<span class="shop-genre">{e(s['genre'])}</span>
+<h3>{e(s['name'])}<span lang="ko">{e(s['name_ko'])}</span></h3>
+<p class="shop-desc">{e(s['desc'])}</p>
+{video}
+<dl class="facts">
+<dt>見つけ方</dt><dd>{e(s['find'])}</dd>
+<dt>メニュー</dt><dd>{e(s['menu'])}</dd>
+<dt>営業</dt><dd>{e(s['hours'])}</dd>
+</dl>
+<div class="chips">{chips}</div>
+</div>
+</article>"""
+    toc = "".join(f'<li><a href="#{s["id"]}">{e(s["name"])}</a></li>' for s in f["shops"])
+    info = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in f["info"])
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ {e(f['crumb'])}</p>
+{lv(f['level'])}
+<h1 class="page-title">{e(f['title'])}</h1>
+<p class="lead">{e(f['lead'])}</p>
+<p class="note">情報確認日 {e(f['checked'])}（{e(f['checked_note'])}）</p>
+</div>
+</section>
+<section class="band" style="padding-top:48px">
+<div class="wrap layout">
+<div class="main-col">
+<h2 style="font-weight:900;font-size:24px;margin-bottom:8px">{e(f['list_heading'])}</h2>
+{shops}
+</div>
+<aside class="side-col">
+<h2>この特集の店</h2>
+<ol>{toc}</ol>
+<h2 style="margin-top:8px">{e(f['info_heading'])}</h2>
+<dl>{info}</dl>
+</aside>
+</div>
+</section>"""
+    page(f"{f['slug']}.html", f"{f['title']}｜{SITE}", f["summary"], body)
+
+
+def build_about():
+    body = """<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ このサイトについて</p>
+<h1 class="page-title">このサイトについて</h1>
+</div>
+</section>
+<section class="band" style="padding-top:48px">
+<div class="wrap prose">
+<section>
+<h2>どんなサイトか</h2>
+<p>韓国旅行に慣れてきた人のための、食べ歩きガイドです。ガイドブックに載りにくい、市場の中の一軒や地元で通われている店を、テーマごとの特集で紹介します。</p>
+</section>
+<section>
+<h2>レベルについて</h2>
+<p>特集には、日本語の情報の少なさを目安にしたレベルを付けています。</p>
+<ul>
+<li>Lv.1：ガイドブックの定番</li>
+<li>Lv.2：日本語の記事が出始めた場所</li>
+<li>Lv.3：日本語の情報がほとんどない場所</li>
+</ul>
+</section>
+<section>
+<h2>情報の調べ方</h2>
+<p>店の情報は、韓国語の記事、韓国の地図アプリの掲載内容、公開されている動画をもとに運営者が調べ、自分の言葉でまとめています。各特集に情報確認日を表示しています。現地で確認できていない店には「現地未確認」と表示しています。</p>
+<p>価格や営業時間は変わることがあります。来店前に最新の情報をご確認ください。</p>
+</section>
+<section>
+<h2>動画について</h2>
+<p>店が登場する動画は、YouTubeの公式プレーヤーで埋め込んでいます。動画は各投稿者のもので、当サイトは投稿者と提携関係にありません。</p>
+</section>
+<section id="contact">
+<h2>掲載の修正・削除依頼</h2>
+<p>店舗や動画投稿者の方で、掲載内容の修正や削除をご希望の場合は、下記までご連絡ください。確認のうえ対応します。</p>
+<p>連絡先：<span class="todo">[連絡先メールアドレス]</span></p>
+</section>
+<section>
+<h2>運営者</h2>
+<p><span class="todo">[運営者名]</span></p>
+</section>
+</div>
+</section>"""
+    page("about.html", f"このサイトについて｜{SITE}", "韓国レベルアップの方針、レベルの考え方、情報の調べ方、掲載の修正・削除依頼の窓口。", body, current="about.html")
+
+
+if __name__ == "__main__":
+    feats = load_features()
+    soon = json.loads((ROOT / "coming-soon.json").read_text(encoding="utf-8"))
+    build_index(feats, soon)
+    build_features(feats, soon)
+    for f in feats:
+        build_feature(f)
+    build_about()
+    print("built:", ", ".join(["index.html", "features.html", "about.html"] + [f["slug"] + ".html" for f in feats]))

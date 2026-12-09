@@ -201,7 +201,9 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .shop-genre .lv { margin-right: 6px; }
 
 /* 写真 */
-.photo-band { background-image: linear-gradient(90deg, rgba(243,245,249,.96) 0%, rgba(243,245,249,.92) 45%, rgba(243,245,249,.55) 100%), var(--photo); background-size: cover; background-position: center; }
-@media (max-width: 760px) { .photo-band { background-image: linear-gradient(rgba(243,245,249,.9), rgba(243,245,249,.9)), var(--photo); } }
+.band.photo-band { background-image: linear-gradient(90deg, rgba(243,245,249,.96) 0%, rgba(243,245,249,.92) 45%, rgba(243,245,249,.55) 100%), var(--photo); background-size: cover; background-position: center; }
+@media (max-width: 760px) { .band.photo-band { background-image: linear-gradient(rgba(243,245,249,.9), rgba(243,245,249,.9)), var(--photo); } }
 .card .thumb { display: block; height: 140px; margin: -24px -24px 8px; border-radius: 13px 13px 0 0; background: var(--wash) var(--photo) center / cover no-repeat; }
 .dark .card .thumb { background-color: #23262d; }
+.hero-dot::before { box-shadow: 0 0 0 2px #fff; }
+.hero-dot:not(.on)::before { background: #8b93a3; }

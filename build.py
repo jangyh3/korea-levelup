@@ -82,7 +82,8 @@ def load_features():
 
 
 def img(f, w):
-    return f"{f['image']}?w={w}&q=70&fm=jpg&fit=crop" if f.get("image") else ""
+    u = f.get("image", "")
+    return f"{u}?w={w}&q=70&fm=jpg&fit=crop" if u.startswith("http") else u
 
 
 def photo_style(f, w=1600):

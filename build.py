@@ -133,6 +133,41 @@ def build_shops(feats):
     page("shops.html", f"すべての店｜{SITE}", f"韓国レベルアップに掲載している{total}軒の一覧。特集ごとに店を探せます。", body)
 
 
+def hero_slider(feats):
+    order = sorted(feats, key=lambda f: f["order"], reverse=True)
+    n = len(order)
+    slides = "".join(f"""<a class="hero-card" href="{f['slug']}.html" aria-label="{e(f['title'])}（{i}／{n}）">
+<div class="badges"><span class="tag dark-tag">特集 {i}／{n}</span>{feat_badges(f)}</div>
+<span class="title">{e(f['title'])}</span>
+<span class="desc">{e(f['summary'])}</span>
+<span class="more">特集を読む →</span>
+</a>""" for i, f in enumerate(order, 1))
+    dots = "".join(f'<button type="button" class="hero-dot" aria-label="{e(f["title"])}を表示"></button>' for f in order)
+    return f"""<div class="hero-slider">
+<div class="hero-track" tabindex="0" aria-label="特集のスライド">{slides}</div>
+<div class="hero-nav">
+<button type="button" class="hero-arrow" data-dir="-1" aria-label="前の特集">←</button>
+<div class="hero-dots">{dots}</div>
+<button type="button" class="hero-arrow" data-dir="1" aria-label="次の特集">→</button>
+</div>
+</div>
+<script>
+(function(){{
+var t=document.querySelector('.hero-track');if(!t)return;
+var dots=[].slice.call(document.querySelectorAll('.hero-dot')),n=dots.length,stop=false;
+function cur(){{return Math.round(t.scrollLeft/t.clientWidth);}}
+function go(i){{i=(i+n)%n;t.scrollTo({{left:i*t.clientWidth,behavior:'smooth'}});}}
+function mark(){{var c=cur();dots.forEach(function(d,i){{d.classList.toggle('on',i===c);}});}}
+dots.forEach(function(d,i){{d.addEventListener('click',function(){{stop=true;go(i);}});}});
+[].forEach.call(document.querySelectorAll('.hero-arrow'),function(b){{b.addEventListener('click',function(){{stop=true;go(cur()+Number(b.dataset.dir));}});}});
+t.addEventListener('scroll',mark,{{passive:true}});
+['pointerdown','touchstart','focusin','mouseenter'].forEach(function(ev){{t.addEventListener(ev,function(){{stop=true;}},{{passive:true}});}});
+mark();
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){{setInterval(function(){{if(!stop&&!document.hidden)go(cur()+1);}},5000);}}
+}})();
+</script>"""
+
+
 def build_index(feats, soon):
     top = feats[0]
     # 新着の店：追加日の新しい順に6軒、1つの特集から最大2軒
@@ -155,12 +190,7 @@ def build_index(feats, soon):
 <h1>観光客から現地人に<br>レベルアップな件。</h1>
 <p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
 </div>
-<a class="hero-card" href="{top['slug']}.html">
-<div class="badges"><span class="tag dark-tag">いまの特集</span>{feat_badges(top)}</div>
-<span class="title">{e(top['title'])}</span>
-<span class="desc">{e(top['summary'])}</span>
-<span class="more">特集を読む →</span>
-</a>
+{hero_slider(feats)}
 </div>
 </section>
 

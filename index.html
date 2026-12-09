@@ -25,12 +25,44 @@
 <h1>観光客から現地人に<br>レベルアップな件。</h1>
 <p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
 </div>
-<a class="hero-card" href="geumnam.html">
-<div class="badges"><span class="tag dark-tag">いまの特集</span><span class="lv lv3">Lv.3</span></div>
+<div class="hero-slider">
+<div class="hero-track" tabindex="0" aria-label="特集のスライド"><a class="hero-card" href="gukbap.html" aria-label="クッパ特集（1／3）">
+<div class="badges"><span class="tag dark-tag">特集 1／3</span><span class="lv lv2">Lv.2</span><span class="lv lv3">Lv.3</span></div>
+<span class="title">クッパ特集</span>
+<span class="desc">ソウルのクッパ8軒を、具の種類・スープの色・朝から開いているかで比べます。</span>
+<span class="more">特集を読む →</span>
+</a><a class="hero-card" href="tteokbokki.html" aria-label="トッポッキ特集（2／3）">
+<div class="badges"><span class="tag dark-tag">特集 2／3</span><span class="lv lv1">Lv.1</span><span class="lv lv2">Lv.2</span><span class="lv lv3">Lv.3</span></div>
+<span class="title">トッポッキ特集</span>
+<span class="desc">ソウルのトッポッキ10軒を、辛さ・餅の種類・ソースの濃さ・食べ方の型で比べます。</span>
+<span class="more">特集を読む →</span>
+</a><a class="hero-card" href="geumnam.html" aria-label="金南市場特集（3／3）">
+<div class="badges"><span class="tag dark-tag">特集 3／3</span><span class="lv lv3">Lv.3</span></div>
 <span class="title">金南市場特集</span>
 <span class="desc">ソウル・城東区の地元の市場。日本語の情報がほとんどない、冷麺、ポッサム、ホルモンの老舗を一軒ずつ案内します。</span>
 <span class="more">特集を読む →</span>
-</a>
+</a></div>
+<div class="hero-nav">
+<button type="button" class="hero-arrow" data-dir="-1" aria-label="前の特集">←</button>
+<div class="hero-dots"><button type="button" class="hero-dot" aria-label="クッパ特集を表示"></button><button type="button" class="hero-dot" aria-label="トッポッキ特集を表示"></button><button type="button" class="hero-dot" aria-label="金南市場特集を表示"></button></div>
+<button type="button" class="hero-arrow" data-dir="1" aria-label="次の特集">→</button>
+</div>
+</div>
+<script>
+(function(){
+var t=document.querySelector('.hero-track');if(!t)return;
+var dots=[].slice.call(document.querySelectorAll('.hero-dot')),n=dots.length,stop=false;
+function cur(){return Math.round(t.scrollLeft/t.clientWidth);}
+function go(i){i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});}
+function mark(){var c=cur();dots.forEach(function(d,i){d.classList.toggle('on',i===c);});}
+dots.forEach(function(d,i){d.addEventListener('click',function(){stop=true;go(i);});});
+[].forEach.call(document.querySelectorAll('.hero-arrow'),function(b){b.addEventListener('click',function(){stop=true;go(cur()+Number(b.dataset.dir));});});
+t.addEventListener('scroll',mark,{passive:true});
+['pointerdown','touchstart','focusin','mouseenter'].forEach(function(ev){t.addEventListener(ev,function(){stop=true;},{passive:true});});
+mark();
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(function(){if(!stop&&!document.hidden)go(cur()+1);},5000);}
+})();
+</script>
 </div>
 </section>
 

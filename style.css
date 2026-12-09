@@ -91,7 +91,17 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .hero h1 { font-weight: 900; font-size: 52px; line-height: 1.25; }
 @media (max-width: 600px) { .hero h1 { font-size: 34px; } }
 .hero-text p.lead { font-size: 17px; max-width: 540px; }
-.hero-card { flex: 1 1 360px; min-width: 0; background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; color: var(--ink); text-decoration: none; }
+.hero-slider { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.hero-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; }
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.hero-dots { display: flex; gap: 4px; }
+.hero-dot { width: 28px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hero-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.hero-dot.on::before { background: var(--accent); }
+.hero-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font-size: 16px; cursor: pointer; }
+.hero-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.hero-card { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; min-width: 0; background: #fff; border: 1px solid var(--line-strong); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; color: var(--ink); text-decoration: none; }
 .hero-card:hover { border-color: var(--accent); color: var(--ink); }
 .hero-card .title { font-weight: 900; font-size: 32px; line-height: 1.35; }
 .hero-card .desc { font-size: 15px; line-height: 1.8; color: var(--sub); }

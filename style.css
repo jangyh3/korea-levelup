@@ -173,3 +173,5 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
   .phrases td:first-child { white-space: normal; font-size: 16px; }
   .phrases td:nth-child(2) { font-size: 13px; color: var(--mute); }
 }
+.video-info span { line-height: 1.6; }
+.plain-list li { font-size: 14px; line-height: 1.7; color: var(--sub); margin-bottom: 6px; }

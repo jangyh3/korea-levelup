@@ -47,17 +47,21 @@
         {
           "id": "IXI9t8dZG-Y",
           "channel": "tzuyang",
-          "published": "2022年6月"
+          "published": "2022年6月",
+          "ate": "冷麺（水）、ビビン冷麺、辛い冷麺、蒸し餃子、餅のスープ"
         },
         {
           "id": "B3FqooRZZMc",
           "channel": "홍석천이원일",
-          "published": "2024年10月"
+          "published": "2024年10月",
+          "ate": "辛いビビン冷麺、蒸し餃子",
+          "start": 215
         },
         {
           "id": "I_nu6_bb0qk",
           "channel": "새깡구리",
-          "published": "2025年6月"
+          "published": "2025年6月",
+          "ate": "辛い水冷麺、ゆで肉のセット"
         }
       ],
       "map_url": "https://map.kakao.com/?q=%EA%B3%A8%EB%AA%A9%EB%83%89%EB%A9%B4%20%EA%B8%88%ED%98%B8%EB%8F%99",
@@ -104,7 +108,9 @@
         {
           "id": "eAthN_8rmc4",
           "channel": "마이천 MY1000",
-          "published": "2023年8月"
+          "published": "2023年8月",
+          "ate": "水冷麺、ビビン冷麺",
+          "start": 320
         }
       ],
       "map_url": "https://place.map.kakao.com/9036639",
@@ -151,12 +157,15 @@
         {
           "id": "B3FqooRZZMc",
           "channel": "홍석천이원일",
-          "published": "2024年10月"
+          "published": "2024年10月",
+          "ate": "カルグクス、カルジェビ、ポッサム",
+          "start": 981
         },
         {
           "id": "2VG2WBHmhhs",
           "channel": "슈앤코",
-          "published": "2024年3月"
+          "published": "2024年3月",
+          "ate": "牡蠣入りのポッサム"
         }
       ],
       "map_url": "https://place.map.kakao.com/323486428",

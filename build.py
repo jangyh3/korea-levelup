@@ -209,13 +209,24 @@ def build_features(feats, soon):
     page("features.html", f"特集一覧｜{SITE}", "韓国の市場・料理・パンの特集一覧。日本語の情報の少なさを3段階のレベルで表示しています。", body, current="features.html")
 
 
+def mmss(sec):
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
 def video_block(name, v, small=False):
+    start = v.get("start")
+    embed = f"https://www.youtube-nocookie.com/embed/{v['id']}" + (f"?start={start}" if start else "")
+    watch = f"https://www.youtube.com/watch?v={v['id']}" + (f"&t={start}s" if start else "")
+    ate = f"<span>食べていたもの：{e(v['ate'])}</span>" if v.get("ate") else ""
+    when = f"<span>この店の登場は {mmss(start)} ごろから</span>" if start else ""
     return f"""<div class="video">
-<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{e(name)}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-frame"><iframe src="{embed}" title="{e(name)}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <div class="video-info">
 <strong>この店が登場する動画（{e(v['published'])}公開）</strong>
 <span>チャンネル：{e(v['channel'])}</span>
-<a href="https://www.youtube.com/watch?v={v['id']}" rel="noopener">YouTubeで見る →</a>
+{ate}
+{when}
+<a href="{watch}" rel="noopener">YouTubeで見る →</a>
 </div>
 </div>"""
 
@@ -282,10 +293,13 @@ def build_shop(f, s):
     main, rest = s["videos"][0], s["videos"][1:]
     more = ""
     if rest:
-        items = "".join(
-            f'<li><a href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener">{e(v["channel"])}（{e(v["published"])}公開）</a></li>'
-            for v in rest
-        )
+        items = ""
+        for v in rest:
+            start = v.get("start")
+            url = f"https://www.youtube.com/watch?v={v['id']}" + (f"&t={start}s" if start else "")
+            ate = f" ／ 食べていたもの：{e(v['ate'])}" if v.get("ate") else ""
+            when = f" ／ 登場は {mmss(start)} ごろから" if start else ""
+            items += f'<li><a href="{url}" rel="noopener">{e(v["channel"])}（{e(v["published"])}公開）</a>{ate}{when}</li>'
         more = f'<p class="small" style="margin-top:8px">ほかにこの店が登場する動画</p><ul class="plain-list">{items}</ul>'
     phrases = "".join(
         f'<tr><td lang="ko">{e(p["ko"])}</td><td>{e(p["read"])}</td><td>{e(p["ja"])}</td></tr>' for p in s.get("phrases", [])
@@ -326,6 +340,7 @@ def build_shop(f, s):
 <h2>この店が登場する動画</h2>
 {video_block(s['name'], main)}
 {more}
+<p class="small">食べていたものと登場時間は、動画の字幕やタイトルから確認できた範囲で載せています。</p>
 </section>
 <section class="shop-section">
 <h2>メニューと価格</h2>

@@ -226,7 +226,7 @@ def video_block(name, v, small=False):
 <span>チャンネル：{e(v['channel'])}</span>
 {ate}
 {when}
-<a href="{watch}" rel="noopener">YouTubeで見る →</a>
+<a href="{watch}" target="_blank" rel="noopener">YouTubeで見る →</a>
 </div>
 </div>"""
 
@@ -299,7 +299,7 @@ def build_shop(f, s):
             url = f"https://www.youtube.com/watch?v={v['id']}" + (f"&t={start}s" if start else "")
             ate = f" ／ 食べていたもの：{e(v['ate'])}" if v.get("ate") else ""
             when = f" ／ 登場は {mmss(start)} ごろから" if start else ""
-            items += f'<li><a href="{url}" rel="noopener">{e(v["channel"])}（{e(v["published"])}公開）</a>{ate}{when}</li>'
+            items += f'<li><a href="{url}" target="_blank" rel="noopener">{e(v["channel"])}（{e(v["published"])}公開）</a>{ate}{when}</li>'
         more = f'<p class="small" style="margin-top:8px">ほかにこの店が登場する動画</p><ul class="plain-list">{items}</ul>'
     phrases = "".join(
         f'<tr><td lang="ko">{e(p["ko"])}</td><td>{e(p["read"])}</td><td>{e(p["ja"])}</td></tr>' for p in s.get("phrases", [])
@@ -355,7 +355,7 @@ def build_shop(f, s):
 <dt>営業</dt><dd>{e(s['hours'])}</dd>
 <dt>エリア</dt><dd>{e(f['area'])}（{e(f['crumb'])}）</dd>
 </dl>
-<a class="button" href="{e(s['map_url'])}" rel="noopener">韓国の地図アプリで開く</a>
+<a class="button" href="{e(s['map_url'])}" target="_blank" rel="noopener">韓国の地図アプリで開く</a>
 <p class="small">情報確認日 {e(f['checked'])}（{e(f['checked_note'])}）。来店前に最新の営業状況をご確認ください。</p>
 </aside>
 </div>

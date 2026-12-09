@@ -569,7 +569,7 @@ def build_about(feats=()):
 </section>
 <section>
 <h2>写真について</h2>
-<p>トップページと特集の写真は、素材サイト Unsplash のものです。雰囲気を伝えるためのイメージで、掲載している店や市場そのものの写真ではありません。</p>
+<p>トップページと特集の写真は、素材サイト（Unsplash、Pixabay）のものです。雰囲気を伝えるためのイメージで、掲載している店や市場そのものの写真ではありません。</p>
 <ul>__CREDITS__</ul>
 <h2>動画について</h2>
 <p>店が登場する動画は、YouTubeの公式プレーヤーで埋め込んでいます。動画は各投稿者のもので、当サイトは投稿者と提携関係にありません。</p>
@@ -585,7 +585,12 @@ def build_about(feats=()):
 </section>
 </div>
 </section>"""
-    credits = "".join(f'<li>{e(f["title"])}：<a href="{f["image_page"]}" target="_blank" rel="noopener">{e(f["image_credit"])}</a>（Unsplash）</li>' for f in feats if f.get("image"))
+    def credit(f):
+        name = e(f["image_credit"])
+        if f.get("image_page"):
+            name = f'<a href="{f["image_page"]}" target="_blank" rel="noopener">{name}</a>'
+        return f'<li>{e(f["title"])}：{name}（{e(f.get("image_source", "Unsplash"))}）</li>'
+    credits = "".join(credit(f) for f in feats if f.get("image"))
     body = body.replace("__CREDITS__", credits)
     page("about.html", f"このサイトについて｜{SITE}", "韓国レベルアップの方針、レベルの考え方、情報の調べ方、掲載の修正・削除依頼の窓口。", body, current="about.html")
 

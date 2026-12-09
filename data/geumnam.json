@@ -5,7 +5,7 @@
  "level": 3,
  "area": "ソウル ・ 城東区",
  "crumb": "金南市場",
- "title": "金南市場特集",
+ "title": "金南市場",
  "summary": "ソウル・城東区の地元の市場。日本語の情報がほとんどない、冷麺、ポッサム、ホルモンの老舗を一軒ずつ案内します。",
  "lead": "ソウル・城東区の金湖洞にある地元の市場。冷麺、ポッサム、ホルモンの老舗が集まります。最寄りは地下鉄3号線の金湖駅です。人気YouTuberの動画にも登場する店を、見つけ方と一緒に一軒ずつ案内します。",
  "checked": "2026年12月9日",
@@ -224,5 +224,7 @@
  ],
  "image": "img/market.jpg",
  "image_credit": "clement",
- "image_page": "https://unsplash.com/photos/vYkAO3kryzM"
+ "image_page": "https://unsplash.com/photos/vYkAO3kryzM",
+ "station": "3号線 金湖駅",
+ "known_for": "冷麺、ポッサム、ホルモン"
 }

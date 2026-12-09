@@ -90,14 +90,71 @@ def photo_style(f, w=1600):
     return f' style="--photo:url({img(f, w)})"' if f.get("image") else ""
 
 
+def market_hub(feats):
+    ms = [f for f in feats if f["kind"] == "market"]
+    if not ms:
+        return None
+    first = next((m for m in ms if m.get("image")), ms[0])
+    return {
+        "hub": True, "slug": "markets", "kind": "market", "order": max(m["order"] for m in ms),
+        "area": "ソウル ・ 市場", "title": "市場特集",
+        "summary": f"ソウルの地元の市場を、市場ごとのページで案内します。いまは{len(ms)}か所。中の店を一軒ずつ、見つけ方と一緒に紹介します。",
+        "meta": f"市場 {len(ms)}か所 ・ 掲載店 {sum(len(m['shops']) for m in ms)}軒",
+        "checked": max(m["checked"] for m in ms),
+        "shops": [{**x, "level": m["level"]} for m in ms for x in m["shops"]],
+        "image": first.get("image"), "markets": ms,
+    }
+
+
+def top_features(feats):
+    hub = market_hub(feats)
+    rest = [f for f in feats if f["kind"] != "market"]
+    return sorted(([hub] if hub else []) + rest, key=lambda f: f["order"])
+
+
+def build_markets(feats, soon):
+    hub = market_hub(feats)
+    if not hub:
+        return
+    ms = sorted(hub["markets"], key=lambda m: m["order"], reverse=True)
+    wait = [x for x in soon if x["kind"] == "market"]
+    rows = "".join(f"""<tr><th scope="row"><a href="{m['slug']}.html">{e(m['title'])}</a></th><td>{e(m['area'].split('・')[-1].strip())}</td><td>{e(m.get('station', ''))}</td><td>{e(m.get('known_for', ''))}</td><td>{lv(m['level'])}</td><td>{len(m['shops'])}軒</td></tr>""" for m in ms)
+    cards = "".join(feature_card(m) for m in ms) + "".join(soon_card(x) for x in wait)
+    body = f"""<section class="band wash tight photo-band"{photo_style(hub)}>
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 市場特集</p>
+<div class="badges">{feat_badges(hub)}</div>
+<h1 class="page-title">市場特集</h1>
+<p class="lead">ソウルには、観光客がほとんど来ない地元の市場がたくさんあります。市場ごとにページを分けて、中の店を一軒ずつ、見つけ方から注文のしかたまで案内します。韓国のYouTuberの動画に登場する店を中心に選んでいます。</p>
+{legend()}
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>市場を比べる</h2><p>場所と名物から、行く市場を選べます。</p></div>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th>市場</th><th>エリア</th><th>最寄り駅</th><th>名物</th><th>レベル</th><th>掲載店</th></tr></thead>
+<tbody>{rows}</tbody>
+</table></div>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>市場ごとのページ</h2><p>市場を選ぶと、中の店の一覧に移動します。準備中の市場も載せています。</p></div>
+<div class="cards">{cards}</div>
+</div>
+</section>"""
+    page("markets.html", f"市場特集｜{SITE}", "ソウルの地元の市場を、市場ごとのページで案内する特集。場所・最寄り駅・名物・レベルで比べられます。", body, current="features.html")
+
+
 def feature_card(f):
     return f"""<a class="card" href="{f['slug']}.html" data-kind="{f['kind']}" data-lv="{' '.join(str(n) for n in feat_levels(f))}">
 {f'<span class="thumb"{photo_style(f, 800)}></span>' if f.get("image") else ""}
 <div class="badges">{feat_badges(f)}</div>
 <span class="label">{e(f['area'])}</span>
 <span class="title">{e(f['title'])}</span>
-<span class="meta">掲載店 {len(f['shops'])}軒 ・ 確認日 {e(f['checked'])}</span>
-<span class="more">特集を読む →</span>
+<span class="meta">{e(f['meta']) if f.get('meta') else f"掲載店 {len(f['shops'])}軒 ・ 確認日 {e(f['checked'])}"}</span>
+<span class="more">{'市場を見る' if f['kind'] == 'market' and not f.get('hub') else '特集を読む'} →</span>
 </a>"""
 
 
@@ -192,9 +249,10 @@ def build_index(feats, soon):
         shops.append(shop_card(f, s))
         if len(shops) >= NEW_MAX:
             break
-    dark_cards = "".join(feature_card(f) for f in feats[:3])
-    dark_cards += "".join(soon_card(s) for s in soon[: max(0, 3 - len(feats))])
-    hero_f = next((f for f in feats if f["kind"] == "market" and f.get("image")), None)
+    tops = sorted(top_features(feats), key=lambda f: f["order"], reverse=True)
+    dark_cards = "".join(feature_card(f) for f in tops[:3])
+    dark_cards += "".join(soon_card(s) for s in [x for x in soon if x["kind"] != "market"][: max(0, 3 - len(tops))])
+    hero_f = market_hub(feats)
     body = f"""<section class="band wash hero photo-band"{photo_style(hero_f) if hero_f else ""}>
 <div class="wrap">
 <div class="hero-text">
@@ -202,7 +260,7 @@ def build_index(feats, soon):
 <h1>観光客から現地人に<br>レベルアップな件。</h1>
 <p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
 </div>
-{hero_slider(feats)}
+{hero_slider(top_features(feats))}
 </div>
 </section>
 
@@ -275,9 +333,11 @@ def build_features(feats, soon):
 {legend()}
 </div>
 </section>
-{group('市場から選ぶ', '市場ひとつにつき特集ひとつ。中の店を一軒ずつ紹介します。', 'market')}
-{group('料理から選ぶ', 'ひとつの料理を、店ごとの違いで食べ比べる特集です。', 'dish', True)}
-{group('パン・カフェから選ぶ', 'パン屋やカフェをテーマ別にまとめた特集です。', 'bakery')}
+<section class="band" data-group="all">
+<div class="wrap stack">
+<div class="cards">{"".join(feature_card(f) for f in sorted(top_features(feats), key=lambda f: f["order"], reverse=True))}{"".join(soon_card(x) for x in soon if x["kind"] != "market")}</div>
+</div>
+</section>
 <script>
 (function () {{
   var buttons = document.querySelectorAll('.filters button');
@@ -433,7 +493,7 @@ def build_feature(f):
     info = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in f["info"])
     body = f"""<section class="band wash tight photo-band"{photo_style(f)}>
 <div class="wrap stack" style="gap:16px">
-<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ {e(f['crumb'])}</p>
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ {'<a href="markets.html">市場特集</a> ／ ' if f['kind'] == 'market' else ''}{e(f['crumb'])}</p>
 <div class="badges">{feat_badges(f)}</div>
 <h1 class="page-title">{e(f['title'])}</h1>
 <p class="lead">{e(f['lead'])}</p>
@@ -495,7 +555,7 @@ def build_shop(f, s):
     )
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
-<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ <a href="{f['slug']}.html">{e(f['title'])}</a> ／ {e(s['name'])}</p>
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ {'<a href="markets.html">市場特集</a> ／ ' if f['kind'] == 'market' else ''}<a href="{f['slug']}.html">{e(f['title'])}</a> ／ {e(s['name'])}</p>
 <div class="badges">{lv(shop_level(f, s))}<span class="tag">{e(s['genre'])}</span></div>
 <h1 class="page-title">{e(s['name'])}</h1>
 <p class="lead" lang="ko" style="font-weight:700">{e(s['name_ko'])}</p>
@@ -600,6 +660,7 @@ if __name__ == "__main__":
     soon = json.loads((ROOT / "coming-soon.json").read_text(encoding="utf-8"))
     build_index(feats, soon)
     build_features(feats, soon)
+    build_markets(feats, soon)
     build_shops(feats)
     for f in feats:
         build_feature(f)

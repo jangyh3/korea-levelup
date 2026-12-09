@@ -91,7 +91,7 @@ def build_index(feats, soon):
     shops = []
     for f in feats:
         for s in f["shops"]:
-            shops.append(f"""<a class="card" href="{f['slug']}.html#{s['id']}">
+            shops.append(f"""<a class="card" href="shop-{s['id']}.html">
 <span class="tag">{e(s['genre'])}</span>
 <span class="title">{e(s['name'])}</span>
 <span class="meta">{e(s['headline'])}</span>
@@ -131,7 +131,7 @@ def build_index(feats, soon):
 <div class="wrap stack">
 <div class="section-head">
 <h2>新着の店</h2>
-<p>特集に載せた店です。店名を選ぶと、特集の中のその店の紹介に移動します。</p>
+<p>特集に載せた店です。店名を選ぶと、その店のくわしいページに移動します。</p>
 </div>
 <div class="cards">{''.join(shops)}</div>
 </div>
@@ -209,34 +209,45 @@ def build_features(feats, soon):
     page("features.html", f"特集一覧｜{SITE}", "韓国の市場・料理・パンの特集一覧。日本語の情報の少なさを3段階のレベルで表示しています。", body, current="features.html")
 
 
-def build_feature(f):
-    shops = ""
-    for i, s in enumerate(f["shops"], 1):
-        v = s.get("video")
-        video = ""
-        if v:
-            video = f"""<div class="video">
-<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{e(s['name'])}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+def video_block(name, v, small=False):
+    return f"""<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{v['id']}" title="{e(name)}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 <div class="video-info">
 <strong>この店が登場する動画（{e(v['published'])}公開）</strong>
 <span>チャンネル：{e(v['channel'])}</span>
 <a href="https://www.youtube.com/watch?v={v['id']}" rel="noopener">YouTubeで見る →</a>
 </div>
 </div>"""
-        chips = "".join(f'<span class="chip{" warn" if c.get("warn") else ""}">{e(c["text"])}</span>' for c in s.get("chips", []))
+
+
+def chips_html(s):
+    out = f'<span class="chip">参考動画 {len(s["videos"])}本</span>'
+    for c in s.get("chips", []):
+        cls = "chip warn" if c.get("warn") else "chip"
+        out += f'<span class="{cls}">{e(c["text"])}</span>'
+    return out
+
+
+def shop_file(s):
+    return f"shop-{s['id']}.html"
+
+
+def build_feature(f):
+    shops = ""
+    for i, s in enumerate(f["shops"], 1):
         shops += f"""<article class="shop" id="{s['id']}">
 <div class="shop-no">{i:02d}</div>
 <div class="shop-body">
 <span class="shop-genre">{e(s['genre'])}</span>
-<h3>{e(s['name'])}<span lang="ko">{e(s['name_ko'])}</span></h3>
+<h3><a href="{shop_file(s)}">{e(s['name'])}</a><span lang="ko">{e(s['name_ko'])}</span></h3>
 <p class="shop-desc">{e(s['desc'])}</p>
-{video}
+{video_block(s['name'], s['videos'][0])}
 <dl class="facts">
-<dt>見つけ方</dt><dd>{e(s['find'])}</dd>
-<dt>メニュー</dt><dd>{e(s['menu'])}</dd>
+<dt>看板メニュー</dt><dd>{e(s['headline'])}</dd>
 <dt>営業</dt><dd>{e(s['hours'])}</dd>
 </dl>
-<div class="chips">{chips}</div>
+<div class="chips">{chips_html(s)}</div>
+<a class="text-link" href="{shop_file(s)}">見つけ方と注文のしかたをくわしく見る →</a>
 </div>
 </article>"""
     toc = "".join(f'<li><a href="#{s["id"]}">{e(s["name"])}</a></li>' for s in f["shops"])
@@ -265,6 +276,83 @@ def build_feature(f):
 </div>
 </section>"""
     page(f"{f['slug']}.html", f"{f['title']}｜{SITE}", f["summary"], body)
+
+
+def build_shop(f, s):
+    main, rest = s["videos"][0], s["videos"][1:]
+    more = ""
+    if rest:
+        items = "".join(
+            f'<li><a href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener">{e(v["channel"])}（{e(v["published"])}公開）</a></li>'
+            for v in rest
+        )
+        more = f'<p class="small" style="margin-top:8px">ほかにこの店が登場する動画</p><ul class="plain-list">{items}</ul>'
+    phrases = "".join(
+        f'<tr><td lang="ko">{e(p["ko"])}</td><td>{e(p["read"])}</td><td>{e(p["ja"])}</td></tr>' for p in s.get("phrases", [])
+    )
+    phrase_block = ""
+    if phrases:
+        phrase_block = f"""<section class="shop-section">
+<h2>注文のひと言</h2>
+<div class="table-scroll"><table class="phrases">
+<thead><tr><th>韓国語</th><th>読み方</th><th>意味</th></tr></thead>
+<tbody>{phrases}</tbody>
+</table></div>
+<p class="small">一般的な言い方です。メニュー表を指さしながら言うと伝わりやすくなります。</p>
+</section>"""
+    others = "".join(
+        f"""<a class="card" href="{shop_file(o)}">
+<span class="tag">{e(o['genre'])}</span>
+<span class="title">{e(o['name'])}</span>
+<span class="meta">{e(o['headline'])}</span>
+</a>"""
+        for o in f["shops"]
+        if o["id"] != s["id"]
+    )
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ <a href="{f['slug']}.html">{e(f['title'])}</a> ／ {e(s['name'])}</p>
+<div class="badges">{lv(f['level'])}<span class="tag">{e(s['genre'])}</span></div>
+<h1 class="page-title">{e(s['name'])}</h1>
+<p class="lead" lang="ko" style="font-weight:700">{e(s['name_ko'])}</p>
+<p class="lead">{e(s['desc'])}</p>
+<div class="chips">{chips_html(s)}</div>
+</div>
+</section>
+<section class="band" style="padding-top:48px">
+<div class="wrap layout">
+<div class="main-col stack" style="gap:48px">
+<section class="shop-section">
+<h2>この店が登場する動画</h2>
+{video_block(s['name'], main)}
+{more}
+</section>
+<section class="shop-section">
+<h2>メニューと価格</h2>
+<p>{e(s['menu'])}</p>
+</section>
+{phrase_block}
+</div>
+<aside class="side-col">
+<h2>店舗情報</h2>
+<dl>
+<dt>見つけ方</dt><dd>{e(s['find'])}</dd>
+<dt>営業</dt><dd>{e(s['hours'])}</dd>
+<dt>エリア</dt><dd>{e(f['area'])}（{e(f['crumb'])}）</dd>
+</dl>
+<a class="button" href="{e(s['map_url'])}" rel="noopener">韓国の地図アプリで開く</a>
+<p class="small">情報確認日 {e(f['checked'])}（{e(f['checked_note'])}）。来店前に最新の営業状況をご確認ください。</p>
+</aside>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>同じ特集のほかの店</h2></div>
+<div class="cards">{others}</div>
+<a class="text-link" href="{f['slug']}.html">{e(f['title'])}に戻る →</a>
+</div>
+</section>"""
+    page(shop_file(s), f"{s['name']}（{s['name_ko']}）｜{f['title']}｜{SITE}", f"{s['name']}（{f['crumb']}）の見つけ方、メニューと価格、営業時間、注文のひと言。{s['headline']}。", body)
 
 
 def build_about():
@@ -319,5 +407,7 @@ if __name__ == "__main__":
     build_features(feats, soon)
     for f in feats:
         build_feature(f)
+        for s in f["shops"]:
+            build_shop(f, s)
     build_about()
     print("built:", ", ".join(["index.html", "features.html", "about.html"] + [f["slug"] + ".html" for f in feats]))

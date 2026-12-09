@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サムゲタン特集｜韓国レベルアップ</title>
+<meta name="description" content="ソウルのサムゲタン5軒を、スープの濃さと、変わり種があるかで比べます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=18b270f4">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html">韓国レベルアップ<small>韓国グルメ・市場ガイド</small></a>
+<nav class="nav" aria-label="メインメニュー"><a href="features.html">特集</a><a href="index.html#shops">新着の店</a><a href="about.html">このサイトについて</a></nav>
+</div>
+</header>
+<main>
+<section class="band wash tight photo-band">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ サムゲタン</p>
+<div class="badges"><span class="lv lv1">Lv.1</span><span class="lv lv2">Lv.2</span><span class="lv lv3">Lv.3</span></div>
+<h1 class="page-title">サムゲタン特集</h1>
+<p class="lead">サムゲタン（삼계탕）は、若鶏の中にもち米、高麗人参、なつめを詰めて煮込んだスープです。同じ料理でも、あっさり澄んだスープの店と、木の実や豆でとろりと濃くした店があります。ガイドブックの定番2軒に加えて、地元の人が通う老舗を韓国のYouTuberの動画から選び、5軒を比べました。塩は自分で入れて味を決めるのが普通です。</p>
+<p class="note">情報確認日 2026年12月10日（韓国の地図アプリと動画の情報で、現地では未確認）</p>
+</div>
+</section>
+<section class="band wash" id="compare" style="padding:48px 0">
+<div class="wrap stack" style="gap:20px">
+<div class="section-head"><h2 style="font-size:24px">5軒を比べる</h2><p>気になる条件を選ぶと、当てはまる店だけが残ります。</p></div>
+<ul class="guide"><li><strong>スープ</strong>：あっさりは澄んだ軽いスープ。濃厚は、木の実や豆、えごまなどでとろみを付けた重めのスープです。</li><li><strong>種類</strong>：変わり種は、烏骨鶏、あわび入り、松の実や緑豆のスープなどです。</li></ul>
+<div class="filters" role="group" aria-label="店の絞り込み"><button type="button" data-f="all" aria-pressed="true">すべて</button><button type="button" data-f="soup:あっさり" aria-pressed="false">あっさりスープ</button><button type="button" data-f="soup:濃厚" aria-pressed="false">濃厚スープ</button><button type="button" data-f="variety:定番のみ" aria-pressed="false">定番のみ</button><button type="button" data-f="variety:変わり種あり" aria-pressed="false">変わり種あり</button></div>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th>店</th><th>スープ</th><th>種類</th><th>レベル</th><th>価格の目安</th></tr></thead>
+<tbody><tr data-soup="あっさり" data-variety="定番のみ" data-shop="cheonil-samgyetang"><th scope="row"><a href="#cheonil-samgyetang">チョニル・サムゲタン</a></th><td>あっさり</td><td>定番のみ</td><td><span class="lv lv3">Lv.3</span></td><td>サムゲタン 16,000ウォン</td></tr><tr data-soup="濃厚" data-variety="定番のみ" data-shop="gangwonjeong"><th scope="row"><a href="#gangwonjeong">カンウォンジョン・サムゲタン</a></th><td>濃厚</td><td>定番のみ</td><td><span class="lv lv3">Lv.3</span></td><td>サムゲタン 18,000ウォン</td></tr><tr data-soup="濃厚" data-variety="変わり種あり" data-shop="samdae-samgye"><th scope="row"><a href="#samdae-samgye">サムデ・サムゲジャンイン</a></th><td>濃厚</td><td>変わり種あり</td><td><span class="lv lv2">Lv.2</span></td><td>松の実サムゲタン 19,500ウォン</td></tr><tr data-soup="濃厚" data-variety="変わり種あり" data-shop="tosokchon"><th scope="row"><a href="#tosokchon">土俗村（トソクチョン）サムゲタン</a></th><td>濃厚</td><td>変わり種あり</td><td><span class="lv lv1">Lv.1</span></td><td>サムゲタン 20,000ウォン</td></tr><tr data-soup="あっさり" data-variety="変わり種あり" data-shop="goryeo-samgyetang"><th scope="row"><a href="#goryeo-samgyetang">高麗サムゲタン 市庁本店</a></th><td>あっさり</td><td>変わり種あり</td><td><span class="lv lv1">Lv.1</span></td><td>サムゲタン 20,000ウォン</td></tr></tbody>
+</table></div>
+<p class="small">口コミ、動画の字幕、地図アプリの情報をもとにした目安です。味の感じ方には個人差があります。</p>
+</div>
+</section>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('#compare .filters button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var f = b.dataset.f.split(':');
+      document.querySelectorAll('#compare tbody tr').forEach(function (tr) {
+        var show = f[0] === 'all' || tr.dataset[f[0]] === f[1];
+        tr.hidden = !show;
+        var art = document.getElementById(tr.dataset.shop);
+        if (art) art.hidden = !show;
+      });
+    });
+  });
+})();
+</script>
+<section class="band" style="padding-top:48px">
+<div class="wrap layout">
+<div class="main-col">
+<h2 style="font-weight:900;font-size:24px;margin-bottom:8px">掲載している店</h2>
+<article class="shop" id="cheonil-samgyetang">
+<div class="shop-no">01</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv3">Lv.3</span> サムゲタン ・ 老舗</span>
+<h3><a href="shop-cheonil-samgyetang.html">チョニル・サムゲタン</a><span lang="ko">천일삼계탕</span></h3>
+<p class="shop-desc">東大門の近くのビルの2階で、60年以上続くと動画で紹介されている店。メニューはほぼサムゲタンだけです。高麗人参、なつめ、にんにく、ぎんなん、もち米が入った、澄んであっさりしたスープです。地図アプリの評価が高く、今回の5軒でいちばん安い店です。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/XvoNO5v88N4" title="チョニル・サムゲタンが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2023年7月公開）</strong>
+<span>チャンネル：쏘울맛집</span>
+
+
+<span>この店だけを訪ねた動画です。値段は今と違う場合があります</span>
+<a href="https://www.youtube.com/watch?v=XvoNO5v88N4" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">スープ：あっさり</span><span class="chip attr">種類：定番のみ</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>サムゲタン 16,000ウォン</dd>
+<dt>営業</dt><dd>月〜土 10:00〜20:00。日曜休み。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-cheonil-samgyetang.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="gangwonjeong">
+<div class="shop-no">02</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv3">Lv.3</span> サムゲタン</span>
+<h3><a href="shop-gangwonjeong.html">カンウォンジョン・サムゲタン</a><span lang="ko">강원정삼계탕</span></h3>
+<p class="shop-desc">龍山の住宅街にある、韓国の人には「三大サムゲタン」のひとつとして知られる店。スープに木の実がたっぷり入り、こうばしく濃い味です。観光地から少し離れているので、日本人はまだ少ない店です。午後に長い休憩時間があるので注意してください。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/0TP9QY-W5jI" title="カンウォンジョン・サムゲタンが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2024年5月公開）</strong>
+<span>チャンネル：아침산책TV</span>
+
+
+<span>店で食事をする短い動画です</span>
+<a href="https://www.youtube.com/watch?v=0TP9QY-W5jI" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">スープ：濃厚</span><span class="chip attr">種類：定番のみ</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>サムゲタン 18,000ウォン</dd>
+<dt>営業</dt><dd>毎日 11:30〜20:30。14:30〜17:30は休憩。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-gangwonjeong.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="samdae-samgye">
+<div class="shop-no">03</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv2">Lv.2</span> サムゲタン ・ 変わり種</span>
+<h3><a href="shop-samdae-samgye.html">サムデ・サムゲジャンイン</a><span lang="ko">3대삼계장인</span></h3>
+<p class="shop-desc">3代続くサムゲタンの専門店。松の実、緑豆、よもぎの3種類があり、どれもクリームのようにとろりとした濃いスープです。ふつうのサムゲタンとはまったく違う味なので、2回目以降の人におすすめです。動画ではミシュランガイドに載った店として紹介されています。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/q93VDXTIyQM" title="サムデ・サムゲジャンインが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2026年6月公開）</strong>
+<span>チャンネル：한끼쥬</span>
+
+
+
+<a href="https://www.youtube.com/watch?v=q93VDXTIyQM" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">スープ：濃厚</span><span class="chip attr">種類：変わり種あり</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>松の実サムゲタン 19,500ウォン</dd>
+<dt>営業</dt><dd>毎日 10:30〜22:00。ラストオーダー 21:40。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-samdae-samgye.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="tosokchon">
+<div class="shop-no">04</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv1">Lv.1</span> サムゲタン ・ 定番</span>
+<h3><a href="shop-tosokchon.html">土俗村（トソクチョン）サムゲタン</a><span lang="ko">토속촌삼계탕</span></h3>
+<p class="shop-desc">景福宮の近くの韓屋の店で、ガイドブックの定番です。木の実が入った濃いスープが特徴。平日でも開店前から行列ができます。比べる基準として、まずここを食べてから地元の店に行くと違いが分かります。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/i4RS5HRLbak" title="土俗村（トソクチョン）サムゲタンが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2026年6月公開）</strong>
+<span>チャンネル：우주는 25시</span>
+
+
+<span>行列の様子が分かる短い動画です</span>
+<a href="https://www.youtube.com/watch?v=i4RS5HRLbak" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">スープ：濃厚</span><span class="chip attr">種類：変わり種あり</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>サムゲタン 20,000ウォン</dd>
+<dt>営業</dt><dd>毎日 10:00〜22:00。ラストオーダー 21:00。年中無休。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-tosokchon.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="goryeo-samgyetang">
+<div class="shop-no">05</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv1">Lv.1</span> サムゲタン ・ 定番</span>
+<h3><a href="shop-goryeo-samgyetang.html">高麗サムゲタン 市庁本店</a><span lang="ko">고려삼계탕 시청본점</span></h3>
+<p class="shop-desc">市庁駅のそばにある、韓国で最初のサムゲタン専門店として知られる老舗。あっさりした味で、あわび入りや烏骨鶏もあります。日本語のメニューがあり、はじめてでも入りやすい店です。動画ではミシュランガイドの常連として紹介されています。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/31AIhZ8GuK4" title="高麗サムゲタン 市庁本店が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2026年7月公開）</strong>
+<span>チャンネル：맛케터 정대표</span>
+
+
+<span>店の歴史と人気の理由を解説する動画です</span>
+<a href="https://www.youtube.com/watch?v=31AIhZ8GuK4" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">スープ：あっさり</span><span class="chip attr">種類：変わり種あり</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>サムゲタン 20,000ウォン</dd>
+<dt>営業</dt><dd>平日 10:30〜21:00、土日 10:30〜20:30。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-goryeo-samgyetang.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article>
+</div>
+<aside class="side-col">
+<h2>この特集の店</h2>
+<ol><li><a href="#cheonil-samgyetang">チョニル・サムゲタン</a></li><li><a href="#gangwonjeong">カンウォンジョン・サムゲタン</a></li><li><a href="#samdae-samgye">サムデ・サムゲジャンイン</a></li><li><a href="#tosokchon">土俗村（トソクチョン）サムゲタン</a></li><li><a href="#goryeo-samgyetang">高麗サムゲタン 市庁本店</a></li></ol>
+<h2 style="margin-top:8px">この特集について</h2>
+<dl><dt>エリア</dt><dd>ソウル（鍾路区、中区、瑞草区、龍山区）</dd><dt>店の数</dt><dd>5軒</dd><dt>目安</dt><dd>1人 16,000〜20,000ウォンほど</dd></dl>
+</aside>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。<br>特集の写真はイメージで、掲載店のものではありません。</p>
+<nav aria-label="フッターメニュー">
+<a href="about.html">このサイトについて</a>
+<a href="about.html#contact">店舗・動画投稿者の方へ：掲載の修正・削除依頼</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チョッパル特集｜韓国レベルアップ</title>
+<meta name="description" content="ソウルのチョッパル（豚足）5軒を、味付けと、辛い味があるかで比べます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=18b270f4">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html">韓国レベルアップ<small>韓国グルメ・市場ガイド</small></a>
+<nav class="nav" aria-label="メインメニュー"><a href="features.html">特集</a><a href="index.html#shops">新着の店</a><a href="about.html">このサイトについて</a></nav>
+</div>
+</header>
+<main>
+<section class="band wash tight photo-band">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ チョッパル</p>
+<div class="badges"><span class="lv lv1">Lv.1</span><span class="lv lv2">Lv.2</span><span class="lv lv3">Lv.3</span></div>
+<h1 class="page-title">チョッパル特集</h1>
+<p class="lead">チョッパル（족발）は、豚足をしょうゆと香辛料で煮て、薄く切って食べる料理です。サンチュに包み、アミの塩辛やにんにくと一緒に食べます。韓国の人が「三大チョッパル」と呼ぶ有名店と、市場の中の店、チョッパル通りの元祖を、韓国のYouTuberの動画から選んで5軒を比べました。1皿が大きいので、2〜3人で分けるのが普通です。</p>
+<p class="note">情報確認日 2026年12月10日（韓国の地図アプリと動画の情報で、現地では未確認）</p>
+</div>
+</section>
+<section class="band wash" id="compare" style="padding:48px 0">
+<div class="wrap stack" style="gap:20px">
+<div class="section-head"><h2 style="font-size:24px">5軒を比べる</h2><p>気になる条件を選ぶと、当てはまる店だけが残ります。</p></div>
+<ul class="guide"><li><strong>味付け</strong>：定番はしょうゆベースの甘じょっぱい味。五香は、八角などの香辛料がきいた中国風の香りです。</li><li><strong>辛い味</strong>：辛いたれをからめた「プルチョッパル」がある店です。</li></ul>
+<div class="filters" role="group" aria-label="店の絞り込み"><button type="button" data-f="all" aria-pressed="true">すべて</button><button type="button" data-f="taste:定番" aria-pressed="false">定番の味</button><button type="button" data-f="taste:五香" aria-pressed="false">五香の香り</button><button type="button" data-f="spicy:あり" aria-pressed="false">辛い味あり</button></div>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th>店</th><th>味付け</th><th>辛い味</th><th>レベル</th><th>価格の目安</th></tr></thead>
+<tbody><tr data-taste="定番" data-spicy="未確認" data-shop="hwagok-yeongyang"><th scope="row"><a href="#hwagok-yeongyang">禾谷ヨンヤン・チョッパル</a></th><td>定番</td><td>未確認</td><td><span class="lv lv3">Lv.3</span></td><td>チョッパル（中）42,000ウォン</td></tr><tr data-taste="定番" data-spicy="未確認" data-shop="seongsu-jokbal"><th scope="row"><a href="#seongsu-jokbal">聖水チョッパル</a></th><td>定番</td><td>未確認</td><td><span class="lv lv2">Lv.2</span></td><td>チョッパル（中）45,000ウォン</td></tr><tr data-taste="定番" data-spicy="あり" data-shop="yeongdong-jokbal"><th scope="row"><a href="#yeongdong-jokbal">ヨンドン・チョッパル 本店</a></th><td>定番</td><td>あり</td><td><span class="lv lv2">Lv.2</span></td><td>王チョッパル（大）49,000ウォン</td></tr><tr data-taste="定番" data-spicy="未確認" data-shop="ttungttungi-halmeoni"><th scope="row"><a href="#ttungttungi-halmeoni">トゥントゥンイ・ハルモニチプ</a></th><td>定番</td><td>未確認</td><td><span class="lv lv2">Lv.2</span></td><td>チョッパル 30,000ウォンから</td></tr><tr data-taste="五香" data-spicy="あり" data-shop="manjok-ohyang"><th scope="row"><a href="#manjok-ohyang">満足五香チョッパル 市庁店</a></th><td>五香</td><td>あり</td><td><span class="lv lv1">Lv.1</span></td><td>五香チョッパル（中）39,000ウォン</td></tr></tbody>
+</table></div>
+<p class="small">口コミ、動画の字幕、地図アプリの情報をもとにした目安です。味の感じ方には個人差があります。</p>
+</div>
+</section>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('#compare .filters button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var f = b.dataset.f.split(':');
+      document.querySelectorAll('#compare tbody tr').forEach(function (tr) {
+        var show = f[0] === 'all' || tr.dataset[f[0]] === f[1];
+        tr.hidden = !show;
+        var art = document.getElementById(tr.dataset.shop);
+        if (art) art.hidden = !show;
+      });
+    });
+  });
+})();
+</script>
+<section class="band" style="padding-top:48px">
+<div class="wrap layout">
+<div class="main-col">
+<h2 style="font-weight:900;font-size:24px;margin-bottom:8px">掲載している店</h2>
+<article class="shop" id="hwagok-yeongyang">
+<div class="shop-no">01</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv3">Lv.3</span> チョッパル ・ 市場</span>
+<h3><a href="shop-hwagok-yeongyang.html">禾谷ヨンヤン・チョッパル</a><span lang="ko">화곡영양족발</span></h3>
+<p class="shop-desc">禾谷本洞市場の中にあり、韓国では「三大チョッパル」のひとつに数えられることもある店。もちっとした食感が特徴だと紹介されています。チョッパルを頼むとスンデクッが付くという動画もあります。昼から飲む地元の人でにぎわいます。月曜は持ち帰りだけなので注意してください。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/XH_bZRPCyqg" title="禾谷ヨンヤン・チョッパルが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2026年6月公開）</strong>
+<span>チャンネル：럭키록기-하위10%남자의 먹방</span>
+
+
+<span>この店だけを訪ねた動画です</span>
+<a href="https://www.youtube.com/watch?v=XH_bZRPCyqg" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">味付け：定番</span><span class="chip attr">辛い味：未確認</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>チョッパル（中）42,000ウォン</dd>
+<dt>営業</dt><dd>毎日 10:30〜21:30。月曜は持ち帰りのみ。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-hwagok-yeongyang.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="seongsu-jokbal">
+<div class="shop-no">02</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv2">Lv.2</span> チョッパル</span>
+<h3><a href="shop-seongsu-jokbal.html">聖水チョッパル</a><span lang="ko">성수족발</span></h3>
+<p class="shop-desc">聖水駅のそばで行列ができる、「三大チョッパル」のひとつ。甘じょっぱい味付けで、皮がもちっとしています。3軒を食べ比べた動画では、ここがいちばんおいしいと紹介されています。売り切れると早く閉まることがあります。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ML8ov1yaP-Q" title="聖水チョッパルが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2026年9月公開）</strong>
+<span>チャンネル：대치동 돼지아빠</span>
+
+
+<span>有名な3軒を食べ比べる動画です。説明欄に3軒の値段がまとめてあります</span>
+<a href="https://www.youtube.com/watch?v=ML8ov1yaP-Q" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">味付け：定番</span><span class="chip attr">辛い味：未確認</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>チョッパル（中）45,000ウォン</dd>
+<dt>営業</dt><dd>毎日 12:00〜22:00。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-seongsu-jokbal.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="yeongdong-jokbal">
+<div class="shop-no">03</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv2">Lv.2</span> チョッパル</span>
+<h3><a href="shop-yeongdong-jokbal.html">ヨンドン・チョッパル 本店</a><span lang="ko">영동족발 본점</span></h3>
+<p class="shop-desc">良才駅の裏の路地にある、40年続く店で「三大チョッパル」のひとつ。12時間かけて低い温度で煮ると説明されていて、くさみがなくやわらかいという口コミです。にんにく味と辛い味もあります。近くに2号店、3号店もあります。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/o0UTNC_iL94" title="ヨンドン・チョッパル 本店が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2026年11月公開）</strong>
+<span>チャンネル：히요HIYO</span>
+
+
+<span>会社員が1人で訪ねる動画です</span>
+<a href="https://www.youtube.com/watch?v=o0UTNC_iL94" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">味付け：定番</span><span class="chip attr">辛い味：あり</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>王チョッパル（大）49,000ウォン</dd>
+<dt>営業</dt><dd>月〜金 12:00〜23:00、土 11:30〜22:00。日曜休み。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-yeongdong-jokbal.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="ttungttungi-halmeoni">
+<div class="shop-no">04</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv2">Lv.2</span> チョッパル ・ 奨忠洞</span>
+<h3><a href="shop-ttungttungi-halmeoni.html">トゥントゥンイ・ハルモニチプ</a><span lang="ko">뚱뚱이할머니집</span></h3>
+<p class="shop-desc">チョッパルの店が並ぶ奨忠洞の通りで、元祖のひとつとされる3代続く店。チョッパルの小とマッククスが付く2人用のセットがあるので、少人数でも頼みやすいのが助かります。動画では、通りの別の有名店と食べ比べています。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Wdm10XfwNkk" title="トゥントゥンイ・ハルモニチプが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2024年2月公開）</strong>
+<span>チャンネル：다다엘선</span>
+
+
+<span>奨忠洞の有名な2軒を食べ比べる動画です</span>
+<a href="https://www.youtube.com/watch?v=Wdm10XfwNkk" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">味付け：定番</span><span class="chip attr">辛い味：未確認</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>チョッパル 30,000ウォンから</dd>
+<dt>営業</dt><dd>10:00〜23:00。火曜休み。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip">2人セットあり</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-ttungttungi-halmeoni.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="manjok-ohyang">
+<div class="shop-no">05</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv1">Lv.1</span> 五香チョッパル ・ 定番</span>
+<h3><a href="shop-manjok-ohyang.html">満足五香チョッパル 市庁店</a><span lang="ko">만족오향족발 시청점</span></h3>
+<p class="shop-desc">市庁駅のそばにある、ミシュランガイドに何年も続けて載っている有名店。八角などの香辛料で煮た五香の香りが特徴で、やわらかい食感です。辛い味と半分ずつにもできます。日本語の情報も多い定番の店なので、比べる基準に向きます。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/YuOF6BeJdTw" title="満足五香チョッパル 市庁店が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2025年4月公開）</strong>
+<span>チャンネル：익재tv_권익재</span>
+
+
+
+<a href="https://www.youtube.com/watch?v=YuOF6BeJdTw" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">味付け：五香</span><span class="chip attr">辛い味：あり</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>五香チョッパル（中）39,000ウォン</dd>
+<dt>営業</dt><dd>平日 11:30〜22:00、土日 12:00〜22:00。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-manjok-ohyang.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article>
+</div>
+<aside class="side-col">
+<h2>この特集の店</h2>
+<ol><li><a href="#hwagok-yeongyang">禾谷ヨンヤン・チョッパル</a></li><li><a href="#seongsu-jokbal">聖水チョッパル</a></li><li><a href="#yeongdong-jokbal">ヨンドン・チョッパル 本店</a></li><li><a href="#ttungttungi-halmeoni">トゥントゥンイ・ハルモニチプ</a></li><li><a href="#manjok-ohyang">満足五香チョッパル 市庁店</a></li></ol>
+<h2 style="margin-top:8px">この特集について</h2>
+<dl><dt>エリア</dt><dd>ソウル（城東区、瑞草区、中区、江西区）</dd><dt>店の数</dt><dd>5軒</dd><dt>目安</dt><dd>1皿 30,000〜50,000ウォンほど（2〜3人分）</dd></dl>
+</aside>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。<br>特集の写真はイメージで、掲載店のものではありません。</p>
+<nav aria-label="フッターメニュー">
+<a href="about.html">このサイトについて</a>
+<a href="about.html#contact">店舗・動画投稿者の方へ：掲載の修正・削除依頼</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

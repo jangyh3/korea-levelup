@@ -137,7 +137,7 @@ def hero_slider(feats):
     order = sorted(feats, key=lambda f: f["order"], reverse=True)
     n = len(order)
     slides = "".join(f"""<a class="hero-card" href="{f['slug']}.html" aria-label="{e(f['title'])}（{i}／{n}）">
-<div class="badges"><span class="tag dark-tag">特集 {i}／{n}</span>{feat_badges(f)}</div>
+<div class="badges"><span class="tag dark-tag">いまの特集</span>{feat_badges(f)}</div>
 <span class="title">{e(f['title'])}</span>
 <span class="desc">{e(f['summary'])}</span>
 <span class="more">特集を読む →</span>
@@ -145,10 +145,7 @@ def hero_slider(feats):
     dots = "".join(f'<button type="button" class="hero-dot" aria-label="{e(f["title"])}を表示"></button>' for f in order)
     return f"""<div class="hero-slider">
 <div class="hero-track" tabindex="0" aria-label="特集のスライド">{slides}</div>
-<div class="hero-nav">
-<button type="button" class="hero-arrow" data-dir="-1" aria-label="前の特集">←</button>
-<div class="hero-dots">{dots}</div>
-<button type="button" class="hero-arrow" data-dir="1" aria-label="次の特集">→</button>
+<div class="hero-nav"><div class="hero-dots">{dots}</div>
 </div>
 </div>
 <script>

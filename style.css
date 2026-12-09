@@ -91,10 +91,10 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .hero h1 { font-weight: 900; font-size: 52px; line-height: 1.25; }
 @media (max-width: 600px) { .hero h1 { font-size: 34px; } }
 .hero-text p.lead { font-size: 17px; max-width: 540px; }
-.hero-slider { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.hero-slider { flex: 1 1 360px; min-width: 0; position: relative; }
 .hero-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; }
 .hero-track::-webkit-scrollbar { display: none; }
-.hero-nav { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.hero-nav { position: absolute; left: 0; right: 0; top: 100%; display: flex; justify-content: center; }
 .hero-dots { display: flex; gap: 4px; }
 .hero-dot { width: 28px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .hero-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }

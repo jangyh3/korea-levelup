@@ -15,6 +15,18 @@ def lv(n):
     return f'<span class="lv lv{n}">Lv.{n}</span>'
 
 
+def shop_level(f, s):
+    return s.get("level") or f.get("level")
+
+
+def feat_levels(f):
+    return sorted({shop_level(f, s) for s in f["shops"] if shop_level(f, s)})
+
+
+def feat_badges(f):
+    return "".join(lv(n) for n in feat_levels(f))
+
+
 def legend():
     return '<div class="legend">' + "".join(f"<span>{lv(n)}{e(t)}</span>" for n, t in LEVELS.items()) + "</div>"
 
@@ -66,8 +78,8 @@ def load_features():
 
 
 def feature_card(f):
-    return f"""<a class="card" href="{f['slug']}.html" data-kind="{f['kind']}" data-lv="{f['level']}">
-{lv(f['level'])}
+    return f"""<a class="card" href="{f['slug']}.html" data-kind="{f['kind']}" data-lv="{' '.join(str(n) for n in feat_levels(f))}">
+<div class="badges">{feat_badges(f)}</div>
 <span class="label">{e(f['area'])}</span>
 <span class="title">{e(f['title'])}</span>
 <span class="meta">掲載店 {len(f['shops'])}軒 ・ 確認日 {e(f['checked'])}</span>
@@ -107,7 +119,7 @@ def build_index(feats, soon):
 <p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
 </div>
 <a class="hero-card" href="{top['slug']}.html">
-<div class="badges"><span class="tag dark-tag">いまの特集</span>{lv(top['level'])}</div>
+<div class="badges"><span class="tag dark-tag">いまの特集</span>{feat_badges(top)}</div>
 <span class="title">{e(top['title'])}</span>
 <span class="desc">{e(top['summary'])}</span>
 <span class="more">特集を読む →</span>
@@ -192,7 +204,7 @@ def build_features(feats, soon):
   function apply(filter) {{
     var parts = filter.split(':');
     document.querySelectorAll('.card[data-kind]').forEach(function (c) {{
-      var show = filter === 'all' || (parts[0] === 'kind' && c.dataset.kind === parts[1]) || (parts[0] === 'lv' && c.dataset.lv === parts[1]);
+      var show = filter === 'all' || (parts[0] === 'kind' && c.dataset.kind === parts[1]) || (parts[0] === 'lv' && (c.dataset.lv || '').split(' ').indexOf(parts[1]) >= 0);
       c.hidden = !show;
     }});
     document.querySelectorAll('[data-row-lv]').forEach(function (r) {{ r.hidden = !r.querySelector('.card:not([hidden])'); }});
@@ -219,16 +231,91 @@ def video_block(name, v, small=False):
     watch = f"https://www.youtube.com/watch?v={v['id']}" + (f"&t={start}s" if start else "")
     ate = f"<span>食べていたもの：{e(v['ate'])}</span>" if v.get("ate") else ""
     when = f"<span>この店の登場は {mmss(start)} ごろから</span>" if start else ""
+    note = f"<span>{e(v['note'])}</span>" if v.get("note") else ""
+    if v.get("embed", True):
+        frame = f'<div class="video-frame"><iframe src="{embed}" title="{e(name)}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+    else:
+        frame = f'<a class="video-frame video-link" href="{watch}" target="_blank" rel="noopener"><span>YouTubeで開く</span><small>この動画はサイト内で再生できません</small></a>'
     return f"""<div class="video">
-<div class="video-frame"><iframe src="{embed}" title="{e(name)}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+{frame}
 <div class="video-info">
 <strong>この店が登場する動画（{e(v['published'])}公開）</strong>
 <span>チャンネル：{e(v['channel'])}</span>
 {ate}
 {when}
+{note}
 <a href="{watch}" target="_blank" rel="noopener">YouTubeで見る →</a>
 </div>
 </div>"""
+
+
+def ordered_videos(s):
+    vs = s["videos"]
+    return sorted(vs, key=lambda v: 0 if v.get("embed", True) else 1)
+
+
+def attr_chips(f, s):
+    out = ""
+    for ax in f.get("axes", []):
+        val = s.get("attrs", {}).get(ax["key"])
+        if val:
+            out += f'<span class="chip attr">{e(ax["label"])}：{e(val)}</span>'
+    return out
+
+
+def compare_block(f):
+    axes = f.get("axes")
+    if not axes:
+        return ""
+    guide = "".join(f"<li><strong>{e(ax['label'])}</strong>：{e(ax['help'])}</li>" for ax in axes)
+    head = "".join(f"<th>{e(ax['label'])}</th>" for ax in axes)
+    rows = ""
+    values = []
+    for s in f["shops"]:
+        cells = ""
+        data = ""
+        for ax in axes:
+            val = s.get("attrs", {}).get(ax["key"], "未確認")
+            cells += f"<td>{e(val)}</td>"
+            data += f' data-{ax["key"]}="{e(val)}"'
+            if (ax["key"], val) not in values and ax.get("filter", True) and val in ax.get("filters", []):
+                values.append((ax["key"], val))
+        rows += f'<tr{data} data-shop="{s["id"]}"><th scope="row"><a href="#{s["id"]}">{e(s["name"])}</a></th>{cells}<td>{lv(shop_level(f, s))}</td><td>{e(s["headline"])}</td></tr>'
+    buttons = '<button type="button" data-f="all" aria-pressed="true">すべて</button>'
+    for ax in axes:
+        for val in ax.get("filters", []):
+            if (ax["key"], val) in values:
+                label = ax.get("filter_labels", {}).get(val, val)
+                buttons += f'<button type="button" data-f="{ax["key"]}:{e(val)}" aria-pressed="false">{e(label)}</button>'
+    return f"""<section class="band wash" id="compare" style="padding:48px 0">
+<div class="wrap stack" style="gap:20px">
+<div class="section-head"><h2 style="font-size:24px">{e(f['compare_heading'])}</h2><p>{e(f['compare_lead'])}</p></div>
+<ul class="guide">{guide}</ul>
+<div class="filters" role="group" aria-label="店の絞り込み">{buttons}</div>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th>店</th>{head}<th>レベル</th><th>価格の目安</th></tr></thead>
+<tbody>{rows}</tbody>
+</table></div>
+<p class="small">口コミ、動画の字幕、地図アプリの情報をもとにした目安です。辛さの感じ方には個人差があります。</p>
+</div>
+</section>
+<script>
+(function () {{
+  var buttons = document.querySelectorAll('#compare .filters button');
+  buttons.forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      buttons.forEach(function (x) {{ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }});
+      var f = b.dataset.f.split(':');
+      document.querySelectorAll('#compare tbody tr').forEach(function (tr) {{
+        var show = f[0] === 'all' || tr.dataset[f[0]] === f[1];
+        tr.hidden = !show;
+        var art = document.getElementById(tr.dataset.shop);
+        if (art) art.hidden = !show;
+      }});
+    }});
+  }});
+}})();
+</script>"""
 
 
 def chips_html(s):
@@ -249,10 +336,11 @@ def build_feature(f):
         shops += f"""<article class="shop" id="{s['id']}">
 <div class="shop-no">{i:02d}</div>
 <div class="shop-body">
-<span class="shop-genre">{e(s['genre'])}</span>
+<span class="shop-genre">{lv(shop_level(f, s)) if not f.get('level') else ''} {e(s['genre'])}</span>
 <h3><a href="{shop_file(s)}">{e(s['name'])}</a><span lang="ko">{e(s['name_ko'])}</span></h3>
 <p class="shop-desc">{e(s['desc'])}</p>
-{video_block(s['name'], s['videos'][0])}
+{video_block(s['name'], ordered_videos(s)[0])}
+<div class="chips">{attr_chips(f, s)}</div>
 <dl class="facts">
 <dt>看板メニュー</dt><dd>{e(s['headline'])}</dd>
 <dt>営業</dt><dd>{e(s['hours'])}</dd>
@@ -266,12 +354,13 @@ def build_feature(f):
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ {e(f['crumb'])}</p>
-{lv(f['level'])}
+<div class="badges">{feat_badges(f)}</div>
 <h1 class="page-title">{e(f['title'])}</h1>
 <p class="lead">{e(f['lead'])}</p>
 <p class="note">情報確認日 {e(f['checked'])}（{e(f['checked_note'])}）</p>
 </div>
 </section>
+{compare_block(f)}
 <section class="band" style="padding-top:48px">
 <div class="wrap layout">
 <div class="main-col">
@@ -290,7 +379,8 @@ def build_feature(f):
 
 
 def build_shop(f, s):
-    main, rest = s["videos"][0], s["videos"][1:]
+    vs = ordered_videos(s)
+    main, rest = vs[0], vs[1:]
     more = ""
     if rest:
         items = ""
@@ -326,11 +416,11 @@ def build_shop(f, s):
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ <a href="{f['slug']}.html">{e(f['title'])}</a> ／ {e(s['name'])}</p>
-<div class="badges">{lv(f['level'])}<span class="tag">{e(s['genre'])}</span></div>
+<div class="badges">{lv(shop_level(f, s))}<span class="tag">{e(s['genre'])}</span></div>
 <h1 class="page-title">{e(s['name'])}</h1>
 <p class="lead" lang="ko" style="font-weight:700">{e(s['name_ko'])}</p>
 <p class="lead">{e(s['desc'])}</p>
-<div class="chips">{chips_html(s)}</div>
+<div class="chips">{attr_chips(f, s)}{chips_html(s)}</div>
 </div>
 </section>
 <section class="band" style="padding-top:48px">

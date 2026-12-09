@@ -175,3 +175,17 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 }
 .video-info span { line-height: 1.6; }
 .plain-list li { font-size: 14px; line-height: 1.7; color: var(--sub); margin-bottom: 6px; }
+
+/* 比較表・埋め込みできない動画 */
+.video-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff; text-decoration: none; text-align: center; padding: 12px; }
+.video-link:hover { color: #fff; outline: 3px solid var(--accent); }
+.video-link span { font-weight: 700; font-size: 15px; }
+.video-link small { font-size: 11px; color: var(--line-strong); }
+.chip.attr { background: var(--wash); border-color: var(--wash); }
+.guide { margin: 0; padding-left: 1.3em; font-size: 14px; line-height: 1.8; color: var(--sub); max-width: 820px; }
+.compare { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px; background: #fff; border-radius: 12px; overflow: hidden; }
+.compare th, .compare td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare thead th { font-size: 12px; color: var(--mute); white-space: nowrap; }
+.compare tbody th { font-weight: 700; }
+.compare tbody th a { color: var(--ink); }
+.shop-genre .lv { margin-right: 6px; }

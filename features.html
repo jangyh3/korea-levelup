@@ -38,7 +38,7 @@
 <div class="wrap stack">
 <div class="section-head"><h2>市場から選ぶ</h2><p>市場ひとつにつき特集ひとつ。中の店を一軒ずつ紹介します。</p></div>
 <div class="stack" style="gap:16px" data-row-lv="3"><h3 class="group-label">Lv.3 ・ 日本語の情報がほとんどない場所</h3><div class="cards"><a class="card" href="geumnam.html" data-kind="market" data-lv="3">
-<span class="lv lv3">Lv.3</span>
+<div class="badges"><span class="lv lv3">Lv.3</span></div>
 <span class="label">ソウル ・ 城東区</span>
 <span class="title">金南市場特集</span>
 <span class="meta">掲載店 4軒 ・ 確認日 2026年12月9日</span>
@@ -64,12 +64,13 @@
 <section class="band wash" data-group="dish">
 <div class="wrap stack">
 <div class="section-head"><h2>料理から選ぶ</h2><p>ひとつの料理を、店ごとの違いで食べ比べる特集です。</p></div>
-<div class="cards"><div class="card soon" data-kind="dish">
-<span class="tag">準備中</span>
-<span class="label">料理</span>
+<div class="cards"><a class="card" href="tteokbokki.html" data-kind="dish" data-lv="2 3">
+<div class="badges"><span class="lv lv2">Lv.2</span><span class="lv lv3">Lv.3</span></div>
+<span class="label">ソウル ・ 料理</span>
 <span class="title">トッポッキ特集</span>
-<span class="meta">準備中</span>
-</div><div class="card soon" data-kind="dish">
+<span class="meta">掲載店 5軒 ・ 確認日 2026年12月9日</span>
+<span class="more">特集を読む →</span>
+</a><div class="card soon" data-kind="dish">
 <span class="tag">準備中</span>
 <span class="label">料理</span>
 <span class="title">クッパ特集</span>
@@ -94,7 +95,7 @@
   function apply(filter) {
     var parts = filter.split(':');
     document.querySelectorAll('.card[data-kind]').forEach(function (c) {
-      var show = filter === 'all' || (parts[0] === 'kind' && c.dataset.kind === parts[1]) || (parts[0] === 'lv' && c.dataset.lv === parts[1]);
+      var show = filter === 'all' || (parts[0] === 'kind' && c.dataset.kind === parts[1]) || (parts[0] === 'lv' && (c.dataset.lv || '').split(' ').indexOf(parts[1]) >= 0);
       c.hidden = !show;
     });
     document.querySelectorAll('[data-row-lv]').forEach(function (r) { r.hidden = !r.querySelector('.card:not([hidden])'); });

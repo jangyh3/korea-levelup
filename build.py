@@ -98,17 +98,54 @@ def soon_card(s):
 </div>"""
 
 
-def build_index(feats, soon):
-    top = feats[0]
-    shops = []
-    for f in feats:
-        for s in f["shops"]:
-            shops.append(f"""<a class="card" href="shop-{s['id']}.html">
+NEW_MAX = 6
+NEW_PER_FEATURE = 2
+
+
+def shop_card(f, s):
+    return f"""<a class="card" href="shop-{s['id']}.html">
 <span class="tag">{e(s['genre'])}</span>
 <span class="title">{e(s['name'])}</span>
 <span class="meta">{e(s['headline'])}</span>
 <span class="meta">{e(f['title'])} ・ {e(f['area'])}</span>
-</a>""")
+</a>"""
+
+
+def build_shops(feats):
+    total = sum(len(f["shops"]) for f in feats)
+    secs = ""
+    for f in feats:
+        cards = "".join(shop_card(f, s) for s in f["shops"])
+        secs += f"""<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2><a href="{f['slug']}.html">{e(f['title'])}</a></h2><p>{len(f['shops'])}軒</p></div>
+<div class="cards">{cards}</div>
+</div>
+</section>"""
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ すべての店</p>
+<h1>すべての店</h1>
+<p class="lead">掲載している{total}軒を、特集ごとに並べています。</p>
+</div>
+</section>
+{secs}"""
+    page("shops.html", f"すべての店｜{SITE}", f"韓国レベルアップに掲載している{total}軒の一覧。特集ごとに店を探せます。", body)
+
+
+def build_index(feats, soon):
+    top = feats[0]
+    # 新着の店：追加日の新しい順に6軒、1つの特集から最大2軒
+    allshops = [(s.get("added", ""), f, s) for f in feats for s in f["shops"]]
+    allshops.sort(key=lambda x: x[0], reverse=True)
+    shops, per = [], {}
+    for _, f, s in allshops:
+        if per.get(f["slug"], 0) >= NEW_PER_FEATURE:
+            continue
+        per[f["slug"]] = per.get(f["slug"], 0) + 1
+        shops.append(shop_card(f, s))
+        if len(shops) >= NEW_MAX:
+            break
     dark_cards = "".join(feature_card(f) for f in feats[:3])
     dark_cards += "".join(soon_card(s) for s in soon[: max(0, 3 - len(feats))])
     body = f"""<section class="band wash hero">
@@ -143,9 +180,10 @@ def build_index(feats, soon):
 <div class="wrap stack">
 <div class="section-head">
 <h2>新着の店</h2>
-<p>特集に載せた店です。店名を選ぶと、その店のくわしいページに移動します。</p>
+<p>最近追加した6軒です。店名を選ぶと、その店のくわしいページに移動します。</p>
 </div>
 <div class="cards">{''.join(shops)}</div>
+<a class="text-link" href="shops.html">すべての店を見る →</a>
 </div>
 </section>"""
     page(
@@ -510,6 +548,7 @@ if __name__ == "__main__":
     soon = json.loads((ROOT / "coming-soon.json").read_text(encoding="utf-8"))
     build_index(feats, soon)
     build_features(feats, soon)
+    build_shops(feats)
     for f in feats:
         build_feature(f)
         for s in f["shops"]:

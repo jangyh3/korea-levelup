@@ -11,6 +11,10 @@ LEVELS = {1: "ガイドブックの定番", 2: "日本語の記事が出始め�
 e = html.escape
 
 
+import hashlib
+CSS_VER = hashlib.md5((ROOT / "style.css").read_bytes()).hexdigest()[:8]
+
+
 def lv(n):
     return f'<span class="lv lv{n}">Lv.{n}</span>'
 
@@ -45,7 +49,7 @@ def page(filename, title, desc, body, current="", search=""):
 <meta name="description" content="{e(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={CSS_VER}">
 </head>
 <body>
 <header class="site-header">

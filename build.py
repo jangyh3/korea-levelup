@@ -522,16 +522,7 @@ def build_feature(f):
 def build_shop(f, s):
     vs = ordered_videos(s)
     main, rest = vs[0], vs[1:]
-    more = ""
-    if rest:
-        items = ""
-        for v in rest:
-            start = v.get("start")
-            url = f"https://www.youtube.com/watch?v={v['id']}" + (f"&t={start}s" if start else "")
-            ate = f" ／ 食べていたもの：{e(v['ate'])}" if v.get("ate") else ""
-            when = f" ／ 登場は {mmss(start)} ごろから" if start else ""
-            items += f'<li><a href="{url}" target="_blank" rel="noopener">{e(v["channel"])}（{e(v["published"])}公開）</a>{ate}{when}</li>'
-        more = f'<p class="small" style="margin-top:8px">ほかにこの店が登場する動画</p><ul class="plain-list">{items}</ul>'
+    more = "".join('<div style="margin-top:20px">' + video_block(s["name"], v) + '</div>' for v in rest)
     phrases = "".join(
         f'<tr><td lang="ko">{e(p["ko"])}</td><td>{e(p["read"])}</td><td>{e(p["ja"])}</td></tr>' for p in s.get("phrases", [])
     )

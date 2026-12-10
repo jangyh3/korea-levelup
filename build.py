@@ -98,8 +98,8 @@ def market_hub(feats):
     first = next((m for m in ms if m.get("image")), ms[0])
     return {
         "hub": True, "slug": "markets", "kind": "market", "order": max(m["order"] for m in ms),
-        "area": "ソウル ・ 市場", "title": "市場特集",
-        "summary": f"ソウルの地元の市場を、市場ごとのページで案内します。いまは{len(ms)}か所。中の店を一軒ずつ、見つけ方と一緒に紹介します。",
+        "area": "ソウル・釜山 ・ 市場", "title": "市場特集",
+        "summary": f"ソウルと釜山の地元の市場を、市場ごとのページで案内します。いまは{len(ms)}か所。中の店を一軒ずつ、見つけ方と一緒に紹介します。",
         "meta": f"市場 {len(ms)}か所 ・ 掲載店 {sum(len(m['shops']) for m in ms)}軒",
         "checked": max(m["checked"] for m in ms),
         "shops": [{**x, "level": m["level"]} for m in ms for x in m["shops"]],
@@ -119,14 +119,14 @@ def build_markets(feats, soon):
         return
     ms = sorted(hub["markets"], key=lambda m: m["order"], reverse=True)
     wait = [x for x in soon if x["kind"] == "market"]
-    rows = "".join(f"""<tr><th scope="row"><a href="{m['slug']}.html">{e(m['title'])}</a></th><td>{e(m['area'].split('・')[-1].strip())}</td><td>{e(m.get('station', ''))}</td><td>{e(m.get('known_for', ''))}</td><td>{lv(m['level'])}</td><td>{len(m['shops'])}軒</td></tr>""" for m in ms)
+    rows = "".join(f"""<tr><th scope="row"><a href="{m['slug']}.html">{e(m['title'])}</a></th><td>{e(m['area'].replace(' ・ ', ' '))}</td><td>{e(m.get('station', ''))}</td><td>{e(m.get('known_for', ''))}</td><td>{lv(m['level'])}</td><td>{len(m['shops'])}軒</td></tr>""" for m in ms)
     cards = "".join(feature_card(m) for m in ms) + "".join(soon_card(x) for x in wait)
     body = f"""<section class="band wash tight photo-band"{photo_style(hub)}>
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 市場特集</p>
 <div class="badges">{feat_badges(hub)}</div>
 <h1 class="page-title">市場特集</h1>
-<p class="lead">ソウルには、観光客がほとんど来ない地元の市場がたくさんあります。市場ごとにページを分けて、中の店を一軒ずつ、見つけ方から注文のしかたまで案内します。韓国のYouTuberの動画に登場する店を中心に選んでいます。</p>
+<p class="lead">ソウルにも釜山にも、観光客がほとんど来ない地元の市場がたくさんあります。市場ごとにページを分けて、中の店を一軒ずつ、見つけ方から注文のしかたまで案内します。韓国のYouTuberの動画に登場する店を中心に選んでいます。</p>
 {legend()}
 </div>
 </section>
@@ -145,7 +145,7 @@ def build_markets(feats, soon):
 <div class="cards">{cards}</div>
 </div>
 </section>"""
-    page("markets.html", f"市場特集｜{SITE}", "ソウルの地元の市場を、市場ごとのページで案内する特集。場所・最寄り駅・名物・レベルで比べられます。", body, current="features.html")
+    page("markets.html", f"市場特集｜{SITE}", "ソウルと釜山の地元の市場を、市場ごとのページで案内する特集。場所・最寄り駅・名物・レベルで比べられます。", body, current="features.html")
 
 
 def feature_card(f):

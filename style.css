@@ -207,3 +207,8 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .dark .card .thumb { background-color: #23262d; }
 .hero-dot::before { box-shadow: 0 0 0 2px #fff; }
 .hero-dot:not(.on)::before { background: #8b93a3; }
+
+.prose.flat { gap: 14px; }
+.prose.flat h2 { margin-top: 28px; }
+.prose.flat h2:first-child { margin-top: 0; }
+.prose.flat .button { align-self: flex-start; }

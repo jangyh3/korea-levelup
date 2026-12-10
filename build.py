@@ -66,7 +66,8 @@ def page(filename, title, desc, body, current="", search=""):
 <p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。<br>特集の写真はイメージで、掲載店のものではありません。</p>
 <nav aria-label="フッターメニュー">
 <a href="about.html">このサイトについて</a>
-<a href="about.html#contact">店舗・動画投稿者の方へ：掲載の修正・削除依頼</a>
+<a href="contact.html">お問い合わせ・掲載の修正・削除依頼</a>
+<a href="privacy.html">プライバシーポリシー・免責事項</a>
 </nav>
 </div>
 </footer>
@@ -600,6 +601,100 @@ def build_shop(f, s):
     page(shop_file(s), f"{s['name']}（{s['name_ko']}）｜{f['title']}｜{SITE}", f"{s['name']}（{f['crumb']}）の見つけ方、メニューと価格、営業時間、注文のひと言。{s['headline']}。", body)
 
 
+OPERATOR = "jang"
+MAIL = "jangyh3@gmail.com"
+
+
+def build_contact():
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ お問い合わせ</p>
+<h1 class="page-title">お問い合わせ</h1>
+<p class="lead">掲載内容のまちがい、掲載の修正や削除のご依頼、そのほかのご連絡は、下のメールアドレスにお送りください。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap prose flat">
+<h2>連絡先</h2>
+<p>メール：<a href="mailto:{MAIL}">{MAIL}</a><br>運営者：{OPERATOR}</p>
+<p><a class="button" href="mailto:{MAIL}?subject=%E9%9F%93%E5%9B%BD%E3%83%AC%E3%83%99%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%E3%81%B8%E3%81%AE%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールを書く</a></p>
+<h2>店舗の方・動画の投稿者の方へ</h2>
+<p>掲載している店舗の方、埋め込んでいる動画の投稿者の方から、修正や削除のご依頼があった場合は、確認のうえ、すみやかに対応します。メールには次の内容を書いてください。</p>
+<ul>
+<li>対象のページのアドレス、または店名・動画のタイトル</li>
+<li>ご依頼の内容（修正してほしい点、または削除のご希望）</li>
+<li>ご本人、または関係者であることが分かる情報</li>
+</ul>
+<h2>情報のまちがいを見つけた方へ</h2>
+<p>価格、営業時間、場所などは、韓国の地図アプリと動画をもとに調べたもので、現地では確認していません。実際と違う点に気づいたら、教えていただけると助かります。</p>
+<h2>お返事について</h2>
+<p>個人で運営しているため、お返事まで数日かかることがあります。いただいたメールアドレスは、お返事のためだけに使います。</p>
+</div>
+</section>"""
+    page("contact.html", f"お問い合わせ｜{SITE}", "韓国レベルアップへのお問い合わせ、掲載内容の修正・削除依頼の窓口。", body)
+
+
+def build_privacy():
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ プライバシーポリシー・免責事項</p>
+<h1 class="page-title">プライバシーポリシー・免責事項</h1>
+<p class="lead">このサイト「{SITE}」での、個人情報の取り扱いと、掲載している情報についての考え方をまとめています。</p>
+<p class="note">制定日 2026年12月10日 ／ 運営者 {OPERATOR}</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap prose flat">
+<h2>このサイトが集める情報</h2>
+<p>このサイトには、会員登録、コメント、入力フォームはありません。運営者が読者の名前や住所などを集めることはありません。お問い合わせのメールをいただいた場合は、そのメールアドレスと内容を、お返事のためだけに使います。</p>
+
+<h2>外部のサービスについて</h2>
+<p>このサイトは、次の外部サービスを使っています。ページを開くと、お使いの端末の情報（IPアドレス、ブラウザの種類など）が、それぞれの事業者に送られることがあります。取り扱いは各事業者のプライバシーポリシーに従います。</p>
+<ul>
+<li><strong>YouTube（Google）</strong>：店の紹介ページに、公式の埋め込みプレーヤーで動画を表示しています。Cookieの利用をおさえる「プライバシー強化モード」を使っていますが、動画を再生するとYouTubeがCookieなどを使うことがあります。</li>
+<li><strong>Google Fonts</strong>：文字の表示に使っています。</li>
+<li><strong>GitHub Pages</strong>：このサイトを置いているサービスです。アクセスの記録が残ることがあります。</li>
+<li><strong>地図アプリへのリンク</strong>：「地図で見る」を押すと、外部の地図サービスのページが開きます。</li>
+</ul>
+
+<h2>広告について</h2>
+<p>このサイトは今後、第三者が配信する広告サービス（Google AdSenseなど）や、アフィリエイトプログラムを利用する場合があります。</p>
+<ul>
+<li>広告を配信する事業者は、読者の興味に合った広告を表示するために、Cookieを使うことがあります。Cookieには、名前、住所、メールアドレス、電話番号は含まれません。</li>
+<li>Googleなどの第三者配信事業者は、Cookieを使って、読者がこのサイトやほかのサイトを訪れた記録にもとづいた広告を配信します。</li>
+<li>読者は、Googleの<a href="https://adssettings.google.com/" target="_blank" rel="noopener">広告設定</a>で、パーソナライズ広告を止めることができます。</li>
+<li>アフィリエイトのリンクを通して商品やサービスが申し込まれた場合、運営者が紹介料を受け取ることがあります。広告を含むページには、そのことが分かる表示をします。</li>
+</ul>
+
+<h2>アクセス解析について</h2>
+<p>このサイトは今後、アクセス解析ツール（Google アナリティクスなど）を利用する場合があります。これらはCookieを使ってアクセスの情報を集めますが、個人を特定するものではありません。ブラウザの設定でCookieを無効にすると、収集を止めることができます。</p>
+
+<h2>掲載している情報について（免責事項）</h2>
+<ul>
+<li>店の価格、営業時間、場所、メニューなどは、韓国の地図アプリと公開されている動画をもとに運営者が調べたものです。現地では確認していません。各ページに情報の確認日を書いています。</li>
+<li>情報は変わることがあります。お出かけの前に、地図アプリなどで最新の情報をご確認ください。</li>
+<li>このサイトの情報を利用したことで生じた損害について、運営者は責任を負いかねます。</li>
+<li>リンク先の外部サイトの内容について、運営者は責任を負いません。</li>
+</ul>
+
+<h2>動画・写真・文章について</h2>
+<ul>
+<li>埋め込んでいる動画は、各投稿者のものです。YouTubeの公式の埋め込み機能だけを使い、動画の画像を保存して載せることはしていません。このサイトは投稿者と提携していません。</li>
+<li>特集の写真は、素材サイトのものです。掲載している店や市場そのものの写真ではありません。撮影者は<a href="about.html">このサイトについて</a>に書いています。</li>
+<li>店の紹介文は運営者が書いたものです。無断での転載はご遠慮ください。</li>
+<li>掲載の修正や削除のご依頼は、<a href="contact.html">お問い合わせ</a>からご連絡ください。確認のうえ、すみやかに対応します。</li>
+</ul>
+
+<h2>この方針の変更</h2>
+<p>この内容は、必要に応じて見直すことがあります。変更した場合は、このページでお知らせします。</p>
+
+<h2>お問い合わせ</h2>
+<p>運営者：{OPERATOR}<br>メール：<a href="mailto:{MAIL}">{MAIL}</a></p>
+</div>
+</section>"""
+    page("privacy.html", f"プライバシーポリシー・免責事項｜{SITE}", "韓国レベルアップの個人情報の取り扱い、広告、外部サービス、掲載情報についての免責事項。", body)
+
+
 def build_about(feats=()):
     body = """<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
@@ -637,11 +732,11 @@ def build_about(feats=()):
 <section id="contact">
 <h2>掲載の修正・削除依頼</h2>
 <p>店舗や動画投稿者の方で、掲載内容の修正や削除をご希望の場合は、下記までご連絡ください。確認のうえ対応します。</p>
-<p>連絡先：<span class="todo">[連絡先メールアドレス]</span></p>
+<p>連絡先：<a href="mailto:{MAIL}">{MAIL}</a></p>
 </section>
 <section>
 <h2>運営者</h2>
-<p><span class="todo">[運営者名]</span></p>
+<p>{OPERATOR}</p>
 </section>
 </div>
 </section>"""
@@ -651,7 +746,7 @@ def build_about(feats=()):
             name = f'<a href="{f["image_page"]}" target="_blank" rel="noopener">{name}</a>'
         return f'<li>{e(f["title"])}：{name}（{e(f.get("image_source", "Unsplash"))}）</li>'
     credits = "".join(credit(f) for f in feats if f.get("image"))
-    body = body.replace("__CREDITS__", credits)
+    body = body.replace("__CREDITS__", credits).replace("{MAIL}", MAIL).replace("{OPERATOR}", OPERATOR)
     page("about.html", f"このサイトについて｜{SITE}", "韓国レベルアップの方針、レベルの考え方、情報の調べ方、掲載の修正・削除依頼の窓口。", body, current="about.html")
 
 
@@ -667,4 +762,6 @@ if __name__ == "__main__":
         for s in f["shops"]:
             build_shop(f, s)
     build_about(feats)
+    build_contact()
+    build_privacy()
     print("built:", ", ".join(["index.html", "features.html", "about.html"] + [f["slug"] + ".html" for f in feats]))

@@ -404,20 +404,38 @@ def attr_chips(f, s):
     return out
 
 
+def grouped_shops(f):
+    """group_by があれば、その軸の filters の順に店を並べ替えて (グループ名, 店) を返す。"""
+    key = f.get("group_by")
+    if not key:
+        return [(None, s) for s in f["shops"]]
+    order = next(ax for ax in f["axes"] if ax["key"] == key)["filters"]
+    idx = lambda s: order.index(s["attrs"][key]) if s["attrs"].get(key) in order else len(order)
+    return [(s["attrs"].get(key), s) for s in sorted(f["shops"], key=idx)]
+
+
 def compare_block(f):
     axes = f.get("axes")
     if not axes:
         return ""
-    guide = "".join(f"<li><strong>{e(ax['label'])}</strong>：{e(ax['help'])}</li>" for ax in axes)
-    head = "".join(f"<th>{e(ax['label'])}</th>" for ax in axes)
+    gkey = f.get("group_by")
+    cols = [ax for ax in axes if ax["key"] != gkey]
+    guide = "".join(f"<li><strong>{e(ax['label'])}</strong>：{e(ax['help'])}</li>" for ax in cols)
+    head = "".join(f"<th>{e(ax['label'])}</th>" for ax in cols)
     rows = ""
     values = []
-    for s in f["shops"]:
+    last = None
+    for g, s in grouped_shops(f):
+        if gkey and g != last:
+            cnt = sum(1 for x in f["shops"] if x["attrs"].get(gkey) == g)
+            rows += f'<tr class="group-row" data-ghead="{e(g)}"><th scope="colgroup" colspan="{len(cols) + 3}">{e(g)} <span>{cnt}か所</span></th></tr>'
+            last = g
         cells = ""
         data = ""
         for ax in axes:
             val = s.get("attrs", {}).get(ax["key"], "未確認")
-            cells += f"<td>{e(val)}</td>"
+            if ax["key"] != gkey:
+                cells += f"<td>{e(val)}</td>"
             data += f' data-{ax["key"]}="{e(val)}"'
             if (ax["key"], val) not in values and ax.get("filter", True) and val in ax.get("filters", []):
                 values.append((ax["key"], val))
@@ -447,11 +465,16 @@ def compare_block(f):
     b.addEventListener('click', function () {{
       buttons.forEach(function (x) {{ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }});
       var f = b.dataset.f.split(':');
-      document.querySelectorAll('#compare tbody tr').forEach(function (tr) {{
+      document.querySelectorAll('#compare tbody tr[data-shop]').forEach(function (tr) {{
         var show = f[0] === 'all' || tr.dataset[f[0]] === f[1];
         tr.hidden = !show;
         var art = document.getElementById(tr.dataset.shop);
         if (art) art.hidden = !show;
+      }});
+      document.querySelectorAll('[data-ghead]').forEach(function (h) {{
+        var any = false;
+        document.querySelectorAll('.shop[data-g]').forEach(function (a) {{ if (a.dataset.g === h.dataset.ghead && !a.hidden) any = true; }});
+        h.hidden = !any;
       }});
     }});
   }});
@@ -473,8 +496,20 @@ def shop_file(s):
 
 def build_feature(f):
     shops = ""
-    for i, s in enumerate(f["shops"], 1):
-        shops += f"""<article class="shop" id="{s['id']}">
+    toc = ""
+    gkey = f.get("group_by")
+    last = None
+    jump = ""
+    for i, (g, s) in enumerate(grouped_shops(f), 1):
+        if gkey and g != last:
+            cnt = sum(1 for x in f["shops"] if x["attrs"].get(gkey) == g)
+            gid = "g" + str(len(jump.split("<a ")))
+            shops += f'<h3 class="region-head" id="{gid}" data-ghead="{e(g)}">{e(g)}<span>{cnt}か所</span></h3>'
+            toc += ("</ol>" if last is not None else "") + f'<p class="toc-group" data-ghead="{e(g)}">{e(g)}</p><ol start="{i}">'
+            jump += f'<a href="#{gid}">{e(g)}（{cnt}）</a>'
+            last = g
+        toc += f'<li><a href="#{s["id"]}">{e(s["name"])}</a></li>'
+        shops += f"""<article class="shop" id="{s['id']}"{f' data-g="{e(g)}"' if gkey else ''}>
 <div class="shop-no">{i:02d}</div>
 <div class="shop-body">
 <span class="shop-genre">{lv(shop_level(f, s)) if not f.get('level') else ''} {e(s['genre'])}</span>
@@ -490,7 +525,8 @@ def build_feature(f):
 <a class="text-link" href="{shop_file(s)}">見つけ方と注文のしかたをくわしく見る →</a>
 </div>
 </article>"""
-    toc = "".join(f'<li><a href="#{s["id"]}">{e(s["name"])}</a></li>' for s in f["shops"])
+    toc = (toc + "</ol>") if gkey else f"<ol>{toc}</ol>"
+    jump = f'<p class="region-jump">地域で探す：{jump}</p>' if gkey else ""
     info = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in f["info"])
     body = f"""<section class="band wash tight photo-band"{photo_style(f)}>
 <div class="wrap stack" style="gap:16px">
@@ -506,11 +542,12 @@ def build_feature(f):
 <div class="wrap layout">
 <div class="main-col">
 <h2 style="font-weight:900;font-size:24px;margin-bottom:8px">{e(f['list_heading'])}</h2>
+{jump}
 {shops}
 </div>
 <aside class="side-col">
 <h2>この特集の店</h2>
-<ol>{toc}</ol>
+{toc}
 <h2 style="margin-top:8px">{e(f['info_heading'])}</h2>
 <dl>{info}</dl>
 </aside>

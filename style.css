@@ -212,3 +212,11 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .prose.flat h2 { margin-top: 28px; }
 .prose.flat h2:first-child { margin-top: 0; }
 .prose.flat .button { align-self: flex-start; }
+
+/* 地域ごとのまとまり */
+.region-head { font-weight: 900; font-size: 22px; margin-top: 48px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); display: flex; align-items: baseline; gap: 12px; scroll-margin-top: 16px; }
+.region-head span { font-size: 14px; font-weight: 700; color: var(--mute); }
+.region-jump { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; font-weight: 700; margin: 4px 0 0; }
+.compare tbody tr.group-row th { background: var(--ink); color: #fff; font-weight: 900; font-size: 14px; padding: 8px 14px; }
+.compare tbody tr.group-row th span { font-weight: 500; font-size: 12px; opacity: .8; margin-left: 8px; }
+.side-col .toc-group { font-weight: 900; font-size: 14px; margin: 8px 0 0; }

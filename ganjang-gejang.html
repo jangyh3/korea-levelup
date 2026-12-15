@@ -7,7 +7,7 @@
 <meta name="description" content="ソウルのカンジャンケジャン7軒を、定食か食べ放題かと、値段で比べます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=b6cb1518">
+<link rel="stylesheet" href="style.css?v=d836779e">
 </head>
 <body>
 <header class="site-header">
@@ -45,11 +45,16 @@
     b.addEventListener('click', function () {
       buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       var f = b.dataset.f.split(':');
-      document.querySelectorAll('#compare tbody tr').forEach(function (tr) {
+      document.querySelectorAll('#compare tbody tr[data-shop]').forEach(function (tr) {
         var show = f[0] === 'all' || tr.dataset[f[0]] === f[1];
         tr.hidden = !show;
         var art = document.getElementById(tr.dataset.shop);
         if (art) art.hidden = !show;
+      });
+      document.querySelectorAll('[data-ghead]').forEach(function (h) {
+        var any = false;
+        document.querySelectorAll('.shop[data-g]').forEach(function (a) { if (a.dataset.g === h.dataset.ghead && !a.hidden) any = true; });
+        h.hidden = !any;
       });
     });
   });
@@ -59,6 +64,7 @@
 <div class="wrap layout">
 <div class="main-col">
 <h2 style="font-weight:900;font-size:24px;margin-bottom:8px">掲載している店</h2>
+
 <article class="shop" id="jinmi-sikdang-gongdeok">
 <div class="shop-no">01</div>
 <div class="shop-body">

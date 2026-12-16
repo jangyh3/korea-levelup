@@ -1147,5 +1147,8 @@
       "added": "2026-12-14T22:30"
     }
   ],
-  "group_by": "city"
+  "group_by": "city",
+  "image": "img/pojangmacha.jpg",
+  "image_credit": "11totty",
+  "image_source": "Pexels"
 }

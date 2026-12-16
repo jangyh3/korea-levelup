@@ -1150,5 +1150,6 @@
   "group_by": "city",
   "image": "img/pojangmacha.jpg",
   "image_credit": "11totty",
-  "image_source": "Pexels"
+  "image_source": "Pexels",
+  "image_pos": "center 6%"
 }

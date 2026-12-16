@@ -88,7 +88,8 @@ def img(f, w):
 
 
 def photo_style(f, w=1600):
-    return f' style="--photo:url({img(f, w)})"' if f.get("image") else ""
+    pos = f";--photo-pos:{f['image_pos']}" if f.get("image_pos") else ""
+    return f' style="--photo:url({img(f, w)}){pos}"' if f.get("image") else ""
 
 
 def market_hub(feats):

@@ -66,7 +66,10 @@ def legend():
     return '<div class="legend">' + "".join(f"<span>{lv(n)}{e(t)}</span>" for n, t in LEVELS.items()) + "</div>"
 
 
-def page(filename, title, desc, body, current="", search=""):
+BASE_URL = "https://jangyh3.github.io/korea-levelup/"  # 独自ドメインにしたらここを変える
+
+
+def page(filename, title, desc, body, current="", search="", image=""):
     nav = [("features.html", "特集"), ("index.html#shops", "新着の店"), ("about.html", "このサイトについて")]
     cur = ' aria-current="page"'
     navhtml = "".join(f'<a href="{h}"{cur if h == current else ""}>{e(t)}</a>' for h, t in nav)
@@ -78,6 +81,13 @@ def page(filename, title, desc, body, current="", search=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>{meta_search}
 <meta name="description" content="{e(desc)}">
+<meta property="og:type" content="{'website' if filename == 'index.html' else 'article'}">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{BASE_URL}{'' if filename == 'index.html' else filename}">
+<meta property="og:image" content="{BASE_URL}{image or 'img/market.jpg'}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="style.css?v={CSS_VER}">
@@ -629,7 +639,7 @@ def build_feature(f):
 </aside>
 </div>
 </section>"""
-    page(f"{f['slug']}.html", f"{f['title']}｜{SITE}", f["summary"], body)
+    page(f"{f['slug']}.html", f"{f['title']}｜{SITE}", f["summary"], body, image=f.get("image", ""))
 
 
 def build_shop(f, s):
@@ -702,7 +712,7 @@ def build_shop(f, s):
 <a class="text-link" href="{f['slug']}.html">{e(f['title'])}に戻る →</a>
 </div>
 </section>"""
-    page(shop_file(s), f"{s['name']}（{s['name_ko']}）｜{f['title']}｜{SITE}", f"{s['name']}（{f['crumb']}）の見つけ方、メニューと価格、営業時間、注文のひと言。{s['headline']}。", body)
+    page(shop_file(s), f"{s['name']}（{s['name_ko']}）｜{f['title']}｜{SITE}", f"{s['name']}（{f['crumb']}）の見つけ方、メニューと価格、営業時間、注文のひと言。{s['headline']}。", body, image=f.get("image", ""))
 
 
 OPERATOR = "jang"

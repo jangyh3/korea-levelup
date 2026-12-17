@@ -21,7 +21,7 @@ SEASON_PLAN = {
     "winter": ["パッチュク（冬至のあずきがゆ）", "プンオパン・ホットク"],
     "spring": ["チュクミ（いいだこ）", "ミナリ・サムギョプサル（せりと豚バラ）", "春の山菜のビビンバ", "トダリスックク（かれいとよもぎのスープ）", "モンゲ・ビビンバ（ほやのビビンバ）", "あさりのカルグクス"],
     "summer": ["ピンス（かき氷）", "ムルフェ（冷たい刺身スープ）"],
-    "autumn": ["チョノ（このしろ）", "大えび", "秋のわたりがに", "チュオタン（どじょうのスープ）"],
+    "autumn": ["秋のわたりがに"],
 }
 SEASON_NOTE = {
     "summer": "サムゲタンは、ポンナル（복날）という夏の3日間に食べる習慣があります。毎年7〜8月にあり、その日は店に行列ができます。",
@@ -496,7 +496,7 @@ def compare_block(f):
         return ""
     gkey = f.get("group_by")
     cols = [ax for ax in axes if ax["key"] != gkey]
-    guide = "".join(f"<li><strong>{e(ax['label'])}</strong>：{e(ax['help'])}</li>" for ax in cols)
+    guide = "".join(f"<li><strong>{e(ax['label'])}</strong>：{e(ax['help'])}</li>" for ax in cols if ax.get('help'))
     head = "".join(f"<th>{e(ax['label'])}</th>" for ax in cols)
     rows = ""
     values = []

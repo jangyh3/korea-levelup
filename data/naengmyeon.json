@@ -515,5 +515,8 @@
   ],
   "image": "img/naengmyeon.jpg",
   "image_credit": "yangmin00",
-  "image_source": "Pixabay"
+  "image_source": "Pixabay",
+  "season": [
+    "summer"
+  ]
 }

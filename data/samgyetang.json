@@ -318,5 +318,8 @@
   ],
   "image": "img/samgyetang.jpg",
   "image_credit": "cegoh",
-  "image_source": "Pixabay"
+  "image_source": "Pixabay",
+  "season": [
+    "summer"
+  ]
 }

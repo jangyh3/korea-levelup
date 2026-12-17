@@ -8,6 +8,37 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "韓国レベルアップ"
 TAGLINE = "韓国グルメ・市場ガイド"
 LEVELS = {1: "ガイドブックの定番", 2: "日本語の記事が出始めた場所", 3: "日本語の情報がほとんどない場所"}
+
+# 季節の特集
+SEASONS = [
+    ("winter", "冬", "12〜2月", (12, 1, 2)),
+    ("spring", "春", "3〜5月", (3, 4, 5)),
+    ("summer", "夏", "6〜8月", (6, 7, 8)),
+    ("autumn", "秋", "9〜11月", (9, 10, 11)),
+]
+# まだ特集になっていない候補（季節のページに「準備中」として出す）
+SEASON_PLAN = {
+    "winter": ["クァメギ（にしん・さんまの干物）", "かき（クルクッパ、クルポッサム）", "パッチュク（冬至のあずきがゆ）", "プンオパン・ホットク", "トックク（正月の餅スープ）"],
+    "spring": ["チュクミ（いいだこ）", "ミナリ・サムギョプサル（せりと豚バラ）", "春の山菜のビビンバ", "トダリスックク（かれいとよもぎのスープ）", "モンゲ・ビビンバ（ほやのビビンバ）", "あさりのカルグクス"],
+    "summer": ["コングクス（豆乳の冷たい麺）", "ピンス（かき氷）", "ムルフェ（冷たい刺身スープ）"],
+    "autumn": ["チョノ（このしろ）", "大えび", "秋のわたりがに", "チュオタン（どじょうのスープ）"],
+}
+SEASON_NOTE = {
+    "summer": "サムゲタンは、ポンナル（복날）という夏の3日間に食べる習慣があります。毎年7〜8月にあり、その日は店に行列ができます。",
+    "winter": "ぶりやかきなど、冬にしか出さない店が多い料理です。",
+}
+
+
+def season_order(today=None):
+    """今の季節を先頭にした SEASONS の並び。"""
+    import datetime
+    m = (today or datetime.date.today()).month
+    i = next(k for k, s in enumerate(SEASONS) if m in s[3])
+    return SEASONS[i:] + SEASONS[:i]
+
+
+def season_feats(feats, key):
+    return [f for f in feats if key in f.get("season", [])]
 e = html.escape
 
 
@@ -255,6 +286,20 @@ def build_index(feats, soon):
     dark_cards = "".join(feature_card(f) for f in tops[:3])
     dark_cards += "".join(soon_card(s) for s in [x for x in soon if x["kind"] != "market"][: max(0, 3 - len(tops))])
     hero_f = market_hub(feats)
+    now = season_order()[0]
+    now_feats = season_feats(feats, now[0])
+    season_now = ""
+    if now_feats:
+        season_now = f"""<section class="band" id="season">
+<div class="wrap stack">
+<div class="section-head">
+<h2>いまの季節：{now[1]}の特集</h2>
+<p>{now[2]}に食べたいものを集めました。季節が変わると、ここも入れ替わります。</p>
+</div>
+<div class="cards">{"".join(feature_card(f) for f in now_feats)}</div>
+<a class="text-link" href="seasons.html">季節ごとの特集を見る →</a>
+</div>
+</section>"""
     body = f"""<section class="band wash hero photo-band"{photo_style(hero_f) if hero_f else ""}>
 <div class="wrap">
 <div class="hero-text">
@@ -262,10 +307,11 @@ def build_index(feats, soon):
 <h1>観光客から現地人に<br>レベルアップな件。</h1>
 <p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
 </div>
-{hero_slider(top_features(feats))}
+{hero_slider(sorted(top_features(feats), key=lambda f: f['order'], reverse=True)[:8])}
 </div>
 </section>
 
+{season_now}
 <section class="band dark" id="features">
 <div class="wrap stack">
 <div class="section-head">
@@ -297,6 +343,35 @@ def build_index(feats, soon):
     )
 
 
+def build_seasons(feats):
+    secs = ""
+    jump = ""
+    for i, (key, name, months, _) in enumerate(season_order()):
+        fs = season_feats(feats, key)
+        cards = "".join(feature_card(f) for f in fs)
+        plan = "".join(f"<li>{e(x)}</li>" for x in SEASON_PLAN.get(key, []))
+        note = f'<p class="note">{e(SEASON_NOTE[key])}</p>' if key in SEASON_NOTE else ""
+        now = '<span class="tag">いまの季節</span>' if i == 0 else ""
+        jump += f'<a href="#{key}">{name}（{len(fs)}）</a>'
+        secs += f"""<section class="band{' wash' if i % 2 else ''}" id="{key}">
+<div class="wrap stack">
+<div class="section-head"><h2>{name}<span class="season-months">{months}</span> {now}</h2>{note}</div>
+{f'<div class="cards">{cards}</div>' if cards else '<p class="lead">この季節の特集は準備中です。</p>'}
+<div class="season-plan"><h3 class="group-label">これから作る特集</h3><ul>{plan}</ul></div>
+</div>
+</section>"""
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 季節の特集</p>
+<h1 class="page-title">季節の特集</h1>
+<p class="lead">韓国には、その季節にしか食べられないもの、その季節に食べる習慣のあるものがあります。旅行の時期に合わせて選んでください。</p>
+<p class="region-jump">季節で探す：{jump}</p>
+</div>
+</section>
+{secs}"""
+    page("seasons.html", f"季節の特集｜{SITE}", "韓国の冬・春・夏・秋の季節の食べ物を、特集ごとにまとめています。", body)
+
+
 def build_features(feats, soon):
     def group(title, sub, kind, wash=False):
         live = [f for f in feats if f["kind"] == kind]
@@ -322,7 +397,7 @@ def build_features(feats, soon):
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ 特集</p>
 <h1 class="page-title">特集一覧</h1>
-<p class="lead">市場ごと、料理ごとに、地元で通われている店をまとめています。テーマか、挑戦したいレベルから選んでください。</p>
+<p class="lead">市場ごと、料理ごとに、地元で通われている店をまとめています。テーマか、挑戦したいレベルから選んでください。<a href="seasons.html">季節ごとの特集はこちら →</a></p>
 <div class="filters" role="group" aria-label="特集の絞り込み">
 <button type="button" data-filter="all" aria-pressed="true">すべて</button>
 <button type="button" data-filter="kind:market" aria-pressed="false">市場</button>
@@ -786,6 +861,7 @@ if __name__ == "__main__":
     build_features(feats, soon)
     build_markets(feats, soon)
     build_shops(feats)
+    build_seasons(feats)
     for f in feats:
         build_feature(f)
         for s in f["shops"]:

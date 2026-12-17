@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かき特集｜韓国レベルアップ</title>
+<meta name="description" content="ソウルで冬のかきを食べられる4軒を、料理と値段で比べます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=52331529">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="index.html">韓国レベルアップ<small>韓国グルメ・市場ガイド</small></a>
+<nav class="nav" aria-label="メインメニュー"><a href="features.html">特集</a><a href="index.html#shops">新着の店</a><a href="about.html">このサイトについて</a></nav>
+</div>
+</header>
+<main>
+<section class="band wash tight photo-band">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ かき</p>
+<div class="badges"><span class="lv lv2">Lv.2</span><span class="lv lv3">Lv.3</span></div>
+<h1 class="page-title">かき特集</h1>
+<p class="lead">かきは韓国語で「クル（굴）」。冬になると、ゆでた豚肉とキムチに生のかきをのせて食べる「クルポッサム」が人気になります。ソウルの鍾路3街には、かきのポッサムの店が並ぶ路地があり、頼むとカムジャタン（豚の背骨の鍋）などがおまけで付く店が多いです。ほかに、ドラム缶の上で殻ごと焼く食べ方もあります。韓国のYouTuberの動画に登場する4軒を載せました。まだ店の数が少ない特集です。</p>
+<p class="note">情報確認日 2026年12月17日（韓国の地図アプリと動画の情報で、現地では未確認）</p>
+</div>
+</section>
+<section class="band wash" id="compare" style="padding:48px 0">
+<div class="wrap stack" style="gap:20px">
+<div class="section-head"><h2 style="font-size:24px">4軒を比べる</h2><p>気になる条件を選ぶと、当てはまる店だけが残ります。</p></div>
+<ul class="guide"><li><strong>料理</strong>：</li><li><strong>値段</strong>：いちばん小さいサイズの値段です。</li></ul>
+<div class="filters" role="group" aria-label="店の絞り込み"><button type="button" data-f="all" aria-pressed="true">すべて</button><button type="button" data-f="dish:かきのポッサム" aria-pressed="false">かきのポッサム</button><button type="button" data-f="dish:焼きがき" aria-pressed="false">焼きがき</button><button type="button" data-f="price:40,000ウォンまで" aria-pressed="false">40,000ウォンまで</button><button type="button" data-f="price:50,000ウォンから" aria-pressed="false">50,000ウォンから</button></div>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th>店</th><th>料理</th><th>値段</th><th>レベル</th><th>価格の目安</th></tr></thead>
+<tbody><tr data-dish="かきのポッサム" data-price="40,000ウォンまで" data-shop="heungbuga"><th scope="row"><a href="#heungbuga">フンブガ</a></th><td>かきのポッサム</td><td>40,000ウォンまで</td><td><span class="lv lv3">Lv.3</span></td><td>かきのポッサム（小）32,000ウォン</td></tr><tr data-dish="かきのポッサム" data-price="40,000ウォンまで" data-shop="hwatong-bonga"><th scope="row"><a href="#hwatong-bonga">ファトン・ポンガ</a></th><td>かきのポッサム</td><td>40,000ウォンまで</td><td><span class="lv lv3">Lv.3</span></td><td>かきのポッサム（中）36,000ウォン</td></tr><tr data-dish="かきのポッサム" data-price="50,000ウォンから" data-shop="incheonjip"><th scope="row"><a href="#incheonjip">インチョンチプ</a></th><td>かきのポッサム</td><td>50,000ウォンから</td><td><span class="lv lv2">Lv.2</span></td><td>豚肉とかきのポッサム（中）50,000ウォン</td></tr><tr data-dish="焼きがき" data-price="40,000ウォンまで" data-shop="jecheorine-pocha"><th scope="row"><a href="#jecheorine-pocha">チェチョリネ・ポチャ</a></th><td>焼きがき</td><td>40,000ウォンまで</td><td><span class="lv lv3">Lv.3</span></td><td>焼きがき 半分 40,000ウォン</td></tr></tbody>
+</table></div>
+<p class="small">口コミ、動画の字幕、地図アプリの情報をもとにした目安です。味の感じ方には個人差があります。</p>
+</div>
+</section>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('#compare .filters button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var f = b.dataset.f.split(':');
+      document.querySelectorAll('#compare tbody tr[data-shop]').forEach(function (tr) {
+        var show = f[0] === 'all' || tr.dataset[f[0]] === f[1];
+        tr.hidden = !show;
+        var art = document.getElementById(tr.dataset.shop);
+        if (art) art.hidden = !show;
+      });
+      document.querySelectorAll('[data-ghead]').forEach(function (h) {
+        var any = false;
+        document.querySelectorAll('.shop[data-g]').forEach(function (a) { if (a.dataset.g === h.dataset.ghead && !a.hidden) any = true; });
+        h.hidden = !any;
+      });
+    });
+  });
+})();
+</script>
+<section class="band" style="padding-top:48px">
+<div class="wrap layout">
+<div class="main-col">
+<h2 style="font-weight:900;font-size:24px;margin-bottom:8px">掲載している店</h2>
+
+<article class="shop" id="heungbuga">
+<div class="shop-no">01</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv3">Lv.3</span> かきのポッサム ・ 鍾路3街の路地</span>
+<h3><a href="shop-heungbuga.html">フンブガ</a><span lang="ko">흥부가</span></h3>
+<p class="shop-desc">鍾路3街のポッサムの路地にある店。動画では、かきのポッサムを頼むと鶏の辛い煮込みやかきのチヂミなどが次々とおまけで出てくる、と紹介されています。生のかき、ゆでた豚肉、キムチがセットです。昼から深夜3時まで開いています。地図アプリの評価は3.7点（90件）です。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/A0VT92pKphU" title="フンブガが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2025年1月公開）</strong>
+<span>チャンネル：김사원세끼</span>
+
+
+<span>おまけの料理が次々出てくる様子が見られます</span>
+<a href="https://www.youtube.com/watch?v=A0VT92pKphU" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">料理：かきのポッサム</span><span class="chip attr">値段：40,000ウォンまで</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>かきのポッサム（小）32,000ウォン</dd>
+<dt>営業</dt><dd>毎日 12:00〜翌3:00。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-heungbuga.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="hwatong-bonga">
+<div class="shop-no">02</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv3">Lv.3</span> かきのポッサム ・ 鍾路3街の路地</span>
+<h3><a href="shop-hwatong-bonga.html">ファトン・ポンガ</a><span lang="ko">화통본가</span></h3>
+<p class="shop-desc">同じ鍾路3街のポッサムの路地にある店。動画では、カムジャタンと茶わん蒸し風の卵料理がおまけで付き、キムチのおかわりもできると紹介されています。豚足や焼き魚の盛り合わせもあります。朝10時から夜11時まで、休みなく開いています。地図アプリの評価は3.6点（30件）です。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/lYoNEFDi_4c" title="ファトン・ポンガが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2024年12月公開）</strong>
+<span>チャンネル：맛있겠다 Yummy</span>
+
+
+<span>2年前の動画です。値段は変わっている場合があります</span>
+<a href="https://www.youtube.com/watch?v=lYoNEFDi_4c" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">料理：かきのポッサム</span><span class="chip attr">値段：40,000ウォンまで</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>かきのポッサム（中）36,000ウォン</dd>
+<dt>営業</dt><dd>毎日 10:00〜23:00。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-hwatong-bonga.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="incheonjip">
+<div class="shop-no">03</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv2">Lv.2</span> かきのポッサム ・ 茶洞の古い店</span>
+<h3><a href="shop-incheonjip.html">インチョンチプ</a><span lang="ko">인천집</span></h3>
+<p class="shop-desc">市庁の近く、茶洞にある古いポッサムの店。歌手のソン・シギョンの動画で紹介されました。厚く切った皮つきの豚肉に、生のかきとキムチを合わせます。建物の2階にあります。午後3時から5時は休憩で、日曜は休みです。地図アプリの評価は3.2点（56件）と高くありません。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ysMucw9HzSc" title="インチョンチプが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2025年10月公開）</strong>
+<span>チャンネル：성시경 SUNG SI KYUNG</span>
+
+
+<span>動画の説明欄の住所で照合しました</span>
+<a href="https://www.youtube.com/watch?v=ysMucw9HzSc" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">料理：かきのポッサム</span><span class="chip attr">値段：50,000ウォンから</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>豚肉とかきのポッサム（中）50,000ウォン</dd>
+<dt>営業</dt><dd>月〜土 11:00〜22:00（15:00〜17:00は休憩）。日曜休み。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-incheonjip.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article><article class="shop" id="jecheorine-pocha">
+<div class="shop-no">04</div>
+<div class="shop-body">
+<span class="shop-genre"><span class="lv lv3">Lv.3</span> ドラム缶の焼きがき ・ 江西区</span>
+<h3><a href="shop-jecheorine-pocha.html">チェチョリネ・ポチャ</a><span lang="ko">제철이네포차</span></h3>
+<p class="shop-desc">江西区にある、季節の海鮮を出す居酒屋。ドラム缶の上で殻つきのかきを焼いて食べます。動画では、焼きがきと冬のぶりを一緒に頼んでいます。秋は大きいえびの塩焼きも出します。1階と2階があり、深夜まで開いています。駅からは少し歩きます。地図アプリの評価は4.2点（39件）です。</p>
+<div class="video">
+<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/DQTSVFkNd2g" title="チェチョリネ・ポチャが登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-info">
+<strong>この店が登場する動画（2025年1月公開）</strong>
+<span>チャンネル：잡솨</span>
+
+
+<span>動画の説明欄の住所で照合しました</span>
+<a href="https://www.youtube.com/watch?v=DQTSVFkNd2g" target="_blank" rel="noopener">YouTubeで見る →</a>
+</div>
+</div>
+<div class="chips"><span class="chip attr">料理：焼きがき</span><span class="chip attr">値段：40,000ウォンまで</span></div>
+<dl class="facts">
+<dt>看板メニュー</dt><dd>焼きがき 半分 40,000ウォン</dd>
+<dt>営業</dt><dd>月〜木 15:00〜翌1:00、金・土 15:00〜翌2:00、日 12:00〜翌1:00。</dd>
+</dl>
+<div class="chips"><span class="chip">参考動画 1本</span><span class="chip warn">現地未確認</span></div>
+<a class="text-link" href="shop-jecheorine-pocha.html">見つけ方と注文のしかたをくわしく見る →</a>
+</div>
+</article>
+</div>
+<aside class="side-col">
+<h2>この特集の店</h2>
+<ol><li><a href="#heungbuga">フンブガ</a></li><li><a href="#hwatong-bonga">ファトン・ポンガ</a></li><li><a href="#incheonjip">インチョンチプ</a></li><li><a href="#jecheorine-pocha">チェチョリネ・ポチャ</a></li></ol>
+<h2 style="margin-top:8px">この特集について</h2>
+<dl><dt>季節</dt><dd>冬（11月〜2月ごろ）</dd><dt>エリア</dt><dd>ソウル（鍾路区、中区、江西区）</dd><dt>店の数</dt><dd>4軒</dd><dt>目安</dt><dd>かきのポッサム 32,000〜50,000ウォン（2〜3人前）</dd><dt>注意</dt><dd>生のかきでお腹をこわすことがあります。体調がよくない日は、火を通したものを選んでください</dd><dt>載せていない有名な店</dt><dd>往十里の「クルグァチムサラン」と鍾路3街の「チェブジャ・ポッサム」は動画が多い店ですが、地図アプリの評価が3.0点より低いので載せていません</dd></dl>
+</aside>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>掲載情報は運営者が調べた内容です。価格や営業時間は変わることがあるので、来店前にご確認ください。<br>埋め込み動画は各投稿者のものです。当サイトは投稿者と提携関係にありません。<br>特集の写真はイメージで、掲載店のものではありません。<br>スンドゥブ特集の写真：<a href="https://www.magnific.com" target="_blank" rel="noopener">Designed by Magnific</a></p>
+<nav aria-label="フッターメニュー">
+<a href="about.html">このサイトについて</a>
+<a href="contact.html">お問い合わせ・掲載の修正・削除依頼</a>
+<a href="privacy.html">プライバシーポリシー・免責事項</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

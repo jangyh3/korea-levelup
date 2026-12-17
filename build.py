@@ -212,12 +212,14 @@ def soon_card(s):
 </div>"""
 
 
-NEW_MAX = 6
+NEW_MAX = 4
+# トップの「定番の特集」に出す順番（写真のある特集から選ぶ。アクセスを見て入れ替える）
+STAPLES = ["tteokbokki", "samgyeopsal", "chicken", "gukbap", "naengmyeon", "bunsik", "gopchang", "dwaeji-galbi"]
 NEW_PER_FEATURE = 2
 
 
 def shop_card(f, s):
-    return f"""<a class="card" href="shop-{s['id']}.html">
+    return f"""<a class="card" href="shop-{s['id']}.html" data-lv="{shop_level(f, s) or ''}">
 <span class="tag">{e(s['genre'])}</span>
 <span class="title">{e(s['name'])}</span>
 <span class="meta">{e(s['headline'])}</span>
@@ -240,10 +242,25 @@ def build_shops(feats):
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ すべての店</p>
 <h1>すべての店</h1>
-<p class="lead">掲載している{total}軒を、特集ごとに並べています。</p>
+<p class="lead">掲載している{total}軒を、特集ごとに並べています。レベルで絞りこめます。</p>
+<div class="filters" id="lvfilter"><button type="button" aria-pressed="true" data-lv="">すべて</button>{"".join(f'<button type="button" aria-pressed="false" data-lv="{n}">Lv.{n} {e(LEVELS[n])}</button>' for n in LEVELS)}</div>
 </div>
 </section>
-{secs}"""
+{secs}
+<script>
+(function(){{
+var bs=[].slice.call(document.querySelectorAll('#lvfilter button'));
+function apply(v){{
+bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.lv===v?'true':'false');}});
+[].forEach.call(document.querySelectorAll('section.band'),function(sec){{
+var cs=sec.querySelectorAll('.card[data-lv]');if(!cs.length)return;var any=false;
+[].forEach.call(cs,function(c){{var ok=!v||c.dataset.lv===v;c.hidden=!ok;if(ok)any=true;}});
+sec.hidden=!any;}});
+}}
+bs.forEach(function(b){{b.addEventListener('click',function(){{history.replaceState(null,'',b.dataset.lv?'#lv'+b.dataset.lv:location.pathname);apply(b.dataset.lv);}});}});
+var m=location.hash.match(/^#lv([123])$/);if(m)apply(m[1]);
+}})();
+</script>"""
     page("shops.html", f"すべての店｜{SITE}", f"韓国レベルアップに掲載している{total}軒の一覧。特集ごとに店を探せます。", body)
 
 
@@ -292,15 +309,35 @@ def build_index(feats, soon):
         shops.append(shop_card(f, s))
         if len(shops) >= NEW_MAX:
             break
-    tops = sorted(top_features(feats), key=lambda f: f["order"], reverse=True)
-    dark_cards = "".join(feature_card(f) for f in tops[:3])
-    dark_cards += "".join(soon_card(s) for s in [x for x in soon if x["kind"] != "market"][: max(0, 3 - len(tops))])
     hero_f = market_hub(feats)
+    by = {f["slug"]: f for f in feats}
     now = season_order()[0]
     now_feats = season_feats(feats, now[0])
+    staples = [by[s] for s in STAPLES if s in by]
+    # 一番上のカード：今の季節 → 屋台 → 市場 → 定番、の順で8つまで
+    slides = []
+    for f in now_feats + [by.get("pojangmacha"), hero_f] + staples:
+        if f and f not in slides:
+            slides.append(f)
+    slides = slides[:8]
+    dishes = [f for f in feats if f["kind"] != "market"]
+    markets = [f for f in feats if f["kind"] == "market"]
+    season_img = next((f["image"] for f in now_feats if f.get("image")), "img/tteok.jpg")
+    def entry(href, image, title, text):
+        return f'''<a class="entry" href="{href}" style="--photo:url({image})"><span class="entry-title">{title}</span><span class="entry-text">{text}</span></a>'''
+    entries = (
+        entry("markets.html", "img/market.jpg", "市場を歩く", f"ソウルと釜山の{len(markets)}か所")
+        + entry("pojangmacha.html", "img/pojangmacha.jpg", "屋台で飲む", f"ポジャンマチャ {len(by['pojangmacha']['shops'])}か所")
+        + entry("features.html", "img/samgyeopsal.jpg", "料理で選ぶ", f"{len(dishes)}の特集")
+        + entry("seasons.html", season_img, "季節で選ぶ", f"いまは{now[1]}の特集 {len(now_feats)}つ")
+    )
+    lvcount = {n: sum(1 for f in feats for s in f["shops"] if shop_level(f, s) == n) for n in LEVELS}
+    lvnote = {1: "はじめての人も行きやすい店。", 2: "日本語の記事はあるが、まだ少ない店。", 3: "韓国語の情報と動画が頼りの店。"}
+    lvboxes = "".join(f'''<a class="lvbox" href="shops.html#lv{n}">{lv(n)}<span class="title">{e(LEVELS[n])}</span><span class="meta">{lvnote[n]}</span><span class="more">{lvcount[n]}軒を見る →</span></a>''' for n in LEVELS)
+    total = sum(len(f["shops"]) for f in feats)
     season_now = ""
     if now_feats:
-        season_now = f"""<section class="band" id="season">
+        season_now = f"""<section class="band wash" id="season">
 <div class="wrap stack">
 <div class="section-head">
 <h2>いまの季節：{now[1]}の特集</h2>
@@ -317,7 +354,17 @@ def build_index(feats, soon):
 <h1>観光客から現地人に<br>レベルアップな件。</h1>
 <p class="lead">市場の中の一軒、地元で通われる冷麺屋、町の食堂。ガイドブックの先にある店を、テーマごとの特集で、見つけ方から注文のしかたまで案内します。人気YouTuberの動画に登場した店には、参考動画も添えています。</p>
 </div>
-{hero_slider(sorted(top_features(feats), key=lambda f: f['order'], reverse=True)[:8])}
+{hero_slider(slides)}
+</div>
+</section>
+
+<section class="band" id="find">
+<div class="wrap stack">
+<div class="section-head">
+<h2>目的から探す</h2>
+<p>{len(feats)}の特集、{total}軒を載せています。</p>
+</div>
+<div class="entries">{entries}</div>
 </div>
 </section>
 
@@ -325,23 +372,47 @@ def build_index(feats, soon):
 <section class="band dark" id="features">
 <div class="wrap stack">
 <div class="section-head">
-<h2>特集</h2>
-<p>市場ごと、料理ごとに店をまとめています。レベルが上がるほど、日本語の情報が少ない場所です。</p>
-{legend()}
+<h2>定番の特集</h2>
+<p>よく知られた料理の特集です。韓国のYouTuberの動画に登場する店を、条件で比べられます。</p>
 </div>
-<div class="cards">{dark_cards}</div>
+<div class="cards">{"".join(feature_card(f) for f in staples)}</div>
 <a class="text-link" href="features.html">すべての特集を見る →</a>
 </div>
 </section>
 
-<section class="band" id="shops">
+<section class="band" id="levels">
+<div class="wrap stack">
+<div class="section-head">
+<h2>レベルで選ぶ</h2>
+<p>レベルは、日本語の情報の少なさです。数字が上がるほど、現地の人しか知らない店に近づきます。</p>
+</div>
+<div class="lvboxes">{lvboxes}</div>
+</div>
+</section>
+
+<section class="band wash" id="shops">
 <div class="wrap stack">
 <div class="section-head">
 <h2>新着の店</h2>
-<p>最近追加した6軒です。店名を選ぶと、その店のくわしいページに移動します。</p>
+<p>最近追加した{NEW_MAX}軒です。</p>
 </div>
 <div class="cards">{''.join(shops)}</div>
 <a class="text-link" href="shops.html">すべての店を見る →</a>
+</div>
+</section>
+
+<section class="band" id="how">
+<div class="wrap stack">
+<div class="section-head">
+<h2>このサイトの調べ方</h2>
+<p>掲載店は、現地では確かめていません。そのかわり、次の3つを決めています。</p>
+</div>
+<div class="hows">
+<div class="how"><span class="how-n">1</span><span class="title">動画に登場する店が中心</span><span class="meta">韓国のYouTuberが実際に食べに行った店を中心に載せています。広告と書かれた動画や、テレビ番組の切り抜きは使いません。</span></div>
+<div class="how"><span class="how-n">2</span><span class="title">地図アプリで照合</span><span class="meta">韓国の地図アプリで店の場所、営業時間、値段を確かめます。見つからない店と、評価が3.0点より低い店は載せません。</span></div>
+<div class="how"><span class="how-n">3</span><span class="title">分からないことは書く</span><span class="meta">確かめられなかった値段や時間は「未確認」と書きます。行く前に、最新の営業状況を確かめてください。</span></div>
+</div>
+<a class="text-link" href="about.html">くわしい方針を読む →</a>
 </div>
 </section>"""
     page(

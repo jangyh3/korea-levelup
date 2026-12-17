@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=52331529">
+<link rel="stylesheet" href="style.css?v=36e04d14">
 </head>
 <body>
 <header class="site-header">
@@ -28,28 +28,29 @@
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ すべての店</p>
 <h1>すべての店</h1>
-<p class="lead">掲載している261軒を、特集ごとに並べています。</p>
+<p class="lead">掲載している261軒を、特集ごとに並べています。レベルで絞りこめます。</p>
+<div class="filters" id="lvfilter"><button type="button" aria-pressed="true" data-lv="">すべて</button><button type="button" aria-pressed="false" data-lv="1">Lv.1 ガイドブックの定番</button><button type="button" aria-pressed="false" data-lv="2">Lv.2 日本語の記事が出始めた場所</button><button type="button" aria-pressed="false" data-lv="3">Lv.3 日本語の情報がほとんどない場所</button></div>
 </div>
 </section>
 <section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="geumnam.html">金南市場</a></h2><p>4軒</p></div>
-<div class="cards"><a class="card" href="shop-golmok-naengmyeon.html">
+<div class="cards"><a class="card" href="shop-golmok-naengmyeon.html" data-lv="3">
 <span class="tag">冷麺 ・ 蒸し餃子</span>
 <span class="title">コルモク冷麺</span>
 <span class="meta">冷麺 10,000ウォン</span>
 <span class="meta">金南市場 ・ ソウル ・ 城東区</span>
-</a><a class="card" href="shop-buwon-naengmyeon.html">
+</a><a class="card" href="shop-buwon-naengmyeon.html" data-lv="3">
 <span class="tag">冷麺 ・ 餅と餃子のスープ</span>
 <span class="title">プウォン冷麺</span>
 <span class="meta">冷麺 11,000ウォン</span>
 <span class="meta">金南市場 ・ ソウル ・ 城東区</span>
-</a><a class="card" href="shop-kimgyeongja-kalguksu.html">
+</a><a class="card" href="shop-kimgyeongja-kalguksu.html" data-lv="3">
 <span class="tag">ポッサム ・ 手打ち麺</span>
 <span class="title">キムギョンジャ元祖ソンカルグクス・ポッサム</span>
 <span class="meta">カルジェビ 5,000ウォン</span>
 <span class="meta">金南市場 ・ ソウル ・ 城東区</span>
-</a><a class="card" href="shop-jinmi-gopchang.html">
+</a><a class="card" href="shop-jinmi-gopchang.html" data-lv="3">
 <span class="tag">野菜コプチャン ・ マクチャン</span>
 <span class="title">チンミ・コプチャン</span>
 <span class="meta">野菜コプチャン 1人前 10,000ウォン</span>
@@ -59,52 +60,52 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="tteokbokki.html">トッポッキ特集</a></h2><p>10軒</p></div>
-<div class="cards"><a class="card" href="shop-hongine-tteokbokki.html">
+<div class="cards"><a class="card" href="shop-hongine-tteokbokki.html" data-lv="3">
 <span class="tag">トッポッキ ・ 揚げ餃子</span>
 <span class="title">ホンイネ昔トッポッキ</span>
 <span class="meta">トッポッキ 4,000ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeong-halmeoni-gireum.html">
+</a><a class="card" href="shop-jeong-halmeoni-gireum.html" data-lv="1">
 <span class="tag">油トッポッキ ・ 市場</span>
 <span class="title">元祖チョンハルモニ油トッポッキ</span>
 <span class="meta">油トッポッキ 5,000ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-byeongangsoe.html">
+</a><a class="card" href="shop-byeongangsoe.html" data-lv="2">
 <span class="tag">トッポッキ ・ おでん</span>
 <span class="title">アックジョン・ピョンガンセトッポッキ</span>
 <span class="meta">トッポッキ4本（1人前）5,000ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-eunhye-jeukseok.html">
+</a><a class="card" href="shop-eunhye-jeukseok.html" data-lv="2">
 <span class="tag">即席トッポッキ ・ ジャジャン味</span>
 <span class="title">ウネ即席トッポッキ</span>
 <span class="meta">2人前セット 15,000ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-galhyeondong-halmeoni.html">
+</a><a class="card" href="shop-galhyeondong-halmeoni.html" data-lv="3">
 <span class="tag">トッポッキ ・ スンデ</span>
 <span class="title">カリョンドン・ハルモニトッポッキ</span>
 <span class="meta">トッポッキ 4,000ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ingkkone-tteokbokki.html">
+</a><a class="card" href="shop-ingkkone-tteokbokki.html" data-lv="3">
 <span class="tag">トッポッキ ・ ミニキンパ</span>
 <span class="title">インコネトッポッキ</span>
 <span class="meta">コルゴル・トッポッキ 4,000ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-tteoksan.html">
+</a><a class="card" href="shop-tteoksan.html" data-lv="3">
 <span class="tag">トッポッキ ・ 天ぷら</span>
 <span class="title">トクサン</span>
 <span class="meta">トッポッキ 3,500ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-kokkiri-tteokbokki.html">
+</a><a class="card" href="shop-kokkiri-tteokbokki.html" data-lv="3">
 <span class="tag">即席トッポッキ ・ 炒めご飯</span>
 <span class="title">コッキリ即席トッポッキ</span>
 <span class="meta">1人前 2,000ウォン（2024年7月時点）</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sijang-tteokbokki.html">
+</a><a class="card" href="shop-sijang-tteokbokki.html" data-lv="3">
 <span class="tag">トッポッキ ・ スンデ</span>
 <span class="title">シジャントッポッキ</span>
 <span class="meta">トッポッキ 4,500ウォン</span>
 <span class="meta">トッポッキ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-apple-house.html">
+</a><a class="card" href="shop-apple-house.html" data-lv="2">
 <span class="tag">即席トッポッキ ・ 和え焼き餃子</span>
 <span class="title">アップルハウス</span>
 <span class="meta">即席トッポッキ 1人前 4,500ウォン</span>
@@ -114,47 +115,47 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="gukbap.html">クッパ特集</a></h2><p>9軒</p></div>
-<div class="cards"><a class="card" href="shop-goheungjip.html">
+<div class="cards"><a class="card" href="shop-goheungjip.html" data-lv="3">
 <span class="tag">スンデクッ ・ 市場</span>
 <span class="title">コフンチプ</span>
 <span class="meta">スンデクッ 10,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yongmun-haejangguk.html">
+</a><a class="card" href="shop-yongmun-haejangguk.html" data-lv="2">
 <span class="tag">ヘジャンクッ ・ 早朝営業</span>
 <span class="title">ヨンムン・ヘジャンクッ</span>
 <span class="meta">ヘジャンクッ 12,000ウォン（2026年11月時点）</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-byeolmi-kongnamul.html">
+</a><a class="card" href="shop-byeolmi-kongnamul.html" data-lv="3">
 <span class="tag">コンナムルクッパ ・ 朝食</span>
 <span class="title">ピョルミ・コンナムルクッパ</span>
 <span class="meta">コンナムルクッパ 10,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-misu-gukbap.html">
+</a><a class="card" href="shop-misu-gukbap.html" data-lv="3">
 <span class="tag">テジクッパ ・ 澄んだスープ</span>
 <span class="title">ミスクッパ 本店</span>
 <span class="meta">テジクッパ 10,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-wolgang-dwaeji.html">
+</a><a class="card" href="shop-wolgang-dwaeji.html" data-lv="2">
 <span class="tag">釜山式テジクッパ</span>
 <span class="title">ウォルガン釜山テジクッパ</span>
 <span class="meta">テジクッパ 12,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hyeongje-someori.html">
+</a><a class="card" href="shop-hyeongje-someori.html" data-lv="3">
 <span class="tag">ソモリクッパ</span>
 <span class="title">ヒョンジェ・ソモリクッパ</span>
 <span class="meta">ソモリクッパ 8,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gyeongdong-sikdang.html">
+</a><a class="card" href="shop-gyeongdong-sikdang.html" data-lv="3">
 <span class="tag">ソモリクッパ ・ 市場</span>
 <span class="title">キョンドン食堂</span>
 <span class="meta">ソモリクッパ 12,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hampyeongjip.html">
+</a><a class="card" href="shop-hampyeongjip.html" data-lv="3">
 <span class="tag">鶏コムタン ・ ソモリクッパ ・ 市場</span>
 <span class="title">ハムピョンチプ</span>
 <span class="meta">鶏コムタン 9,000ウォン</span>
 <span class="meta">クッパ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yet-gomtangjip.html">
+</a><a class="card" href="shop-yet-gomtangjip.html" data-lv="3">
 <span class="tag">コムタン ・ 市場</span>
 <span class="title">イェッ・コムタンチプ</span>
 <span class="meta">澄んだコムタン 8,000ウォン</span>
@@ -164,27 +165,27 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="yeongcheon.html">霊泉市場</a></h2><p>5軒</p></div>
-<div class="cards"><a class="card" href="shop-dalin-kkwabaegi.html">
+<div class="cards"><a class="card" href="shop-dalin-kkwabaegi.html" data-lv="3">
 <span class="tag">ツイストドーナツ ・ 食べ歩き</span>
 <span class="title">タリン・クァベギ</span>
 <span class="meta">クァベギ 2個 1,000ウォン</span>
 <span class="meta">霊泉市場 ・ ソウル ・ 西大門区</span>
-</a><a class="card" href="shop-manna-gimbap.html">
+</a><a class="card" href="shop-manna-gimbap.html" data-lv="3">
 <span class="tag">キンパ</span>
 <span class="title">マンナ・キンパ</span>
 <span class="meta">キンパ 3,000ウォンから</span>
 <span class="meta">霊泉市場 ・ ソウル ・ 西大門区</span>
-</a><a class="card" href="shop-choiga-sanghoe.html">
+</a><a class="card" href="shop-choiga-sanghoe.html" data-lv="3">
 <span class="tag">トッカルビ ・ 持ち帰り</span>
 <span class="title">チェガ商会</span>
 <span class="meta">トッカルビ 10,000ウォン</span>
 <span class="meta">霊泉市場 ・ ソウル ・ 西大門区</span>
-</a><a class="card" href="shop-vietnam-sijang-ssalguksu.html">
+</a><a class="card" href="shop-vietnam-sijang-ssalguksu.html" data-lv="3">
 <span class="tag">ベトナムのフォー ・ 市場</span>
 <span class="title">ベトナム市場サルグクス 本店</span>
 <span class="meta">フォー 9,000ウォン</span>
 <span class="meta">霊泉市場 ・ ソウル ・ 西大門区</span>
-</a><a class="card" href="shop-yujinne-jeonjip.html">
+</a><a class="card" href="shop-yujinne-jeonjip.html" data-lv="3">
 <span class="tag">チヂミ ・ 緑豆のお焼き</span>
 <span class="title">ユジンネ・ジョンチプ</span>
 <span class="meta">キムチのチヂミ 5,000ウォン</span>
@@ -194,32 +195,32 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="samgyeopsal.html">サムギョプサル特集</a></h2><p>6軒</p></div>
-<div class="cards"><a class="card" href="shop-daeha-sikdang.html">
+<div class="cards"><a class="card" href="shop-daeha-sikdang.html" data-lv="2">
 <span class="tag">サムギョプサル ・ 釜のふた焼き</span>
 <span class="title">テハ食堂</span>
 <span class="meta">サムギョプサル 600g 44,000ウォン</span>
 <span class="meta">サムギョプサル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sinmi-sikdang.html">
+</a><a class="card" href="shop-sinmi-sikdang.html" data-lv="2">
 <span class="tag">サムギョプサル ・ 釜のふた焼き</span>
 <span class="title">シンミ食堂</span>
 <span class="meta">生サムギョプサル 200g 19,000ウォン</span>
 <span class="meta">サムギョプサル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-uchon-sutbul.html">
+</a><a class="card" href="shop-uchon-sutbul.html" data-lv="3">
 <span class="tag">サムギョプサル ・ 炭火</span>
 <span class="title">ウチョン・スップルカルビ</span>
 <span class="meta">サムギョプサル 180g 17,000ウォン</span>
 <span class="meta">サムギョプサル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-duri-sikdang.html">
+</a><a class="card" href="shop-duri-sikdang.html" data-lv="3">
 <span class="tag">冷凍サムギョプサル ・ 定食</span>
 <span class="title">トゥリ食堂</span>
 <span class="meta">冷凍サムギョプサル 1人前 10,000ウォン（2026年9月時点）</span>
 <span class="meta">サムギョプサル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-manbok-jeongyukjeom.html">
+</a><a class="card" href="shop-manbok-jeongyukjeom.html" data-lv="3">
 <span class="tag">サムギョプサル ・ 精肉店の食堂</span>
 <span class="title">マンボク精肉店</span>
 <span class="meta">価格は未確認</span>
 <span class="meta">サムギョプサル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yeonhwa-jeongwon.html">
+</a><a class="card" href="shop-yeonhwa-jeongwon.html" data-lv="3">
 <span class="tag">サムギョプサル定食 ・ 1人OK</span>
 <span class="title">ヨンファジョンウォン</span>
 <span class="meta">1人用のサムギョプサル定食（価格は未確認）</span>
@@ -229,17 +230,17 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="mangwon.html">望遠市場</a></h2><p>3軒</p></div>
-<div class="cards"><a class="card" href="shop-mangwon-sonkalguksu.html">
+<div class="cards"><a class="card" href="shop-mangwon-sonkalguksu.html" data-lv="2">
 <span class="tag">手打ちカルグクス</span>
 <span class="title">望遠市場ソンカルグクス</span>
 <span class="meta">カルグクス 5,000ウォン</span>
 <span class="meta">望遠市場 ・ ソウル ・ 麻浦区</span>
-</a><a class="card" href="shop-qs-dakgangjeong.html">
+</a><a class="card" href="shop-qs-dakgangjeong.html" data-lv="2">
 <span class="tag">タッカンジョン ・ 食べ歩き</span>
 <span class="title">キュース・タッカンジョン</span>
 <span class="meta">味を選べる鶏の甘辛揚げ（価格は未確認）</span>
 <span class="meta">望遠市場 ・ ソウル ・ 麻浦区</span>
-</a><a class="card" href="shop-wooyirak.html">
+</a><a class="card" href="shop-wooyirak.html" data-lv="2">
 <span class="tag">とうがらしの天ぷら ・ マッコリ</span>
 <span class="title">ウイラク 望遠本店</span>
 <span class="meta">とうがらしの天ぷら 3個 11,000ウォン</span>
@@ -249,22 +250,22 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="suyu.html">水踰市場</a></h2><p>4軒</p></div>
-<div class="cards"><a class="card" href="shop-suyu-yet-gomtangjip.html">
+<div class="cards"><a class="card" href="shop-suyu-yet-gomtangjip.html" data-lv="3">
 <span class="tag">コムタン ・ 冷麺</span>
 <span class="title">イェッ・コムタンチプ</span>
 <span class="meta">澄んだコムタン 8,000ウォン</span>
 <span class="meta">水踰市場 ・ ソウル ・ 江北区</span>
-</a><a class="card" href="shop-muan-jokbal.html">
+</a><a class="card" href="shop-muan-jokbal.html" data-lv="3">
 <span class="tag">チョッパル（豚足）</span>
 <span class="title">ムアン・チョッパル 水踰在来市場本店</span>
 <span class="meta">王チョッパル（中）36,000ウォン</span>
 <span class="meta">水踰市場 ・ ソウル ・ 江北区</span>
-</a><a class="card" href="shop-dubuwang-kimgangsan.html">
+</a><a class="card" href="shop-dubuwang-kimgangsan.html" data-lv="3">
 <span class="tag">手作り豆腐 ・ 持ち帰り</span>
 <span class="title">トゥブワン・キムガンサン</span>
 <span class="meta">黒ごまの豆腐（価格は未確認）</span>
 <span class="meta">水踰市場 ・ ソウル ・ 江北区</span>
-</a><a class="card" href="shop-eunhui-hongeo.html">
+</a><a class="card" href="shop-eunhui-hongeo.html" data-lv="3">
 <span class="tag">ホンオ（エイ）の和え物 ・ 上級者向け</span>
 <span class="title">ウニ・ホンオフェ</span>
 <span class="meta">エイの刺身の和え物（価格は未確認）</span>
@@ -274,27 +275,27 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="samgyetang.html">サムゲタン特集</a></h2><p>5軒</p></div>
-<div class="cards"><a class="card" href="shop-cheonil-samgyetang.html">
+<div class="cards"><a class="card" href="shop-cheonil-samgyetang.html" data-lv="3">
 <span class="tag">サムゲタン ・ 老舗</span>
 <span class="title">チョニル・サムゲタン</span>
 <span class="meta">サムゲタン 16,000ウォン</span>
 <span class="meta">サムゲタン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gangwonjeong.html">
+</a><a class="card" href="shop-gangwonjeong.html" data-lv="3">
 <span class="tag">サムゲタン</span>
 <span class="title">カンウォンジョン・サムゲタン</span>
 <span class="meta">サムゲタン 18,000ウォン</span>
 <span class="meta">サムゲタン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-samdae-samgye.html">
+</a><a class="card" href="shop-samdae-samgye.html" data-lv="2">
 <span class="tag">サムゲタン ・ 変わり種</span>
 <span class="title">サムデ・サムゲジャンイン</span>
 <span class="meta">松の実サムゲタン 19,500ウォン</span>
 <span class="meta">サムゲタン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-tosokchon.html">
+</a><a class="card" href="shop-tosokchon.html" data-lv="1">
 <span class="tag">サムゲタン ・ 定番</span>
 <span class="title">土俗村（トソクチョン）サムゲタン</span>
 <span class="meta">サムゲタン 20,000ウォン</span>
 <span class="meta">サムゲタン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-goryeo-samgyetang.html">
+</a><a class="card" href="shop-goryeo-samgyetang.html" data-lv="1">
 <span class="tag">サムゲタン ・ 定番</span>
 <span class="title">高麗サムゲタン 市庁本店</span>
 <span class="meta">サムゲタン 20,000ウォン</span>
@@ -304,82 +305,82 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="chicken.html">チキン特集</a></h2><p>16軒</p></div>
-<div class="cards"><a class="card" href="shop-odong-tongdak.html">
+<div class="cards"><a class="card" href="shop-odong-tongdak.html" data-lv="3">
 <span class="tag">丸鶏 ・ 市場の鶏通り</span>
 <span class="title">オドン・トンダク</span>
 <span class="meta">フライド（大）19,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sindang-jeongi.html">
+</a><a class="card" href="shop-sindang-jeongi.html" data-lv="3">
 <span class="tag">電気焼きの丸鶏 ・ 格安</span>
 <span class="title">新堂チョンギ・トンダク</span>
 <span class="meta">電気焼きの丸鶏の定食 7,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yeongi-hof.html">
+</a><a class="card" href="shop-yeongi-hof.html" data-lv="3">
 <span class="tag">チキン ・ ビアホール</span>
 <span class="title">ヨンイ・ホプ</span>
 <span class="meta">カレーチキン 19,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-banpo-chicken.html">
+</a><a class="card" href="shop-banpo-chicken.html" data-lv="2">
 <span class="tag">電気焼き ・ にんにくチキン</span>
 <span class="title">パンポ・チキン</span>
 <span class="meta">にんにくの電気焼き 22,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jjinine-tongdak.html">
+</a><a class="card" href="shop-jjinine-tongdak.html" data-lv="3">
 <span class="tag">丸鶏 ・ 格安</span>
 <span class="title">チニネ・マヤク・トンダク 塩里2号店</span>
 <span class="meta">フライド 13,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yangpyeong-dakjip.html">
+</a><a class="card" href="shop-yangpyeong-dakjip.html" data-lv="3">
 <span class="tag">チキン ・ 町の鶏屋</span>
 <span class="title">ヤンピョン・タッチプ</span>
 <span class="meta">昔ながらのチキン（価格は未確認）</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-namwon-tongdak.html">
+</a><a class="card" href="shop-namwon-tongdak.html" data-lv="3">
 <span class="tag">丸鶏 ・ 市場の鶏通り</span>
 <span class="title">ナムォン・トンダク 別館</span>
 <span class="meta">半々（大）21,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-wonjo-maneul-tongdak.html">
+</a><a class="card" href="shop-wonjo-maneul-tongdak.html" data-lv="3">
 <span class="tag">にんにくの丸鶏</span>
 <span class="title">元祖マヌル・トンダク 文来本店</span>
 <span class="meta">にんにくの丸鶏 22,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-green-hof.html">
+</a><a class="card" href="shop-green-hof.html" data-lv="3">
 <span class="tag">チキン ・ ビアホール</span>
 <span class="title">グリーン・ホプ</span>
 <span class="meta">昔ながらのチキン 22,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seoul-dakjip.html">
+</a><a class="card" href="shop-seoul-dakjip.html" data-lv="3">
 <span class="tag">丸鶏 ・ 町の鶏屋</span>
 <span class="title">ソウル・タッチプ</span>
 <span class="meta">1羽 8,000ウォン（2026年1月時点）</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seoulsup-nurungji.html">
+</a><a class="card" href="shop-seoulsup-nurungji.html" data-lv="3">
 <span class="tag">薪焼きの丸鶏 ・ おこげ</span>
 <span class="title">ソウルの森ヌルンジ・トンダク</span>
 <span class="meta">おこげの丸鶏 24,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-mirak-chicken.html">
+</a><a class="card" href="shop-mirak-chicken.html" data-lv="2">
 <span class="tag">にんにくチキン ・ ビアホール</span>
 <span class="title">ミラク・チキン 景福宮本店</span>
 <span class="meta">鉄板にんにくチキン 22,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hannam-hanbang.html">
+</a><a class="card" href="shop-hannam-hanbang.html" data-lv="2">
 <span class="tag">薪焼きの丸鶏</span>
 <span class="title">漢南洞ハンバン・トンダク</span>
 <span class="meta">韓方の丸鶏 22,000ウォン</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-byeolhana-chicken.html">
+</a><a class="card" href="shop-byeolhana-chicken.html" data-lv="3">
 <span class="tag">チキン ・ ビアホール</span>
 <span class="title">ピョルハナ・チキン</span>
 <span class="meta">昔ながらのフライド（価格は未確認）</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hansin-chicken-hof.html">
+</a><a class="card" href="shop-hansin-chicken-hof.html" data-lv="3">
 <span class="tag">チキン ・ ビアホール</span>
 <span class="title">ハンシン・チキン・ホプ</span>
 <span class="meta">昔ながらのチキン（価格は未確認）</span>
 <span class="meta">チキン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gyeyeolsa.html">
+</a><a class="card" href="shop-gyeyeolsa.html" data-lv="2">
 <span class="tag">フライドチキン ・ 有名店</span>
 <span class="title">ケヨルサ（鶏熱社）</span>
 <span class="meta">フライドチキン 24,000ウォン</span>
@@ -389,27 +390,27 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="jokbal.html">チョッパル特集</a></h2><p>5軒</p></div>
-<div class="cards"><a class="card" href="shop-hwagok-yeongyang.html">
+<div class="cards"><a class="card" href="shop-hwagok-yeongyang.html" data-lv="3">
 <span class="tag">チョッパル ・ 市場</span>
 <span class="title">禾谷ヨンヤン・チョッパル</span>
 <span class="meta">チョッパル（中）42,000ウォン</span>
 <span class="meta">チョッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seongsu-jokbal.html">
+</a><a class="card" href="shop-seongsu-jokbal.html" data-lv="2">
 <span class="tag">チョッパル</span>
 <span class="title">聖水チョッパル</span>
 <span class="meta">チョッパル（中）45,000ウォン</span>
 <span class="meta">チョッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yeongdong-jokbal.html">
+</a><a class="card" href="shop-yeongdong-jokbal.html" data-lv="2">
 <span class="tag">チョッパル</span>
 <span class="title">ヨンドン・チョッパル 本店</span>
 <span class="meta">王チョッパル（大）49,000ウォン</span>
 <span class="meta">チョッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ttungttungi-halmeoni.html">
+</a><a class="card" href="shop-ttungttungi-halmeoni.html" data-lv="2">
 <span class="tag">チョッパル ・ 奨忠洞</span>
 <span class="title">トゥントゥンイ・ハルモニチプ</span>
 <span class="meta">チョッパル 30,000ウォンから</span>
 <span class="meta">チョッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-manjok-ohyang.html">
+</a><a class="card" href="shop-manjok-ohyang.html" data-lv="1">
 <span class="tag">五香チョッパル ・ 定番</span>
 <span class="title">満足五香チョッパル 市庁店</span>
 <span class="meta">五香チョッパル（中）39,000ウォン</span>
@@ -419,32 +420,32 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="dakbal.html">タッパル特集</a></h2><p>6軒</p></div>
-<div class="cards"><a class="card" href="shop-naeuri-sutbul.html">
+<div class="cards"><a class="card" href="shop-naeuri-sutbul.html" data-lv="3">
 <span class="tag">タッパル ・ 炭火焼き</span>
 <span class="title">ナウリ炭火タッパル</span>
 <span class="meta">骨なしタッパルの炭火焼き 16,000ウォン</span>
 <span class="meta">タッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seogine-kkotdakbal.html">
+</a><a class="card" href="shop-seogine-kkotdakbal.html" data-lv="3">
 <span class="tag">タッパル ・ 炭火焼き</span>
 <span class="title">ソギネ・コッタッパル</span>
 <span class="meta">炭火焼きのタッパル 1皿 25,000ウォン</span>
 <span class="meta">タッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jippul-dakbal.html">
+</a><a class="card" href="shop-jippul-dakbal.html" data-lv="3">
 <span class="tag">タッパル ・ わら焼き</span>
 <span class="title">チップル・タッパル</span>
 <span class="meta">わら焼きのタッパル 1人前 16,000ウォン</span>
 <span class="meta">タッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeonguk-tongil.html">
+</a><a class="card" href="shop-jeonguk-tongil.html" data-lv="3">
 <span class="tag">タッパル ・ 汁あり</span>
 <span class="title">チョングク・トンイル・タッパル</span>
 <span class="meta">タッパル 1人前 13,000ウォン</span>
 <span class="meta">タッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ujeong-dakbal.html">
+</a><a class="card" href="shop-ujeong-dakbal.html" data-lv="3">
 <span class="tag">タッパル ・ 汁あり</span>
 <span class="title">ウジョン</span>
 <span class="meta">汁ありのタッパル（価格は未確認）</span>
 <span class="meta">タッパル特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ahyeon-dakbal.html">
+</a><a class="card" href="shop-ahyeon-dakbal.html" data-lv="3">
 <span class="tag">タッパル ・ 激辛</span>
 <span class="title">アヒョン・タッパル</span>
 <span class="meta">タッパル 17,000ウォン</span>
@@ -454,72 +455,72 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="gopchang.html">コプチャン特集</a></h2><p>14軒</p></div>
-<div class="cards"><a class="card" href="shop-singiru-hwangso.html">
+<div class="cards"><a class="card" href="shop-singiru-hwangso.html" data-lv="3">
 <span class="tag">牛ホルモン焼き</span>
 <span class="title">シンギル・ファンソコプチャン</span>
 <span class="meta">盛り合わせ 1人前 15,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jongam-sogopchang.html">
+</a><a class="card" href="shop-jongam-sogopchang.html" data-lv="3">
 <span class="tag">牛ホルモン焼き ・ 格安</span>
 <span class="title">チョンアムドン元祖ソコプチャン</span>
 <span class="meta">牛コプチャン 10,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-boramine-gopchang.html">
+</a><a class="card" href="shop-boramine-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン ・ 黄鶴洞のホルモン通り</span>
 <span class="title">ポラミネ・コプチャン</span>
 <span class="meta">野菜コプチャン 14,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hyewon-gopchang.html">
+</a><a class="card" href="shop-hyewon-gopchang.html" data-lv="3">
 <span class="tag">スンデとホルモンの炒め物 ・ 市場</span>
 <span class="title">ヘウォン・コプチャン</span>
 <span class="meta">スンデ・コプチャン炒め 12,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-eunha-gopchang.html">
+</a><a class="card" href="shop-eunha-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン鍋</span>
 <span class="title">ウナ・コプチャン</span>
 <span class="meta">豚コプチャン鍋（小）30,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yesanjip-gopchang.html">
+</a><a class="card" href="shop-yesanjip-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン ・ 練炭焼き</span>
 <span class="title">イェサンチプ・コプチャン</span>
 <span class="meta">野菜コプチャン 12,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-isu-jongno-gopchang.html">
+</a><a class="card" href="shop-isu-jongno-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン ・ 市場</span>
 <span class="title">梨水チョンノ・コプチャン</span>
 <span class="meta">コプチャン炒め 13,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ttaengcho-gopchang.html">
+</a><a class="card" href="shop-ttaengcho-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン ・ 24時間</span>
 <span class="title">テンチョ・コプチャン</span>
 <span class="meta">野菜コプチャン 14,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeil-jokbal-gopchang.html">
+</a><a class="card" href="shop-jeil-jokbal-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン ・ 格安</span>
 <span class="title">チェイル・チョッパル・コプチャン</span>
 <span class="meta">コプチャン 1人前 7,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gwangju-seoul-gopchang.html">
+</a><a class="card" href="shop-gwangju-seoul-gopchang.html" data-lv="3">
 <span class="tag">豚ホルモン ・ 炭火焼き</span>
 <span class="title">光州ソウル・コプチャン 往十里駅店</span>
 <span class="meta">炭火焼きのコプチャン（価格は未確認）</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-daemyeong-sogopchang.html">
+</a><a class="card" href="shop-daemyeong-sogopchang.html" data-lv="3">
 <span class="tag">牛ホルモン焼き</span>
 <span class="title">テミョン・ソコプチャン</span>
 <span class="meta">生の牛コプチャン 1人前 30,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-cheongeoram.html">
+</a><a class="card" href="shop-cheongeoram.html" data-lv="2">
 <span class="tag">牛ホルモン鍋</span>
 <span class="title">チョンオラム 2号店</span>
 <span class="meta">コプチャン鍋（中）35,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gwon-yeongsu-jeongol.html">
+</a><a class="card" href="shop-gwon-yeongsu-jeongol.html" data-lv="2">
 <span class="tag">牛ホルモン鍋 ・ 市場</span>
 <span class="title">クォン・ヨンス大家チョンゴル</span>
 <span class="meta">韓牛コプチャン鍋（2人前）50,000ウォン</span>
 <span class="meta">コプチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeil-gopchang.html">
+</a><a class="card" href="shop-jeil-gopchang.html" data-lv="2">
 <span class="tag">牛ホルモン焼き ・ 有名店</span>
 <span class="title">チェイル・コプチャン 本店</span>
 <span class="meta">盛り合わせ（2人）63,000ウォン</span>
@@ -529,42 +530,42 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="naengmyeon.html">冷麺特集</a></h2><p>8軒</p></div>
-<div class="cards"><a class="card" href="shop-jonghap-naengmyeon.html">
+<div class="cards"><a class="card" href="shop-jonghap-naengmyeon.html" data-lv="3">
 <span class="tag">町の冷麺 ・ 朝から</span>
 <span class="title">チョンハプ冷麺</span>
 <span class="meta">冷麺 7,000ウォン</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-uri-naengmyeon.html">
+</a><a class="card" href="shop-uri-naengmyeon.html" data-lv="3">
 <span class="tag">町の冷麺 ・ 辛さを選べる</span>
 <span class="title">ウリ冷麺 弘済店</span>
 <span class="meta">冷麺 7,000ウォン</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-obokjeong.html">
+</a><a class="card" href="shop-obokjeong.html" data-lv="3">
 <span class="tag">町の冷麺 ・ 老舗</span>
 <span class="title">オボクチョン</span>
 <span class="meta">水冷麺 8,000ウォン</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sancheon-chik.html">
+</a><a class="card" href="shop-sancheon-chik.html" data-lv="3">
 <span class="tag">葛冷麺</span>
 <span class="title">サンチョン葛冷麺専門</span>
 <span class="meta">葛の水冷麺 10,000ウォン</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yujin-sikdang.html">
+</a><a class="card" href="shop-yujin-sikdang.html" data-lv="2">
 <span class="tag">平壌冷麺 ・ 手ごろ</span>
 <span class="title">ユジン食堂</span>
 <span class="meta">平壌冷麺 11,000ウォン</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jinmi-pyeongyang.html">
+</a><a class="card" href="shop-jinmi-pyeongyang.html" data-lv="2">
 <span class="tag">平壌冷麺</span>
 <span class="title">チンミ平壌冷麺 本館</span>
 <span class="meta">平壌冷麺（価格は未確認）</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yeongdeungpo-hamheung.html">
+</a><a class="card" href="shop-yeongdeungpo-hamheung.html" data-lv="3">
 <span class="tag">咸興冷麺</span>
 <span class="title">咸興冷麺（永登浦）</span>
 <span class="meta">刺身冷麺 14,000ウォン</span>
 <span class="meta">冷麺特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-heungnamjip.html">
+</a><a class="card" href="shop-heungnamjip.html" data-lv="2">
 <span class="tag">咸興冷麺 ・ 元祖</span>
 <span class="title">五壮洞フンナムチプ 本店</span>
 <span class="meta">刺身のビビン冷麺 15,000ウォン</span>
@@ -574,57 +575,57 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="tteok.html">お餅特集</a></h2><p>11軒</p></div>
-<div class="cards"><a class="card" href="shop-gwangjang-60nyeon.html">
+<div class="cards"><a class="card" href="shop-gwangjang-60nyeon.html" data-lv="3">
 <span class="tag">チャプサルトック ・ 市場</span>
 <span class="title">60年伝統トッチプ（広蔵市場）</span>
 <span class="meta">チャプサルトック 6個 4,500ウォン</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-haengbokhan-tteokjip.html">
+</a><a class="card" href="shop-haengbokhan-tteokjip.html" data-lv="3">
 <span class="tag">チーズ餅 ・ 餅カフェ</span>
 <span class="title">ヘンボッカン・トッチプ</span>
 <span class="meta">チーズ餅 4,000ウォン（2026年の動画時点）</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-myeongseong-tteok.html">
+</a><a class="card" href="shop-myeongseong-tteok.html" data-lv="3">
 <span class="tag">ソンピョン ・ 行列</span>
 <span class="title">ミョンソン・トク専門店</span>
 <span class="meta">ソンピョン（価格は未確認）</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-tteokmadang.html">
+</a><a class="card" href="shop-tteokmadang.html" data-lv="3">
 <span class="tag">黒ごまインジョルミ ・ 餅カフェ</span>
 <span class="title">パンベドン・トクマダン</span>
 <span class="meta">インジョルミとコーヒーのセット 4,500ウォン</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gyeonggi-tteokjip.html">
+</a><a class="card" href="shop-gyeonggi-tteokjip.html" data-lv="2">
 <span class="tag">よもぎ餅 ・ 有名店</span>
 <span class="title">キョンギ・トッチプ</span>
 <span class="meta">イティ餅 2,800ウォン</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeyeong-tteokbang.html">
+</a><a class="card" href="shop-jeyeong-tteokbang.html" data-lv="3">
 <span class="tag">蒸し餅 ・ 予約のみ</span>
 <span class="title">チェヨン・トッパン</span>
 <span class="meta">えんどう豆のシルトック 1個 1,650ウォン</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gureum-tteok.html">
+</a><a class="card" href="shop-gureum-tteok.html" data-lv="2">
 <span class="tag">クルムトック ・ 黒ごまインジョルミ</span>
 <span class="title">クルムトック（方背洞）</span>
 <span class="meta">クルムトック 10,000ウォン</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-obok-tteokjip.html">
+</a><a class="card" href="shop-obok-tteokjip.html" data-lv="2">
 <span class="tag">創作の餅 ・ 聖水</span>
 <span class="title">オボク・トッチプ</span>
 <span class="meta">餅 3,500ウォンから</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-dosuhyang.html">
+</a><a class="card" href="shop-dosuhyang.html" data-lv="2">
 <span class="tag">北式のインジョルミ ・ 贈り物</span>
 <span class="title">トスヒャン</span>
 <span class="meta">インジョルミ（小）26,000ウォン</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gongju-tteok.html">
+</a><a class="card" href="shop-gongju-tteok.html" data-lv="2">
 <span class="tag">黒ごまインジョルミ ・ 贈り物</span>
 <span class="title">狎鴎亭コンジュトク</span>
 <span class="meta">黒ごまインジョルミ 1号 20,000ウォン（2026年の動画時点）</span>
 <span class="meta">お餅特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-howondang.html">
+</a><a class="card" href="shop-howondang.html" data-lv="2">
 <span class="tag">宮中の餅 ・ 薬菓</span>
 <span class="title">ホウォンダン 狎鴎亭本店</span>
 <span class="meta">宮中のトゥトプトックと薬菓（価格は未確認）</span>
@@ -634,37 +635,37 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="jeon.html">チヂミ特集</a></h2><p>7軒</p></div>
-<div class="cards"><a class="card" href="shop-hwanggeum-yukjeon.html">
+<div class="cards"><a class="card" href="shop-hwanggeum-yukjeon.html" data-lv="3">
 <span class="tag">肉チョン ・ 市場</span>
 <span class="title">ファングム・ユクチョン</span>
 <span class="meta">肉チョン 20,000ウォン</span>
 <span class="meta">チヂミ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sunhuine-bindaetteok.html">
+</a><a class="card" href="shop-sunhuine-bindaetteok.html" data-lv="1">
 <span class="tag">緑豆のピンデトック ・ 定番</span>
 <span class="title">スニネ・ピンデトック</span>
 <span class="meta">緑豆のピンデトック 6,000ウォン</span>
 <span class="meta">チヂミ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-bakgane-bindaetteok.html">
+</a><a class="card" href="shop-bakgane-bindaetteok.html" data-lv="2">
 <span class="tag">緑豆のピンデトック ・ 市場</span>
 <span class="title">パッカネ・ピンデトック 本店</span>
 <span class="meta">肉入りピンデトック 10,000ウォン</span>
 <span class="meta">チヂミ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yeolchajip.html">
+</a><a class="card" href="shop-yeolchajip.html" data-lv="2">
 <span class="tag">緑豆のピンデトック ・ 老舗</span>
 <span class="title">ヨルチャチプ</span>
 <span class="meta">元祖ピンデトック 2枚 19,000ウォン</span>
 <span class="meta">チヂミ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yennal-gamjajeon.html">
+</a><a class="card" href="shop-yennal-gamjajeon.html" data-lv="3">
 <span class="tag">じゃがいものチョン ・ 居酒屋</span>
 <span class="title">イェンナル・カムジャジョン</span>
 <span class="meta">じゃがいものチョン 16,000ウォン</span>
 <span class="meta">チヂミ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jiwonine-jeonjip.html">
+</a><a class="card" href="shop-jiwonine-jeonjip.html" data-lv="3">
 <span class="tag">チョンの盛り合わせ ・ 食べ放題</span>
 <span class="title">チウォニネ・ジョンチプ</span>
 <span class="meta">チョン 1皿 18,000ウォンから</span>
 <span class="meta">チヂミ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeon-yujinne.html">
+</a><a class="card" href="shop-jeon-yujinne.html" data-lv="3">
 <span class="tag">チヂミ ・ 市場</span>
 <span class="title">ユジンネ・ジョンチプ（霊泉市場）</span>
 <span class="meta">キムチのチヂミ 5,000ウォン</span>
@@ -674,22 +675,22 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="kkangtong.html">富平カントン市場</a></h2><p>4軒</p></div>
-<div class="cards"><a class="card" href="shop-yangga-sonmandu.html">
+<div class="cards"><a class="card" href="shop-yangga-sonmandu.html" data-lv="1">
 <span class="tag">手作り餃子</span>
 <span class="title">ヤンガ・ソンマンドゥ 富平直営店</span>
 <span class="meta">蒸し餃子 10個 7,500ウォン</span>
 <span class="meta">富平カントン市場 ・ 釜山 ・ 中区</span>
-</a><a class="card" href="shop-wangjungwang-mandu.html">
+</a><a class="card" href="shop-wangjungwang-mandu.html" data-lv="1">
 <span class="tag">上海式の焼き小籠包</span>
 <span class="title">ワンジュンワン・マンドゥ</span>
 <span class="meta">焼き小籠包 4個 6,000ウォン</span>
 <span class="meta">富平カントン市場 ・ 釜山 ・ 中区</span>
-</a><a class="card" href="shop-kkangdwaehu.html">
+</a><a class="card" href="shop-kkangdwaehu.html" data-lv="1">
 <span class="tag">豚カルビの揚げ物</span>
 <span class="title">カンドゥェフ夜市</span>
 <span class="meta">豚カルビのフライド（小）13,000ウォン</span>
 <span class="meta">富平カントン市場 ・ 釜山 ・ 中区</span>
-</a><a class="card" href="shop-useong-sigyuk.html">
+</a><a class="card" href="shop-useong-sigyuk.html" data-lv="1">
 <span class="tag">サムギョプサルのキンパ</span>
 <span class="title">ウソン食肉食堂</span>
 <span class="meta">サムギョプサルのキンパ（価格は未確認）</span>
@@ -699,17 +700,17 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="gupo.html">亀浦市場</a></h2><p>3軒</p></div>
-<div class="cards"><a class="card" href="shop-insaeng-wandang.html">
+<div class="cards"><a class="card" href="shop-insaeng-wandang.html" data-lv="3">
 <span class="tag">ワンダン（釜山式ワンタン）</span>
 <span class="title">インセン・マンドゥ・ワンダンチプ</span>
 <span class="meta">ワンダン 8,000ウォン</span>
 <span class="meta">亀浦市場 ・ 釜山 ・ 北区</span>
-</a><a class="card" href="shop-dudu-kongjip.html">
+</a><a class="card" href="shop-dudu-kongjip.html" data-lv="3">
 <span class="tag">肉詰めとうがらしの天ぷら</span>
 <span class="title">トゥドゥ・コンチプ</span>
 <span class="meta">肉詰めとうがらしの天ぷら 6個 10,000ウォン</span>
 <span class="meta">亀浦市場 ・ 釜山 ・ 北区</span>
-</a><a class="card" href="shop-geumhwaru.html">
+</a><a class="card" href="shop-geumhwaru.html" data-lv="3">
 <span class="tag">町の中華 ・ カンチャジャン</span>
 <span class="title">クムファル</span>
 <span class="meta">カンチャジャン（価格は未確認）</span>
@@ -719,27 +720,27 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="bujeon.html">釜田市場</a></h2><p>5軒</p></div>
-<div class="cards"><a class="card" href="shop-bujatjip-milmyeon.html">
+<div class="cards"><a class="card" href="shop-bujatjip-milmyeon.html" data-lv="2">
 <span class="tag">ミルミョン（釜山の冷たい麺）</span>
 <span class="title">プジャッチプ・ミルミョン</span>
 <span class="meta">水ミルミョン（大盛り）6,500ウォン</span>
 <span class="meta">釜田市場 ・ 釜山 ・ 釜山鎮区</span>
-</a><a class="card" href="shop-minine-sonmandu.html">
+</a><a class="card" href="shop-minine-sonmandu.html" data-lv="2">
 <span class="tag">手作り餃子</span>
 <span class="title">ミニネ・ソンマンドゥ</span>
 <span class="meta">餃子 1人前 5,000ウォン</span>
 <span class="meta">釜田市場 ・ 釜山 ・ 釜山鎮区</span>
-</a><a class="card" href="shop-bujeon-sugure.html">
+</a><a class="card" href="shop-bujeon-sugure.html" data-lv="2">
 <span class="tag">スグレクッパ（牛の皮下の肉のスープ）</span>
 <span class="title">プジョン・スグレクッパ</span>
 <span class="meta">スグレクッパ 10,000ウォン</span>
 <span class="meta">釜田市場 ・ 釜山 ・ 釜山鎮区</span>
-</a><a class="card" href="shop-mirakjeong.html">
+</a><a class="card" href="shop-mirakjeong.html" data-lv="2">
 <span class="tag">家庭料理の食堂</span>
 <span class="title">ミラクチョン</span>
 <span class="meta">焼き魚定食 9,000ウォン</span>
 <span class="meta">釜田市場 ・ 釜山 ・ 釜山鎮区</span>
-</a><a class="card" href="shop-gyeongnam-susan.html">
+</a><a class="card" href="shop-gyeongnam-susan.html" data-lv="2">
 <span class="tag">刺身 ・ 市場</span>
 <span class="title">キョンナム水産</span>
 <span class="meta">刺身の盛り合わせ 28,000ウォン</span>
@@ -749,17 +750,17 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="namhang.html">南港市場</a></h2><p>3軒</p></div>
-<div class="cards"><a class="card" href="shop-ilguhyang-mandu.html">
+<div class="cards"><a class="card" href="shop-ilguhyang-mandu.html" data-lv="3">
 <span class="tag">点心 ・ 小籠包</span>
 <span class="title">イルグヒャン・マンドゥ</span>
 <span class="meta">小籠包 6個 7,000ウォン</span>
 <span class="meta">南港市場 ・ 釜山 ・ 影島区</span>
-</a><a class="card" href="shop-jeju-halmae-sundae.html">
+</a><a class="card" href="shop-jeju-halmae-sundae.html" data-lv="3">
 <span class="tag">スンデクッパ</span>
 <span class="title">チェジュ・ハルメ・スンデクッパ</span>
 <span class="meta">スンデクッパ 9,000ウォン</span>
 <span class="meta">南港市場 ・ 釜山 ・ 影島区</span>
-</a><a class="card" href="shop-ssangdungi-bunsik.html">
+</a><a class="card" href="shop-ssangdungi-bunsik.html" data-lv="3">
 <span class="tag">駄菓子屋風の軽食</span>
 <span class="title">サンドゥンイ・プンシク</span>
 <span class="meta">串やチーズスティック 1,000ウォンから</span>
@@ -769,82 +770,82 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="bunsik.html">ブンシク特集</a></h2><p>16軒</p></div>
-<div class="cards"><a class="card" href="shop-jamae-bunsik-guro.html">
+<div class="cards"><a class="card" href="shop-jamae-bunsik-guro.html" data-lv="3">
 <span class="tag">キンパ ・ 町の粉食店</span>
 <span class="title">チャメ・ブンシク</span>
 <span class="meta">キンパ 2,500ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ppippine-bunsik.html">
+</a><a class="card" href="shop-ppippine-bunsik.html" data-lv="3">
 <span class="tag">即席トッポッキ ・ 老舗</span>
 <span class="title">ピッピネ・ブンシク</span>
 <span class="meta">即席トッポッキ 1人前 7,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ttowa-bunsik.html">
+</a><a class="card" href="shop-ttowa-bunsik.html" data-lv="3">
 <span class="tag">トッポッキ ・ 学校前</span>
 <span class="title">トワ・ブンシク</span>
 <span class="meta">トッポッキ 1人前 3,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-mirmi-gimbap.html">
+</a><a class="card" href="shop-mirmi-gimbap.html" data-lv="3">
 <span class="tag">キンパ ・ 格安</span>
 <span class="title">ミルミ粉食とキンパ</span>
 <span class="meta">ツナキンパ 3,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-1900won-gimbap.html">
+</a><a class="card" href="shop-1900won-gimbap.html" data-lv="3">
 <span class="tag">キンパ ・ 格安</span>
 <span class="title">1900ウォン・キンパ</span>
 <span class="meta">キンパ 1,900ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-wangeomma-gimbap.html">
+</a><a class="card" href="shop-wangeomma-gimbap.html" data-lv="3">
 <span class="tag">大きなキンパ ・ 市場</span>
 <span class="title">ワンオンマ・キンパ</span>
 <span class="meta">ワンオンマキンパ 3,500ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-uri-dongne-gimbap.html">
+</a><a class="card" href="shop-uri-dongne-gimbap.html" data-lv="3">
 <span class="tag">キンパ ・ 格安</span>
 <span class="title">ウリドンネ・キンパ</span>
 <span class="meta">キンパ 2,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sorim-mandu.html">
+</a><a class="card" href="shop-sorim-mandu.html" data-lv="3">
 <span class="tag">マンドゥ ・ チョルミョン</span>
 <span class="title">ソリム・マンドゥ</span>
 <span class="meta">キムチマンドゥ 8個 5,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-igong-gimbap.html">
+</a><a class="card" href="shop-igong-gimbap.html" data-lv="2">
 <span class="tag">ツナキンパ ・ 大学前</span>
 <span class="title">イゴン・キンパ</span>
 <span class="meta">ツナ爆弾キンパ 6,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gimbap-yeppeuge.html">
+</a><a class="card" href="shop-gimbap-yeppeuge.html" data-lv="3">
 <span class="tag">野菜のキンパ ・ 午前だけ</span>
 <span class="title">キンパ・イェップゲ・ドゥセヨ</span>
 <span class="meta">にんじんキンパ 5,500ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-igane-mandu.html">
+</a><a class="card" href="shop-igane-mandu.html" data-lv="3">
 <span class="tag">マンドゥ ・ 格安</span>
 <span class="title">イガネ・マンドゥ</span>
 <span class="meta">マンドゥ 8個 2,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gohyang-mandu.html">
+</a><a class="card" href="shop-gohyang-mandu.html" data-lv="3">
 <span class="tag">マンドゥ ・ カルグクス</span>
 <span class="title">コヒャン・マンドゥ・カルグクス</span>
 <span class="meta">カルグクス 5,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gawibawibo.html">
+</a><a class="card" href="shop-gawibawibo.html" data-lv="3">
 <span class="tag">トッポッキ ・ 夜の粉食</span>
 <span class="title">カウィバウィボ・トッポッキ</span>
 <span class="meta">トッポッキ 3,500ウォン（2023年の動画の時点）</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-cheonnyang-bunsik.html">
+</a><a class="card" href="shop-cheonnyang-bunsik.html" data-lv="3">
 <span class="tag">トッコチ ・ 学校前</span>
 <span class="title">チョンニャン・ブンシク</span>
 <span class="meta">トッコチ 1,000ウォン</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-tongnamujip.html">
+</a><a class="card" href="shop-tongnamujip.html" data-lv="3">
 <span class="tag">チョルミョン ・ 老舗</span>
 <span class="title">トンナムチプ</span>
 <span class="meta">価格は未確認</span>
 <span class="meta">ブンシク特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-mapo-bunsik.html">
+</a><a class="card" href="shop-mapo-bunsik.html" data-lv="2">
 <span class="tag">トッポッキと揚げ物 ・ 市場</span>
 <span class="title">マポ・ブンシク</span>
 <span class="meta">ビーツのトッポッキ 4,500ウォン</span>
@@ -854,72 +855,72 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="cheonggukjang.html">チョングッチャン特集</a></h2><p>14軒</p></div>
-<div class="cards"><a class="card" href="shop-ilmi-sikdang.html">
+<div class="cards"><a class="card" href="shop-ilmi-sikdang.html" data-lv="2">
 <span class="tag">チョングッチャン ・ 地下の市場</span>
 <span class="title">イルミ食堂</span>
 <span class="meta">チョングッチャン定食 10,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gwangju-sikdang.html">
+</a><a class="card" href="shop-gwangju-sikdang.html" data-lv="2">
 <span class="tag">チョングッチャン ・ 市場</span>
 <span class="title">クァンジュ食堂</span>
 <span class="meta">チョングッチャン 10,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-domyeonggol.html">
+</a><a class="card" href="shop-domyeonggol.html" data-lv="2">
 <span class="tag">チョングッチャン ・ 麦ごはん</span>
 <span class="title">トミョンゴル・チョングッチャン</span>
 <span class="meta">チョングッチャン 9,500ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-chungmuro-cheonggukjang.html">
+</a><a class="card" href="shop-chungmuro-cheonggukjang.html" data-lv="3">
 <span class="tag">チョングッチャン定食 ・ ゆで豚付き</span>
 <span class="title">チュンムロ・チョングッチャン</span>
 <span class="meta">定食 11,000ウォン（2025年9月の動画の時点）</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hangyeore-sikdang.html">
+</a><a class="card" href="shop-hangyeore-sikdang.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 町の食堂</span>
 <span class="title">ハンギョレ食堂</span>
 <span class="meta">チョングッチャン 11,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hyoje-cheonggukjang.html">
+</a><a class="card" href="shop-hyoje-cheonggukjang.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 家庭料理</span>
 <span class="title">ヒョジェ・チョングッチャン</span>
 <span class="meta">チョングッチャン 10,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sambo-cheonggukjang.html">
+</a><a class="card" href="shop-sambo-cheonggukjang.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 老舗</span>
 <span class="title">サムボ・チョングッチャン</span>
 <span class="meta">チョングッチャン 9,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-okcheonjip.html">
+</a><a class="card" href="shop-okcheonjip.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 麦ごはん</span>
 <span class="title">オクチョンチプ</span>
 <span class="meta">麦ごはんとチョングッチャン 10,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-golmok-sikdang.html">
+</a><a class="card" href="shop-golmok-sikdang.html" data-lv="3">
 <span class="tag">ゆで豚とチョングッチャン ・ 路地</span>
 <span class="title">コルモク食堂</span>
 <span class="meta">チョングッチャン 8,000ウォン（2人前から）</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-cheonggukjang-seogalbi.html">
+</a><a class="card" href="shop-cheonggukjang-seogalbi.html" data-lv="3">
 <span class="tag">チョングッチャン ・ オフィス街</span>
 <span class="title">チョングッチャン・ソカルビ</span>
 <span class="meta">チョングッチャン 10,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gohyang-sikdang.html">
+</a><a class="card" href="shop-gohyang-sikdang.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 格安</span>
 <span class="title">コヒャン食堂</span>
 <span class="meta">チョングッチャン 6,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sigol-cheonggukjang.html">
+</a><a class="card" href="shop-sigol-cheonggukjang.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 麦ごはん</span>
 <span class="title">シゴル・チョングッチャン</span>
 <span class="meta">チョングッチャン 9,000ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seoul-bapjip.html">
+</a><a class="card" href="shop-seoul-bapjip.html" data-lv="3">
 <span class="tag">定食 ・ 24時間</span>
 <span class="title">ソウル・パプチプ</span>
 <span class="meta">チョングッチャン 6,900ウォン</span>
 <span class="meta">チョングッチャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sigoljip-yangjae.html">
+</a><a class="card" href="shop-sigoljip-yangjae.html" data-lv="3">
 <span class="tag">チョングッチャン ・ 麦ごはん</span>
 <span class="title">シゴルチプ・チョングッチャン 良才本店</span>
 <span class="meta">チョングッチャン 10,000ウォン</span>
@@ -929,57 +930,57 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="sundubu.html">スンドゥブ特集</a></h2><p>11軒</p></div>
-<div class="cards"><a class="card" href="shop-baengnyeonok.html">
+<div class="cards"><a class="card" href="shop-baengnyeonok.html" data-lv="2">
 <span class="tag">豆腐料理 ・ 老舗</span>
 <span class="title">ペンニョノク 本館</span>
 <span class="meta">スンドゥブ 14,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-hwanggeum-kongbat.html">
+</a><a class="card" href="shop-hwanggeum-kongbat.html" data-lv="2">
 <span class="tag">豆腐料理 ・ ミシュラン</span>
 <span class="title">ファングム・コンバッ</span>
 <span class="meta">豆腐のチャグリ 12,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gamchon.html">
+</a><a class="card" href="shop-gamchon.html" data-lv="2">
 <span class="tag">スンドゥブ ・ 高級</span>
 <span class="title">カムチョン</span>
 <span class="meta">スンドゥブチゲ 16,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ssangdaepo.html">
+</a><a class="card" href="shop-ssangdaepo.html" data-lv="3">
 <span class="tag">石うすのスンドゥブ ・ オフィス街</span>
 <span class="title">サンデポ</span>
 <span class="meta">石うすのスンドゥブ 10,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sogongdong-ttukbaegi.html">
+</a><a class="card" href="shop-sogongdong-ttukbaegi.html" data-lv="3">
 <span class="tag">スンドゥブ ・ 老舗の定食</span>
 <span class="title">ソゴンドン・トゥッペギチプ</span>
 <span class="meta">1962スンドゥブ 8,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-midang-sundubu.html">
+</a><a class="card" href="shop-midang-sundubu.html" data-lv="3">
 <span class="tag">豆腐料理 ・ 清渓川</span>
 <span class="title">ミダン・スンドゥブ</span>
 <span class="meta">海鮮と豚肉のスンドゥブ 12,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeongwon-sundubu.html">
+</a><a class="card" href="shop-jeongwon-sundubu.html" data-lv="3">
 <span class="tag">スンドゥブ ・ 釜めし</span>
 <span class="title">チョンウォン・スンドゥブ 乙支路店</span>
 <span class="meta">キムチスンドゥブ 10,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-mr-yeonjidong.html">
+</a><a class="card" href="shop-mr-yeonjidong.html" data-lv="3">
 <span class="tag">スンドゥブ ・ 釜めし</span>
 <span class="title">ミスター・ヨンジドン・スンドゥブ</span>
 <span class="meta">海鮮スンドゥブ 11,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jeonjugoeul.html">
+</a><a class="card" href="shop-jeonjugoeul.html" data-lv="3">
 <span class="tag">海鮮スンドゥブ</span>
 <span class="title">チョンジュゴウル・ヘムル・スンドゥブ</span>
 <span class="meta">海鮮スンドゥブ 11,000ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-masinneun-sundubu-sinchon.html">
+</a><a class="card" href="shop-masinneun-sundubu-sinchon.html" data-lv="3">
 <span class="tag">スンドゥブ ・ 24時間</span>
 <span class="title">マシンヌン・スンドゥブ＆キムチチム 新村店</span>
 <span class="meta">海鮮スンドゥブ 9,500ウォン</span>
 <span class="meta">スンドゥブ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jaemo-sikdang.html">
+</a><a class="card" href="shop-jaemo-sikdang.html" data-lv="3">
 <span class="tag">スンドゥブ ・ 格安の食堂</span>
 <span class="title">チェモ食堂</span>
 <span class="meta">スンドゥブ 6,000ウォン</span>
@@ -989,37 +990,37 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="ganjang-gejang.html">カンジャンケジャン特集</a></h2><p>7軒</p></div>
-<div class="cards"><a class="card" href="shop-jinmi-sikdang-gongdeok.html">
+<div class="cards"><a class="card" href="shop-jinmi-sikdang-gongdeok.html" data-lv="1">
 <span class="tag">カンジャンケジャン ・ 有名店</span>
 <span class="title">チンミ食堂</span>
 <span class="meta">ケジャン定食 50,000ウォン</span>
 <span class="meta">カンジャンケジャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-bonga-jinmi.html">
+</a><a class="card" href="shop-bonga-jinmi.html" data-lv="2">
 <span class="tag">カンジャンケジャン ・ 定食</span>
 <span class="title">ポンガ・チンミ・カンジャンケジャン</span>
 <span class="meta">めすのわたりがに定食（中）39,000ウォン</span>
 <span class="meta">カンジャンケジャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sanji-namsan.html">
+</a><a class="card" href="shop-sanji-namsan.html" data-lv="3">
 <span class="tag">カンジャンケジャン ・ 泰安のかに</span>
 <span class="title">サンジ 南山タウン</span>
 <span class="meta">カンジャンケジャン 1匹 35,000ウォン</span>
 <span class="meta">カンジャンケジャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gomijeong.html">
+</a><a class="card" href="shop-gomijeong.html" data-lv="3">
 <span class="tag">韓定食 ・ カンジャンケジャン</span>
 <span class="title">コミジョン</span>
 <span class="meta">カンジャンケジャン定食 39,000ウォン</span>
 <span class="meta">カンジャンケジャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ilmi-ganjang-gejang.html">
+</a><a class="card" href="shop-ilmi-ganjang-gejang.html" data-lv="3">
 <span class="tag">カンジャンケジャン ・ 24時間</span>
 <span class="title">イルミ・カンジャンケジャン</span>
 <span class="meta">カンジャンケジャン 75,000ウォン（量は未確認）</span>
 <span class="meta">カンジャンケジャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yangnimine.html">
+</a><a class="card" href="shop-yangnimine.html" data-lv="3">
 <span class="tag">石がにのケジャン定食 ・ 24時間</span>
 <span class="title">ヤンニミネ</span>
 <span class="meta">石がにのケジャン定食 10,000ウォン</span>
 <span class="meta">カンジャンケジャン特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gikkalnan-gejang.html">
+</a><a class="card" href="shop-gikkalnan-gejang.html" data-lv="3">
 <span class="tag">カンジャンケジャン ・ 食べ放題</span>
 <span class="title">クァッカネ・キッカルナン・ケジャン 長安洞本店</span>
 <span class="meta">食べ放題 24,000ウォン</span>
@@ -1029,67 +1030,67 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="agujjim.html">アグチム特集</a></h2><p>13軒</p></div>
-<div class="cards"><a class="card" href="shop-somunnan-masan-sinsa.html">
+<div class="cards"><a class="card" href="shop-somunnan-masan-sinsa.html" data-lv="3">
 <span class="tag">生のあんこうのアグチム</span>
 <span class="title">ソムンナン・マサン・アグ・ヘムルチム 本店</span>
 <span class="meta">生あんこうのアグチム（小）59,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-busan-agu.html">
+</a><a class="card" href="shop-busan-agu.html" data-lv="3">
 <span class="tag">アグチム ・ かにの蒸し物</span>
 <span class="title">プサン・アグ</span>
 <span class="meta">アグチム（中）50,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-agu-bonga-cheombeong.html">
+</a><a class="card" href="shop-agu-bonga-cheombeong.html" data-lv="3">
 <span class="tag">アグチム ・ 深夜まで</span>
 <span class="title">アグポンガ・チョムボン 新沙本店</span>
 <span class="meta">アグチム（小）39,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-masanok.html">
+</a><a class="card" href="shop-masanok.html" data-lv="2">
 <span class="tag">アグチム ・ あんこうの肝</span>
 <span class="title">マサノク</span>
 <span class="meta">アグチム（小）43,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-somunnan-masan-nagwon.html">
+</a><a class="card" href="shop-somunnan-masan-nagwon.html" data-lv="2">
 <span class="tag">アグチム ・ 楽園洞</span>
 <span class="title">ソムンナン・マサン・アグ</span>
 <span class="meta">アグチム（2人）45,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-wonjo-masan-nagwon.html">
+</a><a class="card" href="shop-wonjo-masan-nagwon.html" data-lv="2">
 <span class="tag">アグチム ・ 楽園洞の老舗</span>
 <span class="title">ウォンジョ・マサン・アグチム 鍾路本店</span>
 <span class="meta">アグチム（小）45,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seongsu-agujjim.html">
+</a><a class="card" href="shop-seongsu-agujjim.html" data-lv="3">
 <span class="tag">アグチム ・ 豚バラ肉</span>
 <span class="title">ソンス・アグチムタン</span>
 <span class="meta">メインメニュー 45,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-agu-sesang.html">
+</a><a class="card" href="shop-agu-sesang.html" data-lv="3">
 <span class="tag">アグチム ・ 安め</span>
 <span class="title">ホ・グァンウン・アグセサン 本店</span>
 <span class="meta">アグチム 36,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-neungdong-agujjim.html">
+</a><a class="card" href="shop-neungdong-agujjim.html" data-lv="3">
 <span class="tag">アグチム ・ 老舗</span>
 <span class="title">ヌンドン・アグチム</span>
 <span class="meta">アグチム（小）44,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gangneung-agujjim.html">
+</a><a class="card" href="shop-gangneung-agujjim.html" data-lv="3">
 <span class="tag">生のあんこうのアグチム ・ 新村</span>
 <span class="title">カンヌン・アグチム</span>
 <span class="meta">生あんこうのアグチム（小）48,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seodaemun-agujjim.html">
+</a><a class="card" href="shop-seodaemun-agujjim.html" data-lv="3">
 <span class="tag">アグチム ・ 老舗</span>
 <span class="title">ソデムン・アグチム</span>
 <span class="meta">アグチム（大）58,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-miseonne-agujjim.html">
+</a><a class="card" href="shop-miseonne-agujjim.html" data-lv="3">
 <span class="tag">アグチム ・ 辛さひかえめ</span>
 <span class="title">ミソンネ・アグチム</span>
 <span class="meta">アグチム（大）70,000ウォン</span>
 <span class="meta">アグチム特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-ttoksuni-agujjim.html">
+</a><a class="card" href="shop-ttoksuni-agujjim.html" data-lv="3">
 <span class="tag">アグチム ・ 全羅道の味</span>
 <span class="title">クァンジュ・トクスニ・アグチム</span>
 <span class="meta">アグチム（2人・小）45,000ウォン</span>
@@ -1099,57 +1100,57 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="dwaeji-galbi.html">テジカルビ特集</a></h2><p>11軒</p></div>
-<div class="cards"><a class="card" href="shop-jobakjip.html">
+<div class="cards"><a class="card" href="shop-jobakjip.html" data-lv="2">
 <span class="tag">テジカルビ ・ 麻浦の有名店</span>
 <span class="title">ウォンジョ・チョバクチプ</span>
 <span class="meta">たれ漬けのテジカルビ（250g）20,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-buil-sutbul-galbi.html">
+</a><a class="card" href="shop-buil-sutbul-galbi.html" data-lv="2">
 <span class="tag">テジカルビ ・ 炭火</span>
 <span class="title">プイル・スップル・カルビ</span>
 <span class="meta">テジカルビ（300g）21,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-bongpiyang-bangi.html">
+</a><a class="card" href="shop-bongpiyang-bangi.html" data-lv="2">
 <span class="tag">生のテジカルビ ・ 平壌冷麺</span>
 <span class="title">ポンピヤン 芳荑店</span>
 <span class="meta">豚の肩ロースの生カルビ（270g）36,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-daeseong-galbi.html">
+</a><a class="card" href="shop-daeseong-galbi.html" data-lv="3">
 <span class="tag">テジカルビ ・ 聖水のカルビ通り</span>
 <span class="title">テソン・カルビ</span>
 <span class="meta">テジカルビ 22,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-jongjeom-sutbul-galbi.html">
+</a><a class="card" href="shop-jongjeom-sutbul-galbi.html" data-lv="3">
 <span class="tag">テジカルビ ・ 町の焼肉店</span>
 <span class="title">チョンジョム・スップル・カルビ</span>
 <span class="meta">テジカルビ（200g）17,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-pungnyeon-galbi.html">
+</a><a class="card" href="shop-pungnyeon-galbi.html" data-lv="3">
 <span class="tag">テジカルビ ・ 老舗</span>
 <span class="title">プンニョン・カルビ</span>
 <span class="meta">テジカルビ（1人前）18,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-beonggu-galbi.html">
+</a><a class="card" href="shop-beonggu-galbi.html" data-lv="3">
 <span class="tag">手作りのテジカルビ</span>
 <span class="title">ポング・カルビ</span>
 <span class="meta">手作りのカルビ 18,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-sutbul-wanggalbi.html">
+</a><a class="card" href="shop-sutbul-wanggalbi.html" data-lv="3">
 <span class="tag">テジカルビ ・ 量が多い</span>
 <span class="title">スップル・ワンカルビ</span>
 <span class="meta">ワンカルビ（400g）15,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-seongchang-sikdang.html">
+</a><a class="card" href="shop-seongchang-sikdang.html" data-lv="3">
 <span class="tag">豚の水カルビ ・ 老舗</span>
 <span class="title">ソンチャン食堂</span>
 <span class="meta">テジカルビ（1人前）12,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-yuchang-sutbul-galbi.html">
+</a><a class="card" href="shop-yuchang-sutbul-galbi.html" data-lv="3">
 <span class="tag">テジカルビ ・ 市場の近く</span>
 <span class="title">ユチャン・スップル・カルビ</span>
 <span class="meta">カルビ（250g）12,000ウォン</span>
 <span class="meta">テジカルビ特集 ・ ソウル ・ 料理</span>
-</a><a class="card" href="shop-gangseo-sikdang.html">
+</a><a class="card" href="shop-gangseo-sikdang.html" data-lv="3">
 <span class="tag">練炭のカルビ ・ 看板のない店</span>
 <span class="title">カンソ食堂</span>
 <span class="meta">練炭カルビ（1人前）10,000ウォン</span>
@@ -1159,92 +1160,92 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="pojangmacha.html">ポジャンマチャ特集</a></h2><p>18軒</p></div>
-<div class="cards"><a class="card" href="shop-jongno3ga-pocha.html">
+<div class="cards"><a class="card" href="shop-jongno3ga-pocha.html" data-lv="1">
 <span class="tag">屋台の通り ・ ソウルでいちばん有名</span>
 <span class="title">鍾路3街の屋台通り</span>
 <span class="meta">1品 1万ウォン台後半〜3万ウォンほど</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-yeongdeungpo-pocha.html">
+</a><a class="card" href="shop-yeongdeungpo-pocha.html" data-lv="3">
 <span class="tag">屋台の通り ・ 市場の横</span>
 <span class="title">永登浦市場 南門の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-jungnang-pocha.html">
+</a><a class="card" href="shop-jungnang-pocha.html" data-lv="3">
 <span class="tag">屋台の通り ・ サムギョプサル</span>
 <span class="title">中浪駅の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-changdong-pocha.html">
+</a><a class="card" href="shop-changdong-pocha.html" data-lv="3">
 <span class="tag">屋台の通り ・ 駅前</span>
 <span class="title">倉洞駅の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-gongdeok-pocha.html">
+</a><a class="card" href="shop-gongdeok-pocha.html" data-lv="3">
 <span class="tag">屋台の通り ・ オフィス街</span>
 <span class="title">孔徳の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-bukchangdong-pocha.html">
+</a><a class="card" href="shop-bukchangdong-pocha.html" data-lv="3">
 <span class="tag">屋台の通り ・ 市庁の近く</span>
 <span class="title">北倉洞の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-sewol-macha.html">
+</a><a class="card" href="shop-sewol-macha.html" data-lv="3">
 <span class="tag">室内ポチャ ・ 豚肉炒め</span>
 <span class="title">セウォル・マチャ</span>
 <span class="meta">豚肉炒め 15,000ウォン</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-gangbyeon-11.html">
+</a><a class="card" href="shop-gangbyeon-11.html" data-lv="3">
 <span class="tag">室内ポチャ ・ 元は屋台</span>
 <span class="title">江辺11番ポチャ 九宜店</span>
 <span class="meta">直火の豚肉焼き 16,000ウォン</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-konkuk-silnae-pocha.html">
+</a><a class="card" href="shop-konkuk-silnae-pocha.html" data-lv="3">
 <span class="tag">室内ポチャ ・ 1品5,000ウォン</span>
 <span class="title">シルレ・ポジャンマチャ（建大）</span>
 <span class="meta">どのつまみも 5,000ウォン</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-yongsan-style.html">
+</a><a class="card" href="shop-yongsan-style.html" data-lv="3">
 <span class="tag">室内ポチャ ・ 海鮮</span>
 <span class="title">ポチャ・ヨンサンスタイル</span>
 <span class="meta">いかのゆで物 30,000ウォン</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-yeongdo-pocha.html">
+</a><a class="card" href="shop-yeongdo-pocha.html" data-lv="2">
 <span class="tag">屋台の通り ・ 海のそば</span>
 <span class="title">影島大橋の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-nampodong-pocha.html">
+</a><a class="card" href="shop-nampodong-pocha.html" data-lv="2">
 <span class="tag">屋台の通り ・ 繁華街</span>
 <span class="title">南浦洞の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-beomil-pocha.html">
+</a><a class="card" href="shop-beomil-pocha.html" data-lv="3">
 <span class="tag">屋台の通り ・ 地元向け</span>
 <span class="title">凡一洞の屋台通り</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-chilseong-pocha.html">
+</a><a class="card" href="shop-chilseong-pocha.html" data-lv="3">
 <span class="tag">市場の屋台 ・ 外飲み</span>
 <span class="title">七星市場の屋台</span>
 <span class="meta">値段は未確認</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-seomun-meongge-pocha.html">
+</a><a class="card" href="shop-seomun-meongge-pocha.html" data-lv="3">
 <span class="tag">市場の屋台 ・ ほや</span>
 <span class="title">西門市場のほやの屋台</span>
 <span class="meta">ほや 10,000ウォン</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-taeneungjip.html">
+</a><a class="card" href="shop-taeneungjip.html" data-lv="3">
 <span class="tag">練炭プルコギとうどん ・ 北城路</span>
 <span class="title">テヌンチプ</span>
 <span class="meta">北城路プルコギ（中）12,000ウォン</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-yeosu-gyodong-pocha.html">
+</a><a class="card" href="shop-yeosu-gyodong-pocha.html" data-lv="3">
 <span class="tag">市場の屋台村 ・ 海鮮</span>
 <span class="title">校洞市場の屋台村</span>
 <span class="meta">海鮮の盛り合わせ（大）60,000ウォンなど</span>
 <span class="meta">ポジャンマチャ特集 ・ ソウル・釜山・大邱ほか ・ 屋台</span>
-</a><a class="card" href="shop-wanjeong-pocha.html">
+</a><a class="card" href="shop-wanjeong-pocha.html" data-lv="3">
 <span class="tag">室内ポチャ ・ 昔ながら</span>
 <span class="title">ワンジョン・ポチャ</span>
 <span class="meta">鶏の足 18,000ウォン</span>
@@ -1254,57 +1255,57 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="bangeo.html">パンオ（寒ぶり）特集</a></h2><p>11軒</p></div>
-<div class="cards"><a class="card" href="shop-baegildo.html">
+<div class="cards"><a class="card" href="shop-baegildo.html" data-lv="2">
 <span class="tag">大きいぶり ・ 市場の中</span>
 <span class="title">ペギルド</span>
 <span class="meta">大きいぶり（中）60,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-soyanggang.html">
+</a><a class="card" href="shop-soyanggang.html" data-lv="3">
 <span class="tag">大きいぶり ・ 町の刺身店</span>
 <span class="title">ソヤンガン・フェマチャ</span>
 <span class="meta">大きいぶり 40,000ウォン（2026年11月の動画の時点）</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-saengildo-susan.html">
+</a><a class="card" href="shop-saengildo-susan.html" data-lv="3">
 <span class="tag">大きいぶり ・ 安め</span>
 <span class="title">センイルド水産</span>
 <span class="meta">大きいぶり 1人 20,000ウォン（2026年1月の動画の時点）</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-noryang-haejeon.html">
+</a><a class="card" href="shop-noryang-haejeon.html" data-lv="3">
 <span class="tag">大きいぶり ・ 鷺梁津</span>
 <span class="title">ノリャン・ヘジョン</span>
 <span class="meta">大きいぶり（小）60,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-honggildong-susan.html">
+</a><a class="card" href="shop-honggildong-susan.html" data-lv="3">
 <span class="tag">大きいぶり ・ 上鳳</span>
 <span class="title">ホンギルドン・フェスサン 1号店</span>
 <span class="meta">大きいぶり（小）65,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-sukseonghoe-hwado.html">
+</a><a class="card" href="shop-sukseonghoe-hwado.html" data-lv="2">
 <span class="tag">熟成の刺身 ・ 合井</span>
 <span class="title">スクソンフェ・ファド</span>
 <span class="meta">熟成の刺身（小）65,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-hapjeong-gwangalli.html">
+</a><a class="card" href="shop-hapjeong-gwangalli.html" data-lv="2">
 <span class="tag">大きいぶり ・ 合井の有名店</span>
 <span class="title">ハプチョン・クァンアルリ 本店</span>
 <span class="meta">大きいぶり（2人）75,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-albaegi-hapjeong.html">
+</a><a class="card" href="shop-albaegi-hapjeong.html" data-lv="3">
 <span class="tag">大きいぶりと、さばの刺身</span>
 <span class="title">アルベギ 合井店</span>
 <span class="meta">大きいぶり 80,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-odori.html">
+</a><a class="card" href="shop-odori.html" data-lv="3">
 <span class="tag">熟成の大きいぶり ・ 居酒屋</span>
 <span class="title">オドリ</span>
 <span class="meta">熟成の大きいぶり（大）120,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-hyeongje-sanghoe.html">
+</a><a class="card" href="shop-hyeongje-sanghoe.html" data-lv="2">
 <span class="tag">大きいぶり ・ 鷺梁津水産市場</span>
 <span class="title">ヒョンジェ・サンフェ 鷺梁津店</span>
 <span class="meta">刺身の盛り合わせ 1人 35,000ウォン</span>
 <span class="meta">パンオ（寒ぶり）特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-dapeojwo.html">
+</a><a class="card" href="shop-dapeojwo.html" data-lv="3">
 <span class="tag">大きいぶりと蒸しがき ・ 市場</span>
 <span class="title">タポジョ</span>
 <span class="meta">ぶりの値段は未確認</span>
@@ -1314,22 +1315,22 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="gwamegi.html">クァメギ特集</a></h2><p>4軒</p></div>
-<div class="cards"><a class="card" href="shop-yeongilman.html">
+<div class="cards"><a class="card" href="shop-yeongilman.html" data-lv="3">
 <span class="tag">クァメギと刺身の和え物 ・ 舎堂</span>
 <span class="title">ヨンイルマン</span>
 <span class="meta">クァメギ 25,000ウォン</span>
 <span class="meta">クァメギ特集 ・ ソウル・釜山 ・ 冬の味</span>
-</a><a class="card" href="shop-yeongdeok-hoesikdang.html">
+</a><a class="card" href="shop-yeongdeok-hoesikdang.html" data-lv="2">
 <span class="tag">クァメギと刺身の和え物 ・ 古い店</span>
 <span class="title">ヨンドク・フェシクタン</span>
 <span class="meta">クァメギ 35,000ウォン</span>
 <span class="meta">クァメギ特集 ・ ソウル・釜山 ・ 冬の味</span>
-</a><a class="card" href="shop-dohwa.html">
+</a><a class="card" href="shop-dohwa.html" data-lv="3">
 <span class="tag">クァメギとホンオ ・ 釜山</span>
 <span class="title">トファ</span>
 <span class="meta">クァメギ（小）40,000ウォン</span>
 <span class="meta">クァメギ特集 ・ ソウル・釜山 ・ 冬の味</span>
-</a><a class="card" href="shop-jjangga-haemul.html">
+</a><a class="card" href="shop-jjangga-haemul.html" data-lv="3">
 <span class="tag">冬の海鮮の店 ・ 釜山 水営</span>
 <span class="title">チャンガ・ヘムルナラ</span>
 <span class="meta">クァメギの値段は未確認</span>
@@ -1339,22 +1340,22 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="gul.html">かき特集</a></h2><p>4軒</p></div>
-<div class="cards"><a class="card" href="shop-heungbuga.html">
+<div class="cards"><a class="card" href="shop-heungbuga.html" data-lv="3">
 <span class="tag">かきのポッサム ・ 鍾路3街の路地</span>
 <span class="title">フンブガ</span>
 <span class="meta">かきのポッサム（小）32,000ウォン</span>
 <span class="meta">かき特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-hwatong-bonga.html">
+</a><a class="card" href="shop-hwatong-bonga.html" data-lv="3">
 <span class="tag">かきのポッサム ・ 鍾路3街の路地</span>
 <span class="title">ファトン・ポンガ</span>
 <span class="meta">かきのポッサム（中）36,000ウォン</span>
 <span class="meta">かき特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-incheonjip.html">
+</a><a class="card" href="shop-incheonjip.html" data-lv="2">
 <span class="tag">かきのポッサム ・ 茶洞の古い店</span>
 <span class="title">インチョンチプ</span>
 <span class="meta">豚肉とかきのポッサム（中）50,000ウォン</span>
 <span class="meta">かき特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-jecheorine-pocha.html">
+</a><a class="card" href="shop-jecheorine-pocha.html" data-lv="3">
 <span class="tag">ドラム缶の焼きがき ・ 江西区</span>
 <span class="title">チェチョリネ・ポチャ</span>
 <span class="meta">焼きがき 半分 40,000ウォン</span>
@@ -1364,27 +1365,27 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="tteokguk.html">トックク・マンドゥクク特集</a></h2><p>5軒</p></div>
-<div class="cards"><a class="card" href="shop-gaenmaeul.html">
+<div class="cards"><a class="card" href="shop-gaenmaeul.html" data-lv="2">
 <span class="tag">餅と餃子のスープ ・ 二村</span>
 <span class="title">ケンマウル 漢江路店</span>
 <span class="meta">餅と餃子のスープ 13,000ウォン</span>
 <span class="meta">トックク・マンドゥクク特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-cheonho-eommason.html">
+</a><a class="card" href="shop-cheonho-eommason.html" data-lv="3">
 <span class="tag">手作り餃子 ・ 千戸</span>
 <span class="title">チョノドン・オンマソンマンドゥ</span>
 <span class="meta">餅と餃子のスープ 10,000ウォン</span>
 <span class="meta">トックク・マンドゥクク特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-pyeongando-mandujip.html">
+</a><a class="card" href="shop-pyeongando-mandujip.html" data-lv="2">
 <span class="tag">北の地方の餃子 ・ 光化門</span>
 <span class="title">ピョンアンド・マンドゥチプ</span>
 <span class="meta">餃子のスープ 14,000ウォン</span>
 <span class="meta">トックク・マンドゥクク特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-cheongwadae-sonmandu.html">
+</a><a class="card" href="shop-cheongwadae-sonmandu.html" data-lv="3">
 <span class="tag">市場の中の餃子の店 ・ 長安洞</span>
 <span class="title">チョンワデ・ソンマンドゥ</span>
 <span class="meta">手作り餃子のスープ 7,000ウォン</span>
 <span class="meta">トックク・マンドゥクク特集 ・ ソウル ・ 冬の味</span>
-</a><a class="card" href="shop-halmeoni-manduguk.html">
+</a><a class="card" href="shop-halmeoni-manduguk.html" data-lv="3">
 <span class="tag">餅と餃子のスープ ・ 貞陵</span>
 <span class="title">ハルモニ・マンドゥクク</span>
 <span class="meta">餅と餃子のスープ 9,000ウォン</span>
@@ -1394,42 +1395,42 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="kongguksu.html">コングクス特集</a></h2><p>8軒</p></div>
-<div class="cards"><a class="card" href="shop-jinju-hoegwan.html">
+<div class="cards"><a class="card" href="shop-jinju-hoegwan.html" data-lv="1">
 <span class="tag">コングクスの有名店 ・ 市庁</span>
 <span class="title">晋州会館（チンジュフェグァン）</span>
 <span class="meta">コングクス 16,000ウォン</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-jinjujip.html">
+</a><a class="card" href="shop-jinjujip.html" data-lv="1">
 <span class="tag">コングクスの有名店 ・ 汝矣島</span>
 <span class="title">チンジュチプ</span>
 <span class="meta">冷たいコングクス 15,000ウォン</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-jinmi-sikdang.html">
+</a><a class="card" href="shop-jinmi-sikdang.html" data-lv="2">
 <span class="tag">コングクスと家庭料理 ・ 三角地</span>
 <span class="title">チンミ食堂</span>
 <span class="meta">冷たいコングクス 13,000ウォン</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-hongtak-mokpojip.html">
+</a><a class="card" href="shop-hongtak-mokpojip.html" data-lv="3">
 <span class="tag">コングクス ・ 新堂の昼だけの店</span>
 <span class="title">ホンタク・モッポチプ</span>
 <span class="meta">コングクス 9,000ウォン</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-piyangkong-halmani.html">
+</a><a class="card" href="shop-piyangkong-halmani.html" data-lv="2">
 <span class="tag">豆料理の店 ・ 三成</span>
 <span class="title">ピヤンコン・ハルマニ</span>
 <span class="meta">コングクスの値段は未確認</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-milkong-jemyeonso.html">
+</a><a class="card" href="shop-milkong-jemyeonso.html" data-lv="3">
 <span class="tag">黒豆のコングクス ・ 水踰</span>
 <span class="title">ミルコン製麺所 本店</span>
 <span class="meta">黒豆のコングクス 11,000ウォン</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-solbat-kongmul.html">
+</a><a class="card" href="shop-solbat-kongmul.html" data-lv="3">
 <span class="tag">豆のスープの専門店 ・ 水踰</span>
 <span class="title">ソルバッ・コンムル</span>
 <span class="meta">コングクス 10,000ウォン</span>
 <span class="meta">コングクス特集 ・ ソウル ・ 夏の味</span>
-</a><a class="card" href="shop-urikong-sundubu.html">
+</a><a class="card" href="shop-urikong-sundubu.html" data-lv="3">
 <span class="tag">豆腐の店のコングクス ・ 牛耳</span>
 <span class="title">ウリコン・スンドゥブ</span>
 <span class="meta">コングクスの値段は未確認</span>
@@ -1439,37 +1440,37 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="chueotang.html">チュオタン特集</a></h2><p>7軒</p></div>
-<div class="cards"><a class="card" href="shop-wonjo-chueotang.html">
+<div class="cards"><a class="card" href="shop-wonjo-chueotang.html" data-lv="2">
 <span class="tag">チュオタンと魚のおかゆ ・ 梨水</span>
 <span class="title">ウォンジョ・チュオタン</span>
 <span class="meta">チュオタンとご飯 11,000ウォン</span>
 <span class="meta">チュオタン特集 ・ ソウル・釜山・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-namdo-sikdang.html">
+</a><a class="card" href="shop-namdo-sikdang.html" data-lv="2">
 <span class="tag">チュオタンだけの店 ・ 貞洞</span>
 <span class="title">ナムド食堂</span>
 <span class="meta">チュオタン 12,000ウォン</span>
 <span class="meta">チュオタン特集 ・ ソウル・釜山・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-yonggeumok.html">
+</a><a class="card" href="shop-yonggeumok.html" data-lv="1">
 <span class="tag">ソウル式のチュタン ・ 茶洞の古い店</span>
 <span class="title">ヨングムオク（湧金屋）</span>
 <span class="meta">チュタン 13,000ウォン</span>
 <span class="meta">チュオタン特集 ・ ソウル・釜山・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-wonju-chueotang-gangnam.html">
+</a><a class="card" href="shop-wonju-chueotang-gangnam.html" data-lv="2">
 <span class="tag">江原道式のチュオタン ・ 江南</span>
 <span class="title">ウォンジョ・ウォンジュ・チュオタン 江南本店</span>
 <span class="meta">すりつぶしたチュオタン 14,000ウォン</span>
 <span class="meta">チュオタン特集 ・ ソウル・釜山・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-jinju-chueotang-busan.html">
+</a><a class="card" href="shop-jinju-chueotang-busan.html" data-lv="3">
 <span class="tag">昼の2時間だけの店 ・ 釜山 盤如洞</span>
 <span class="title">チンジュ・チュオタン</span>
 <span class="meta">チュオタン定食 9,000ウォン</span>
 <span class="meta">チュオタン特集 ・ ソウル・釜山・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-useong-sikdang.html">
+</a><a class="card" href="shop-useong-sikdang.html" data-lv="3">
 <span class="tag">町の食堂のチュオタン ・ 釜山 広安</span>
 <span class="title">ウソン食堂</span>
 <span class="meta">チュオタン 10,000ウォン</span>
 <span class="meta">チュオタン特集 ・ ソウル・釜山・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-yennal-chueotang-incheon.html">
+</a><a class="card" href="shop-yennal-chueotang-incheon.html" data-lv="3">
 <span class="tag">おかずが多いチュオタン ・ 仁川</span>
 <span class="title">イェンナル・チュオタン</span>
 <span class="meta">チュオタン 10,000ウォン</span>
@@ -1479,22 +1480,22 @@
 </section><section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2><a href="jeoneo.html">チョノ・大えび特集</a></h2><p>4軒</p></div>
-<div class="cards"><a class="card" href="shop-guryongpo-gyejeol.html">
+<div class="cards"><a class="card" href="shop-guryongpo-gyejeol.html" data-lv="3">
 <span class="tag">このしろの刺身と焼き物 ・ 誠信女大</span>
 <span class="title">クリョンポ・ケジョル・フェチプ</span>
 <span class="meta">このしろの刺身 45,000ウォン</span>
 <span class="meta">チョノ・大えび特集 ・ ソウル・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-bada-susan-cheongnyangni.html">
+</a><a class="card" href="shop-bada-susan-cheongnyangni.html" data-lv="3">
 <span class="tag">市場の刺身の店 ・ 清涼里</span>
 <span class="title">パダ水産</span>
 <span class="meta">このしろの刺身 1皿 30,000ウォン（2026年9月の動画の時点）</span>
 <span class="meta">チョノ・大えび特集 ・ ソウル・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-maekbanseok-jogaegui.html">
+</a><a class="card" href="shop-maekbanseok-jogaegui.html" data-lv="3">
 <span class="tag">大えびの塩焼きと貝 ・ 双門</span>
 <span class="title">メッパンソク・チョゲグイ</span>
 <span class="meta">大えびの塩焼きと刺身（特大）85,000ウォン</span>
 <span class="meta">チョノ・大えび特集 ・ ソウル・仁川 ・ 秋の味</span>
-</a><a class="card" href="shop-seohae-susan.html">
+</a><a class="card" href="shop-seohae-susan.html" data-lv="2">
 <span class="tag">えびの養殖場の店 ・ 永宗島</span>
 <span class="title">ソヘ水産 本店</span>
 <span class="meta">大えびの塩焼き（1kg）50,000ウォン</span>
@@ -1502,6 +1503,20 @@
 </a></div>
 </div>
 </section>
+<script>
+(function(){
+var bs=[].slice.call(document.querySelectorAll('#lvfilter button'));
+function apply(v){
+bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lv===v?'true':'false');});
+[].forEach.call(document.querySelectorAll('section.band'),function(sec){
+var cs=sec.querySelectorAll('.card[data-lv]');if(!cs.length)return;var any=false;
+[].forEach.call(cs,function(c){var ok=!v||c.dataset.lv===v;c.hidden=!ok;if(ok)any=true;});
+sec.hidden=!any;});
+}
+bs.forEach(function(b){b.addEventListener('click',function(){history.replaceState(null,'',b.dataset.lv?'#lv'+b.dataset.lv:location.pathname);apply(b.dataset.lv);});});
+var m=location.hash.match(/^#lv([123])$/);if(m)apply(m[1]);
+})();
+</script>
 </main>
 <footer class="site-footer">
 <div class="wrap">

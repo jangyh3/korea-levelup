@@ -225,3 +225,22 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .season-months { font-size: 15px; font-weight: 700; color: var(--mute); margin-left: 12px; }
 .season-plan ul { margin: 8px 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--sub); }
 .section-head h2 .tag { vertical-align: middle; margin-left: 8px; }
+
+/* トップ：目的から探す */
+.entries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.entry { position: relative; min-height: 220px; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 20px; color: #fff; text-decoration: none; background: var(--ink) linear-gradient(rgba(22,24,29,.05) 30%, rgba(22,24,29,.82)), var(--photo); background-size: cover; background-position: center; background-image: linear-gradient(rgba(22,24,29,.05) 30%, rgba(22,24,29,.82)), var(--photo); }
+.entry-title { font-weight: 900; font-size: 22px; line-height: 1.3; }
+.entry-text { font-size: 14px; font-weight: 500; }
+.entry:hover, .entry:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) { .entries { grid-template-columns: repeat(2, 1fr); gap: 12px; } .entry { min-height: 160px; padding: 16px; } .entry-title { font-size: 19px; } }
+/* トップ：レベルで選ぶ、調べ方 */
+.lvboxes, .hows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lvbox { border: 1px solid var(--line-strong); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; color: var(--ink); text-decoration: none; }
+.lvbox .title, .how .title { font-weight: 900; font-size: 19px; line-height: 1.4; }
+.lvbox .meta, .how .meta { font-size: 14px; color: var(--sub); }
+.lvbox .more { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 14px; color: var(--accent); }
+.lvbox:hover { border-color: var(--accent); }
+.how { display: flex; flex-direction: column; gap: 8px; }
+.how-n { font-weight: 900; font-size: 28px; color: var(--accent); line-height: 1; }
+@media (max-width: 760px) { .lvboxes, .hows { grid-template-columns: 1fr; } }
+.card[hidden], section[hidden] { display: none !important; }

@@ -66,7 +66,8 @@ def legend():
     return '<div class="legend">' + "".join(f"<span>{lv(n)}{e(t)}</span>" for n, t in LEVELS.items()) + "</div>"
 
 
-BASE_URL = "https://jangyh3.github.io/korea-levelup/"  # 独自ドメインにしたらここを変える
+BASE_URL = "https://korea-levelup.com/"
+PAGES = []  # サイトマップ用
 
 
 def page(filename, title, desc, body, current="", search="", image=""):
@@ -81,6 +82,7 @@ def page(filename, title, desc, body, current="", search="", image=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>{meta_search}
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{BASE_URL}{'' if filename == 'index.html' else filename}">
 <meta property="og:type" content="{'website' if filename == 'index.html' else 'article'}">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{e(title)}">
@@ -115,6 +117,7 @@ def page(filename, title, desc, body, current="", search="", image=""):
 </body>
 </html>
 """
+    PAGES.append(filename)
     (ROOT / filename).write_text(doc, encoding="utf-8")
 
 
@@ -950,4 +953,10 @@ if __name__ == "__main__":
     build_about(feats)
     build_contact()
     build_privacy()
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = "".join(f"<url><loc>{BASE_URL}{'' if f == 'index.html' else f}</loc><lastmod>{today}</lastmod></url>\n" for f in PAGES)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8")
+    (ROOT / "CNAME").write_text("korea-levelup.com\n", encoding="utf-8")
     print("built:", ", ".join(["index.html", "features.html", "about.html"] + [f["slug"] + ".html" for f in feats]))

@@ -980,6 +980,7 @@ AREA_IMG = {
     "nampo": ("img/area-nampo.jpg", "viarami", "Pixabay"),
     "gwanghwamun": ("img/area-gwanghwamun.jpg", "ogoon", "Pixabay"),
     "myeongdong": ("img/area-myeongdong.jpg", "tragrpx", "Pixabay"),
+    "seongsu": ("img/area-seongsu.jpg", "oning", "Unsplash"),
 }
 
 

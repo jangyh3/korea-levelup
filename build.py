@@ -979,6 +979,7 @@ AREA_IMG = {
     "dongdaemun": ("img/area-dongdaemun.jpg", "Markus Winkler", "Pexels"),
     "nampo": ("img/area-nampo.jpg", "viarami", "Pixabay"),
     "gwanghwamun": ("img/area-gwanghwamun.jpg", "ogoon", "Pixabay"),
+    "myeongdong": ("img/area-myeongdong.jpg", "tragrpx", "Pixabay"),
 }
 
 

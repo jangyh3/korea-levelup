@@ -818,7 +818,9 @@ MAIL = "jangyh3@gmail.com"
 # アフィリエイトのリンク（空のときは、ふつうのリンクを出す）
 AFF = {
     "klook_esim": "",
+    "kkday_esim": "",
 }
+KKDAY_ESIM_PLAIN = "https://www.kkday.com/ja/product/268527"
 KLOOK_ESIM_PLAIN = "https://www.klook.com/activity/109354-south-korea-esim/"
 
 
@@ -826,6 +828,9 @@ def build_esim():
     aff = AFF.get("klook_esim")
     href = aff or KLOOK_ESIM_PLAIN
     rel = "sponsored nofollow noopener" if aff else "nofollow noopener"
+    aff2 = AFF.get("kkday_esim")
+    href2 = aff2 or KKDAY_ESIM_PLAIN
+    rel2 = "sponsored nofollow noopener" if aff2 else "nofollow noopener"
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ 旅の準備 ／ 韓国のeSIMの選び方</p>
@@ -873,6 +878,30 @@ def build_esim():
 </ul>
 <p>日数と容量の組み合わせで値段が変わります。プランの多くはデータ専用で、韓国の電話番号は付きません。最新の値段と条件は、リンク先で確かめてください。</p>
 <p><a class="button" href="{href}" target="_blank" rel="{rel}">Klookで韓国のeSIMを見る（PR）</a></p>
+
+<h2>例：KKdayの韓国eSIM <span class="tag">PR</span></h2>
+<p>旅行の予約サイトKKday（ケーケーデイ）が販売している韓国用のeSIMです。販売ページ（2026年12月19日に確認）には、次のように書かれています。</p>
+<ul>
+<li>韓国の通信会社SKテレコムの回線を使う（4G/LTE）</li>
+<li>買うとQRコードが届き、それを読み取ってスマホに入れる</li>
+<li>テザリングができる</li>
+<li>一部のプランには、010で始まる韓国の電話番号が付く。音声通話とSMSが使えるが、本人認証のサービスには使えない</li>
+<li>買ったあとのキャンセルと返金はできない</li>
+<li>評価は5点中4.6点（販売数3千件以上）</li>
+</ul>
+<p>1日ごとの容量、合計の容量、無制限からプランを選びます。番号付きかどうかはプランごとに違うので、選ぶときに確かめてください。</p>
+<p><a class="button" href="{href2}" target="_blank" rel="{rel2}">KKdayで韓国のeSIMを見る（PR）</a></p>
+
+<h2>2つの違い</h2>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th></th><th>Klook</th><th>KKday</th></tr></thead>
+<tbody>
+<tr><th>回線</th><td>SKテレコム</td><td>SKテレコム</td></tr>
+<tr><th>韓国の電話番号</th><td>付かないプランが中心</td><td>付くプランを選べる</td></tr>
+<tr><th>キャンセル</th><td>つなぐ前なら全額返金</td><td>買ったあとは不可</td></tr>
+<tr><th>入れ方</th><td>アプリ、QRコード、手入力</td><td>QRコード</td></tr>
+</tbody></table></div>
+<p>店の順番待ちなどで韓国の番号を使いたいならKKdayの番号付きプラン、予定が変わるかもしれないならKlook、という見方ができます。どちらも値段は時期で変わります。</p>
 
 <h2>使うときの流れ</h2>
 <ul>

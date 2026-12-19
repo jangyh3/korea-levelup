@@ -287,3 +287,12 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .st-groups:has(.st-group:only-child) { grid-template-columns: 1fr; }
 .st-groups:has(.st-group:only-child) ul { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 32px; }
 @media (max-width: 860px) { .st-groups:has(.st-group:only-child) ul { grid-template-columns: 1fr; } .area-table th:nth-child(2), .area-table td:nth-child(2) { display: none; } }
+.city-tabs { display: flex; gap: 12px; flex-wrap: wrap; }
+.city-tabs a { display: flex; align-items: baseline; gap: 10px; min-height: 52px; padding: 10px 22px; border-radius: 12px; background: var(--ink); color: #fff; text-decoration: none; }
+.city-tabs a strong { font-weight: 900; font-size: 20px; }
+.city-tabs a span { font-size: 13px; font-weight: 700; opacity: .8; }
+.city-tabs a:hover { background: var(--accent); }
+.pick-grid.three { grid-template-columns: repeat(3, 1fr); }
+.band.wash .area-card, .band.wash .pick { background: #fff; }
+#seoul, #busan { scroll-margin-top: 24px; font-size: 32px; }
+@media (max-width: 860px) { .pick-grid.three { grid-template-columns: 1fr; } .area-table th:nth-child(2), .area-table td:nth-child(2) { display: table-cell; } }

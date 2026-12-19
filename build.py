@@ -1014,7 +1014,7 @@ def hotel_card():
 def build_hotels(feats):
     by = {f["slug"]: f for f in feats}
     cards = {"ソウル": "", "釜山": ""}
-    rows = ""
+    rows = {"ソウル": "", "釜山": ""}
     for key, name, city, lines, who, text, shops, slugs in HOTEL_AREAS:
         found = area_shops(feats, key)
         groups = {}
@@ -1028,7 +1028,7 @@ def build_hotels(feats):
             glist += f'<div class="st-group"><h4>{e(st)}<span>{len(items)}軒</span></h4><ul>{lis}</ul></div>'
         feats_l = "".join(f'<a class="chip-link" href="{by[x]["slug"]}.html">{e(by[x]["crumb"])}</a>' for x in slugs if x in by)
         short = name.replace("釜山・", "")
-        rows += f'<tr><th><a href="#{key}">{e(short)}</a></th><td>{e(city)}</td><td class="num">{len(found)}軒</td><td>{e(who)}</td></tr>'
+        rows[city] += f'<tr><th><a href="#{key}">{e(short)}</a></th><td class="num">{len(found)}軒</td><td>{e(who)}</td></tr>'
         body_list = f'<details class="area-shops"{" open" if len(found) <= 10 else ""}><summary>最寄り駅がこのエリアの掲載店を見る（{len(found)}軒）</summary><div class="st-groups">{glist}</div></details>' if found else '<p class="area-none">最寄り駅がこのエリアの掲載店は、今のところありません。</p>'
         cards[city] += f"""<article class="area-card" id="{key}">
 <header class="area-head">
@@ -1040,44 +1040,49 @@ def build_hotels(feats):
 <p class="area-feats"><span>近い特集</span>{feats_l}</p>
 {body_list}
 </article>"""
-    jump = "".join(f'<a href="#{k}">{e(n.replace("釜山・", ""))}</a>' for k, n, *_ in HOTEL_AREAS)
+    def jump(city):
+        return "".join(f'<a href="#{k}">{e(n.replace("釜山・", ""))}</a>' for k, n, c, *_ in HOTEL_AREAS if c == city)
+    def table(city):
+        return f'''<div class="table-scroll"><table class="compare area-table">
+<thead><tr><th>エリア</th><th>近い掲載店</th><th>向いている人</th></tr></thead>
+<tbody>{rows[city]}</tbody></table></div>'''
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 食べ歩きに便利なホテルのエリア</p>
 <h1 class="page-title">食べ歩きに便利なホテルのエリア</h1>
 <p class="lead">どこに泊まるかで、行ける店が変わります。このサイトに載せている店に歩いて行けるかどうかで、ソウルの7つのエリアと釜山の3つのエリアを比べました。</p>
 <p class="note">情報の確認日 2026年12月19日 ／ 運営者は、これらのエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
-<p class="region-jump">エリアで探す：{jump}</p>
+<div class="city-tabs"><a href="#seoul"><strong>ソウル</strong><span>7エリア</span></a><a href="#busan"><strong>釜山</strong><span>3エリア</span></a></div>
 </div>
 </section>
 <section class="band">
 <div class="wrap stack">
-<div class="section-head"><h2>まず、目的で選ぶ</h2></div>
-<div class="pick-grid">
-<a class="pick" href="#jongno3"><span>夜の屋台から歩いて帰りたい</span><strong>鍾路3街、光化門・市庁、釜山の南浦洞</strong></a>
-<a class="pick" href="#dongdaemun"><span>市場を朝から回りたい</span><strong>東大門・広蔵市場、弘大・合井、釜山の南浦洞</strong></a>
+<div class="section-head"><h2 id="seoul">ソウル</h2><p>7つのエリアです。都心の4つ、東の聖水、川の南の江南、西の弘大・合井の順に並べています。</p></div>
+<p class="region-jump">エリアで探す：{jump("ソウル")}</p>
+<div class="pick-grid three">
+<a class="pick" href="#jongno3"><span>夜の屋台から歩いて帰りたい</span><strong>鍾路3街、光化門・市庁</strong></a>
+<a class="pick" href="#dongdaemun"><span>市場を朝から回りたい</span><strong>東大門・広蔵市場、弘大・合井</strong></a>
 <a class="pick" href="#myeongdong"><span>はじめてで迷っている</span><strong>明洞・乙支路、弘大・合井</strong></a>
-<a class="pick" href="#gwangalli"><span>海のそばに泊まりたい</span><strong>釜山の広安里、海雲台</strong></a>
 </div>
 <p class="note">このサイトの店は、漢江の北側（鍾路、中区、麻浦など）に多くあります。江南に泊まると、北側の店へは毎回30分ほどの移動になります。</p>
-<div class="table-scroll"><table class="compare area-table">
-<thead><tr><th>エリア</th><th>都市</th><th>近い掲載店</th><th>向いている人</th></tr></thead>
-<tbody>{rows}</tbody></table></div>
-</div>
-</section>
-<section class="band wash">
-<div class="wrap stack">
-<div class="section-head"><h2>ソウルのエリア</h2><p>都心の4つ、東の聖水、川の南の江南、西の弘大・合井の順に並べています。</p></div>
+{table("ソウル")}
 <div class="area-list">{cards["ソウル"]}</div>
 </div>
 </section>
-<section class="band">
+<section class="band wash">
 <div class="wrap stack">
-<div class="section-head"><h2>釜山のエリア</h2><p>市場と屋台なら南浦洞、海なら広安里と海雲台です。</p></div>
+<div class="section-head"><h2 id="busan">釜山</h2><p>3つのエリアです。市場と屋台なら南浦洞、海なら広安里と海雲台です。</p></div>
+<p class="region-jump">エリアで探す：{jump("釜山")}</p>
+<div class="pick-grid three">
+<a class="pick" href="#nampo"><span>市場と屋台を歩いて回りたい</span><strong>南浦洞</strong></a>
+<a class="pick" href="#gwangalli"><span>海のそばで、町の食堂にも行きたい</span><strong>広安里</strong></a>
+<a class="pick" href="#haeundae"><span>ビーチとホテルを優先したい</span><strong>海雲台</strong></a>
+</div>
+{table("釜山")}
 <div class="area-list">{cards["釜山"]}</div>
 </div>
 </section>
-<section class="band wash">
+<section class="band">
 <div class="wrap prose flat">
 <h2>宿を決める前に</h2>
 <ul>

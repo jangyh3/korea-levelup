@@ -982,6 +982,7 @@ AREA_IMG = {
     "myeongdong": ("img/area-myeongdong.jpg", "tragrpx", "Pixabay"),
     "seongsu": ("img/area-seongsu.jpg", "oning", "Unsplash"),
     "jongno3": ("img/area-jongno3.jpg", "Jieun Kim", "Unsplash"),
+    "gangnam": ("img/area-gangnam.jpg", "Floren Irah", "Unsplash"),
 }
 
 

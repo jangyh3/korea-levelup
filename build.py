@@ -2,7 +2,7 @@
 """韓国レベルアップ: データ(data/*.json)からHTMLを作る。
 使い方: python3 build.py  → index.html / features.html / <特集>.html / about.html を書き出す。
 """
-import json, html, pathlib
+import json, html, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 SITE = "韓国レベルアップ"
@@ -342,6 +342,7 @@ def build_index(feats, soon):
         + entry("pojangmacha.html", "img/pojangmacha.jpg", "屋台で飲む", f"ポジャンマチャ {len(by['pojangmacha']['shops'])}か所")
         + entry("features.html", "img/samgyeopsal.jpg", "料理で選ぶ", f"{len(dishes)}の特集")
         + entry("seasons.html", season_img, "季節で選ぶ", f"いまは{now[1]}の特集 {len(now_feats)}つ")
+        + entry("hotels.html", HOTEL_CARD_IMAGE, "泊まる場所で選ぶ", f"ソウルと釜山の{len(HOTEL_AREAS)}エリア")
     )
     lvcount = {n: sum(1 for f in feats for s in f["shops"] if shop_level(f, s) == n) for n in LEVELS}
     lvnote = {1: "はじめての人も行きやすい店。", 2: "日本語の記事はあるが、まだ少ない店。", 3: "韓国語の情報と動画が頼りの店。"}
@@ -421,7 +422,6 @@ def build_index(feats, soon):
 </div>
 <div class="lvboxes">
 <a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
-<a class="lvbox" href="hotels.html"><span class="tag">宿</span><span class="title">食べ歩きに便利なホテルのエリア</span><span class="meta">ソウル7つと釜山3つのエリアを、掲載店に歩いて行けるかで比べました。</span><span class="more">読む →</span></a>
 </div>
 </div>
 </section>
@@ -509,6 +509,7 @@ def build_features(feats, soon):
 <button type="button" data-filter="kind:market" aria-pressed="false">市場</button>
 <button type="button" data-filter="kind:dish" aria-pressed="false">料理</button>
 <button type="button" data-filter="kind:bakery" aria-pressed="false">パン・カフェ</button>
+<button type="button" data-filter="kind:stay" aria-pressed="false">宿</button>
 <button type="button" data-filter="lv:1" aria-pressed="false">Lv.1</button>
 <button type="button" data-filter="lv:2" aria-pressed="false">Lv.2</button>
 <button type="button" data-filter="lv:3" aria-pressed="false">Lv.3</button>
@@ -518,7 +519,7 @@ def build_features(feats, soon):
 </section>
 <section class="band" data-group="all">
 <div class="wrap stack">
-<div class="cards">{"".join(feature_card(f) for f in sorted(top_features(feats), key=lambda f: f["order"], reverse=True))}{"".join(soon_card(x) for x in soon if x["kind"] != "market")}</div>
+<div class="cards">{"".join(feature_card(f) for f in sorted(top_features(feats), key=lambda f: f["order"], reverse=True))}{hotel_card()}{"".join(soon_card(x) for x in soon if x["kind"] != "market")}</div>
 </div>
 </section>
 <script>
@@ -730,6 +731,7 @@ def build_feature(f):
 <aside class="side-col">
 <h2>この特集の店</h2>
 {toc}
+{STAY.get(f['slug'], '')}
 <h2 style="margin-top:8px">{e(f['info_heading'])}</h2>
 <dl>{info}</dl>
 </aside>
@@ -956,31 +958,80 @@ HOTEL_AREAS = [
 ]
 
 
+STAY = {}
+AREA_STATIONS = {
+    "jongno3": ["鍾路3街駅"],
+    "dongdaemun": ["鍾路5街駅", "東大門駅", "東大門歴史文化公園駅", "新堂駅", "青丘駅"],
+    "myeongdong": ["明洞駅", "乙支路入口駅", "乙支路3街駅", "忠武路駅", "会賢駅"],
+    "gwanghwamun": ["市庁駅", "光化門駅", "景福宮駅"],
+    "seongsu": ["聖水駅", "トゥクソム駅", "ソウルの森駅"],
+    "gangnam": ["江南駅", "新論峴駅", "宣陵駅", "駅三駅", "新沙駅", "狎鴎亭駅", "論峴駅"],
+    "hongdae": ["弘大入口駅", "合井駅", "望遠駅", "上水駅"],
+    "nampo": ["南浦駅", "チャガルチ駅"],
+    "gwangalli": ["広安駅", "水営駅", "金蓮山駅"],
+    "haeundae": ["海雲台駅"],
+}
+HOTEL_CARD_IMAGE = "img/bunsik.jpg"
+
+
+def area_shops(feats, key):
+    """そのエリアの駅が最寄りの掲載店。(特集, 店, 駅, 距離) を駅の順で返す。"""
+    out = []
+    for st in AREA_STATIONS.get(key, []):
+        for f in feats:
+            for s in f["shops"]:
+                if st in s["find"] and not any(o[1] is s for o in out):
+                    m = re.search(re.escape(st) + r"[^。]*?約([\d,]+)m", s["find"])
+                    out.append((f, s, st, m.group(1) if m else ""))
+    return out
+
+
+def stay_links(feats, f):
+    """この特集の店が近いホテルのエリアへのリンク。"""
+    hits = []
+    for key, name, *_ in HOTEL_AREAS:
+        n = sum(1 for (ff, s, st, d) in area_shops(feats, key) if ff is f)
+        if n:
+            hits.append((n, key, name))
+    if not hits:
+        return ""
+    hits.sort(key=lambda x: -x[0])
+    links = "、".join(f'<a href="hotels.html#{k}">{e(nm)}</a>（{n}軒）' for n, k, nm in hits[:4])
+    return f'<p class="stay-link"><strong>泊まる場所で選ぶ</strong>：この特集の店に近いエリアは、{links}です。<a href="hotels.html">ホテルのエリアを比べる →</a></p>'
+
+
+def hotel_card():
+    return f"""<a class="card" href="hotels.html" data-kind="stay" data-lv="">
+<span class="thumb" style="--photo:url({HOTEL_CARD_IMAGE})"></span>
+<div class="badges"><span class="tag">宿</span></div>
+<span class="label">ソウル・釜山 ・ 泊まる場所</span>
+<span class="title">食べ歩きに便利なホテルのエリア</span>
+<span class="meta">10エリア ・ 確認日 2026年12月19日</span>
+<span class="more">特集を読む →</span>
+</a>"""
+
+
 def build_hotels(feats):
     by = {f["slug"]: f for f in feats}
-    shop_of = {}
-    for f in feats:
-        for s in f["shops"]:
-            shop_of.setdefault(s["name"], (f, s))
     rows = ""
     secs = ""
     for key, name, city, lines, who, text, shops, slugs in HOTEL_AREAS:
         links = []
-        for n in shops:
-            f, s = shop_of[n]
-            links.append(f'<li><a href="shop-{s["id"]}.html">{e(n)}</a>（{e(f["crumb"])}）</li>')
+        for f, s, st, d in area_shops(feats, key):
+            dist = f"{st}から約{d}m" if d else f"{st}の近く"
+            links.append(f'<li><a href="shop-{s["id"]}.html">{e(s["name"])}</a>（{e(f["crumb"])} ・ {dist}）</li>')
         feats_l = "、".join(f'<a href="{by[x]["slug"]}.html">{e(by[x]["crumb"])}</a>' for x in slugs if x in by)
         rows += f'<tr><th><a href="#{key}">{e(name)}</a></th><td>{e(city)}</td><td>{e(who)}</td></tr>'
         secs += f"""<h2 id="{key}">{e(name)}</h2>
 <p class="note">{e(lines)}</p>
 <p>{e(text)}</p>
-<p><strong>歩いて行ける掲載店の例</strong></p>
+<p><strong>最寄り駅がこのエリアの掲載店（{len(links)}軒）</strong></p>
 {f'<ul>{"".join(links)}</ul>' if links else '<p>今のところ、ありません。</p>'}
 <p>近い特集：{feats_l}</p>
 """
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
-<p class="crumbs"><a href="index.html">トップ</a> ／ 旅の準備 ／ 食べ歩きに便利なホテルのエリア</p>
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 食べ歩きに便利なホテルのエリア</p>
 <h1 class="page-title">食べ歩きに便利なホテルのエリア</h1>
 <p class="lead">どこに泊まるかで、行ける店が変わります。このサイトに載せている店に歩いて行けるかどうかで、ソウルの7つのエリアと釜山の3つのエリアを比べました。</p>
 <p class="note">情報の確認日 2026年12月19日 ／ 運営者は、これらのエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
@@ -1008,7 +1059,7 @@ def build_hotels(feats):
 </ul>
 </div>
 </section>"""
-    page("hotels.html", f"食べ歩きに便利なホテルのエリア｜{SITE}", "ソウルと釜山で、地元の店に歩いて行けるホテルのエリアを10か所比べました。鍾路3街、東大門、明洞、光化門、聖水、江南、弘大、釜山の南浦洞、広安里、海雲台。", body, image="img/market.jpg")
+    page("hotels.html", f"食べ歩きに便利なホテルのエリア｜{SITE}", "ソウルと釜山で、地元の店に歩いて行けるホテルのエリアを10か所比べました。鍾路3街、東大門、明洞、光化門、聖水、江南、弘大、釜山の南浦洞、広安里、海雲台。", body, image=HOTEL_CARD_IMAGE)
 
 
 def build_contact():
@@ -1159,6 +1210,7 @@ def build_about(feats=()):
 
 if __name__ == "__main__":
     feats = load_features()
+    STAY.update({f["slug"]: stay_links(feats, f) for f in feats})
     soon = json.loads((ROOT / "coming-soon.json").read_text(encoding="utf-8"))
     build_index(feats, soon)
     build_features(feats, soon)

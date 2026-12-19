@@ -414,7 +414,19 @@ def build_index(feats, soon):
 </div>
 </section>
 
-<section class="band" id="how">
+<section class="band" id="prep">
+<div class="wrap stack">
+<div class="section-head">
+<h2>旅の準備</h2>
+<p>店を探して歩くために、先に用意しておきたいものです。</p>
+</div>
+<div class="lvboxes">
+<a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
+</div>
+</div>
+</section>
+
+<section class="band wash" id="how">
 <div class="wrap stack">
 <div class="section-head">
 <h2>このサイトの調べ方</h2>
@@ -803,6 +815,83 @@ OPERATOR = "jang"
 MAIL = "jangyh3@gmail.com"
 
 
+# アフィリエイトのリンク（空のときは、ふつうのリンクを出す）
+AFF = {
+    "klook_esim": "",
+}
+KLOOK_ESIM_PLAIN = "https://www.klook.com/activity/109354-south-korea-esim/"
+
+
+def build_esim():
+    aff = AFF.get("klook_esim")
+    href = aff or KLOOK_ESIM_PLAIN
+    rel = "sponsored nofollow noopener" if aff else "nofollow noopener"
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 旅の準備 ／ 韓国のeSIMの選び方</p>
+<h1 class="page-title">韓国のeSIMの選び方</h1>
+<p class="lead">このサイトの店は、韓国の地図アプリで場所を確かめながら行くことを前提にしています。そのために必要な、スマホの通信の準備をまとめました。</p>
+<p class="note">情報の確認日 2026年12月19日 ／ このページは広告（アフィリエイトのリンク）を含みます。運営者は、紹介しているeSIMを自分では使っていません。条件は各社の公式ページの記載をまとめたものです。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap prose flat">
+<h2>eSIMとは</h2>
+<p>eSIMは、カードを差し替えずに、スマホに通信のプランを追加できる仕組みです。日本で使っているSIMはそのままにして、韓国用のデータ通信だけを足せます。空港のカウンターに並ばなくてよく、出発前に日本で準備できます。</p>
+
+<h2>買う前に確かめる3つ</h2>
+<ul>
+<li><strong>スマホがeSIMに対応しているか</strong>：対応していない機種があります。販売ページの対応機種の一覧で確かめてください。</li>
+<li><strong>SIMロックがかかっていないか</strong>：数年前までに携帯会社で買ったスマホは、SIMロックの解除が必要なことがあります。契約している携帯会社のページで確かめられます。</li>
+<li><strong>データ通信だけで足りるか</strong>：安いeSIMのほとんどは、データ通信だけで、韓国の電話番号は付きません。次の項目で説明します。</li>
+</ul>
+
+<h2>データ専用か、韓国の番号付きか</h2>
+<p>地図、検索、翻訳、LINEなどは、データ専用のeSIMで使えます。食べ歩きの旅行なら、多くの人はこれで足ります。</p>
+<p>韓国の電話番号（010で始まる番号）があると便利なのは、人気の店の順番待ちです。店の前のタブレットに電話番号を入れて登録する方式が広がっていて、韓国の番号が必要です。番号がないときは、店の人に伝えれば、紙の番号札などで対応してくれる店が多いと言われています。</p>
+<div class="phrase-list"><p><strong>전화번호 없어요</strong>（チョナボノ オプソヨ）＝電話番号がありません</p></div>
+<p>韓国の番号が付くのは、韓国の通信会社が旅行者向けに出しているeSIMやSIMです。パスポートでの確認が必要で、データ専用のものより手続きが増えます。「番号付き」と書いてあっても、発信できない、SMSは受信だけ、といった条件があるので、通話、SMS、本人認証のそれぞれについて、何ができるかを販売ページで確かめてください。</p>
+
+<h2>容量と日数の選び方</h2>
+<ul>
+<li><strong>地図、検索、LINEが中心</strong>：1日1GBほどの決まった容量のプランが目安です。</li>
+<li><strong>写真や動画をたくさん送る、動画を見る</strong>：容量の大きいプランか、無制限のプランが向いています。</li>
+<li><strong>「無制限」の条件</strong>：一定の量を使うと速度が落ちるプランがあります。「高速で使える量」と「そのあとの速度」を見てください。</li>
+<li><strong>日数の数え方</strong>：買った日からではなく、韓国の回線につながった時点から数えるものが多いです。24時間ごとか、日付ごとかも商品で違います。</li>
+<li><strong>テザリング</strong>：同行者やパソコンと共有したい場合は、できるかどうかを確かめてください。</li>
+</ul>
+
+<h2>例：Klookの韓国eSIM <span class="tag">PR</span></h2>
+<p>旅行の予約サイトKlook（クルック）が販売している韓国用のeSIMです。公式ページ（英語版、2026年12月19日に確認）には、次のように書かれています。</p>
+<ul>
+<li>韓国の通信会社SKテレコムの回線を使う</li>
+<li>Klookのアプリ、QRコード、手入力のいずれかでスマホに入れる</li>
+<li>出発前に入れておける。日数と容量は、現地の回線につながった時点から始まる</li>
+<li>テザリングができる</li>
+<li>つなぐ前にキャンセルすれば全額が返金される。つないだあとの返金は、使った量などによる</li>
+<li>レビューは5点中4.6点（3万3千件以上）</li>
+</ul>
+<p>日数と容量の組み合わせで値段が変わります。プランの多くはデータ専用で、韓国の電話番号は付きません。最新の値段と条件は、リンク先で確かめてください。</p>
+<p><a class="button" href="{href}" target="_blank" rel="{rel}">Klookで韓国のeSIMを見る（PR）</a></p>
+
+<h2>使うときの流れ</h2>
+<ul>
+<li><strong>出発前</strong>：Wi-Fiのある場所でeSIMをスマホに入れておきます。入れただけでは日数は始まらない商品が多いですが、販売ページで確かめてください。</li>
+<li><strong>韓国に着いたら</strong>：スマホの設定で、韓国用のeSIMをデータ通信に選び、そのeSIMの「データローミング」をオンにします。</li>
+<li><strong>日本の回線</strong>：日本で使っているSIMの「データローミング」はオフにしておきます。オンのままだと、日本の携帯会社の海外料金がかかることがあります。</li>
+</ul>
+
+<h2>つながったら入れておくアプリ</h2>
+<ul>
+<li><strong>韓国の地図アプリ（カカオマップ、NAVERマップ）</strong>：韓国では、Googleマップは歩きの道案内などが十分に使えません。このサイトの「地図で見る」のリンクは、カカオマップを開きます。</li>
+<li><strong>翻訳アプリ</strong>：メニューを写真で翻訳できるものが便利です。</li>
+</ul>
+<p>行き先を決めるには、<a href="features.html">特集の一覧</a>か、<a href="seasons.html">季節の特集</a>からどうぞ。</p>
+</div>
+</section>"""
+    page("esim.html", f"韓国のeSIMの選び方｜{SITE}", "韓国旅行のeSIMを、データ専用か番号付きか、容量、日数の数え方で選ぶ方法をまとめました。", body)
+
+
 def build_contact():
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
@@ -964,6 +1053,7 @@ if __name__ == "__main__":
     build_about(feats)
     build_contact()
     build_privacy()
+    build_esim()
     import datetime
     today = datetime.date.today().isoformat()
     urls = "".join(f"<url><loc>{BASE_URL}{'' if f == 'index.html' else f}</loc><lastmod>{today}</lastmod></url>\n" for f in PAGES)

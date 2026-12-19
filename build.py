@@ -971,7 +971,7 @@ AREA_STATIONS = {
     "gwangalli": ["広安駅", "水営駅", "金蓮山駅"],
     "haeundae": ["海雲台駅"],
 }
-HOTEL_CARD_IMAGE = "img/area-gwangalli.jpg"
+HOTEL_CARD_IMAGE = "img/stay.jpg"  # 写真：ginlimone / Pixabay（北村の韓屋の路地）
 # エリアの写真（ファイル、撮影者、出どころ）
 AREA_IMG = {
     "gwangalli": ("img/area-gwangalli.jpg", "gangim", "Pixabay"),

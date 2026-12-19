@@ -301,3 +301,4 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .area-photo span { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #fff; background: rgba(22,24,29,.55); padding: 2px 8px; border-radius: 6px; }
 @media (max-width: 860px) { .area-photo { height: 170px; margin: 0 -20px; } }
 #dongdaemun .area-photo { background-position: center 30%; }
+#gwanghwamun .area-photo { background-position: center 45%; }

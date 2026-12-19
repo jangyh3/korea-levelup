@@ -971,7 +971,12 @@ AREA_STATIONS = {
     "gwangalli": ["広安駅", "水営駅", "金蓮山駅"],
     "haeundae": ["海雲台駅"],
 }
-HOTEL_CARD_IMAGE = "img/bunsik.jpg"
+HOTEL_CARD_IMAGE = "img/area-gwangalli.jpg"
+# エリアの写真（ファイル、撮影者、出どころ）
+AREA_IMG = {
+    "gwangalli": ("img/area-gwangalli.jpg", "gangim", "Pixabay"),
+    "haeundae": ("img/area-haeundae.jpg", "guesschoi", "Pixabay"),
+}
 
 
 def area_shops(feats, key):
@@ -1030,7 +1035,10 @@ def build_hotels(feats):
         short = name.replace("釜山・", "")
         rows[city] += f'<tr><th><a href="#{key}">{e(short)}</a></th><td class="num">{len(found)}軒</td><td>{e(who)}</td></tr>'
         body_list = f'<details class="area-shops"{" open" if len(found) <= 10 else ""}><summary>最寄り駅がこのエリアの掲載店を見る（{len(found)}軒）</summary><div class="st-groups">{glist}</div></details>' if found else '<p class="area-none">最寄り駅がこのエリアの掲載店は、今のところありません。</p>'
-        cards[city] += f"""<article class="area-card" id="{key}">
+        ai = AREA_IMG.get(key)
+        photo = f'<div class="area-photo" style="--photo:url({ai[0]})"><span>写真：{e(ai[1])} / {e(ai[2])}</span></div>' if ai else ""
+        cards[city] += f"""<article class="area-card{' has-photo' if ai else ''}" id="{key}">
+{photo}
 <header class="area-head">
 <div><span class="tag">{e(city)}</span><h3>{e(short)}</h3><p class="area-lines">{e(lines)}</p></div>
 <div class="area-count"><strong>{len(found)}</strong><span>軒が近い</span></div>

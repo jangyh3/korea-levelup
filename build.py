@@ -818,7 +818,7 @@ MAIL = "jangyh3@gmail.com"
 # アフィリエイトのリンク（空のときは、ふつうのリンクを出す）
 AFF = {
     "klook_esim": "https://klook.tpk.lv/jWWVccEO",
-    "kkday_esim": "",
+    "kkday_esim": "https://kkday.tpk.lv/ar0kWwxA",
 }
 KKDAY_ESIM_PLAIN = "https://www.kkday.com/ja/product/268527"
 KLOOK_ESIM_PLAIN = "https://www.klook.com/activity/109354-south-korea-esim/"

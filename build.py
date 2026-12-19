@@ -981,6 +981,7 @@ AREA_IMG = {
     "gwanghwamun": ("img/area-gwanghwamun.jpg", "ogoon", "Pixabay"),
     "myeongdong": ("img/area-myeongdong.jpg", "tragrpx", "Pixabay"),
     "seongsu": ("img/area-seongsu.jpg", "oning", "Unsplash"),
+    "jongno3": ("img/area-jongno3.jpg", "Jieun Kim", "Unsplash"),
 }
 
 

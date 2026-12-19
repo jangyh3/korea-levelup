@@ -244,3 +244,6 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .how-n { font-weight: 900; font-size: 28px; color: var(--accent); line-height: 1; }
 @media (max-width: 760px) { .lvboxes, .hows { grid-template-columns: 1fr; } }
 .card[hidden], section[hidden] { display: none !important; }
+
+/* 広告の表示 */
+.pr-note { margin: 0; padding: 6px 16px; font-size: 12px; text-align: center; color: var(--sub); background: var(--wash); border-bottom: 1px solid var(--line); }

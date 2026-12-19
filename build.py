@@ -93,6 +93,15 @@ def page(filename, title, desc, body, current="", search="", image=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="style.css?v={CSS_VER}">
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+(function () {{
+var script = document.createElement("script");
+script.async = 1;
+script.setAttribute("data-cmp-ab","2");
+script.src = 'https://emrld.ltd/NjIwMjA0.js?t=620204';
+document.head.appendChild(script);
+}})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -101,6 +110,7 @@ def page(filename, title, desc, body, current="", search="", image=""):
 <nav class="nav" aria-label="メインメニュー">{navhtml}</nav>
 </div>
 </header>
+<p class="pr-note">このサイトは広告（アフィリエイトのリンク）を含みます。</p>
 <main>
 {body}
 </main>
@@ -828,7 +838,7 @@ def build_privacy():
 <p class="crumbs"><a href="index.html">トップ</a> ／ プライバシーポリシー・免責事項</p>
 <h1 class="page-title">プライバシーポリシー・免責事項</h1>
 <p class="lead">このサイト「{SITE}」での、個人情報の取り扱いと、掲載している情報についての考え方をまとめています。</p>
-<p class="note">制定日 2026年12月10日 ／ 運営者 {OPERATOR}</p>
+<p class="note">制定日 2026年12月10日 ／ 改定日 2026年12月19日 ／ 運営者 {OPERATOR}</p>
 </div>
 </section>
 <section class="band">
@@ -842,16 +852,17 @@ def build_privacy():
 <li><strong>YouTube（Google）</strong>：店の紹介ページに、公式の埋め込みプレーヤーで動画を表示しています。Cookieの利用をおさえる「プライバシー強化モード」を使っていますが、動画を再生するとYouTubeがCookieなどを使うことがあります。</li>
 <li><strong>Google Fonts</strong>：文字の表示に使っています。</li>
 <li><strong>GitHub Pages</strong>：このサイトを置いているサービスです。アクセスの記録が残ることがあります。</li>
+<li><strong>Travelpayouts</strong>：旅行のアフィリエイトのサービスです。全ページに同社のプログラム（Drive）を入れています。ページの内容に合わせて、ホテルやツアーなどの予約サイトへのリンクや案内が自動で表示されることがあります。そのために、閲覧しているページや端末の情報が同社に送られ、Cookieが使われることがあります。</li>
 <li><strong>地図アプリへのリンク</strong>：「地図で見る」を押すと、外部の地図サービスのページが開きます。</li>
 </ul>
 
 <h2>広告について</h2>
-<p>このサイトは今後、第三者が配信する広告サービス（Google AdSenseなど）や、アフィリエイトプログラムを利用する場合があります。</p>
+<p>このサイトは、アフィリエイトプログラム（Travelpayouts）を利用しています（2026年12月19日から）。今後、第三者が配信する広告サービス（Google AdSenseなど）を利用する場合があります。</p>
 <ul>
 <li>広告を配信する事業者は、読者の興味に合った広告を表示するために、Cookieを使うことがあります。Cookieには、名前、住所、メールアドレス、電話番号は含まれません。</li>
 <li>Googleなどの第三者配信事業者は、Cookieを使って、読者がこのサイトやほかのサイトを訪れた記録にもとづいた広告を配信します。</li>
 <li>読者は、Googleの<a href="https://adssettings.google.com/" target="_blank" rel="noopener">広告設定</a>で、パーソナライズ広告を止めることができます。</li>
-<li>アフィリエイトのリンクを通して商品やサービスが申し込まれた場合、運営者が紹介料を受け取ることがあります。広告を含むページには、そのことが分かる表示をします。</li>
+<li>アフィリエイトのリンクを通して商品やサービスが申し込まれた場合、運営者が紹介料を受け取ることがあります。リンクが自動で入ることがあるため、すべてのページの上に、広告を含むことを表示しています。</li>
 </ul>
 
 <h2>アクセス解析について</h2>

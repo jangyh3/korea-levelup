@@ -422,6 +422,7 @@ def build_index(feats, soon):
 </div>
 <div class="lvboxes">
 <a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
+<a class="lvbox" href="tmoney.html"><span class="tag">交通</span><span class="title">交通カード「T-money」の準備</span><span class="meta">買える場所、チャージのしかた、地下鉄とバスでの使い方。</span><span class="more">読む →</span></a>
 </div>
 </div>
 </section>
@@ -821,9 +822,76 @@ MAIL = "jangyh3@gmail.com"
 AFF = {
     "klook_esim": "https://klook.tpk.lv/jWWVccEO",
     "kkday_esim": "https://kkday.tpk.lv/ar0kWwxA",
+    "klook_tmoney": "https://klook.tpk.lv/1p7SafZ2",
 }
 KKDAY_ESIM_PLAIN = "https://www.kkday.com/ja/product/268527"
 KLOOK_ESIM_PLAIN = "https://www.klook.com/activity/109354-south-korea-esim/"
+
+
+def build_tmoney():
+    aff = AFF.get("klook_tmoney")
+    href = aff or "https://www.klook.com/ja/activity/18054-klook-t-money-card-seoul/"
+    rel = "sponsored nofollow noopener" if aff else "nofollow noopener"
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 旅の準備 ／ 交通カード「T-money」の準備</p>
+<h1 class="page-title">交通カード「T-money」の準備</h1>
+<p class="lead">このサイトの店は、地下鉄の駅から歩いて行く前提で案内しています。地下鉄とバスにタッチで乗れる交通カード「T-money（ティーマネー）」の買い方と使い方をまとめました。</p>
+<p class="note">情報の確認日 2026年12月21日 ／ このページは広告（アフィリエイトのリンク）を含みます。運営者は、紹介している商品を自分では使っていません。条件は販売ページと公開されている案内をまとめたものです。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap prose flat">
+<h2>T-moneyとは</h2>
+<p>T-moneyは、お金をチャージして使う交通カードです。日本のSuicaやICOCAに近いものです。ソウルだけでなく、釜山や大邱など全国の地下鉄とバスで使えます。タクシーやコンビニの支払いに使える所もあります。</p>
+<p>カードがなくても、駅の機械で1回ごとの切符を買えば地下鉄には乗れます。ただ、市場や路地の店を回る旅では乗り降りが多いので、カードがあると楽です。地下鉄とバスを乗りつぐときの割引も、カードで乗ったときだけ付きます。</p>
+
+<h2>買える場所は3つ</h2>
+<ul>
+<li><strong>韓国のコンビニ</strong>：GS25、CU、セブン-イレブンなどで売っています。カードの値段は3,000〜5,000ウォンほどと案内されています。空港の中のコンビニでも買えます。</li>
+<li><strong>地下鉄の駅</strong>：ソウルの地下鉄1〜8号線の駅の窓口で買えると案内されています。</li>
+<li><strong>旅行の予約サイトで先に買い、空港で受け取る</strong>：下で紹介するKlookの商品がこの形です。</li>
+</ul>
+
+<h2>チャージは現金が基本</h2>
+<p>カードを買っただけでは乗れません。先にお金をチャージします。</p>
+<ul>
+<li><strong>場所</strong>：コンビニのレジか、地下鉄の駅にあるチャージの機械です。機械は日本語の表示を選べます。</li>
+<li><strong>支払い</strong>：これまでは韓国ウォンの現金だけでした。カードで払える機械やアプリが出てきたと伝える記事もありますが、運営者は確かめられていません。空港で少し両替して、現金を持っておくと確実です。</li>
+<li><strong>入れる額</strong>：地下鉄の1回の運賃は1,500ウォン前後です。2泊3日なら、まず10,000〜20,000ウォンを入れて、足りなくなったら足すのが無駄がありません。</li>
+</ul>
+<div class="phrase-list"><p><strong>티머니 만 원 충전해 주세요</strong>（ティモニ マノン チュンジョネ ジュセヨ）＝T-moneyに1万ウォンをチャージしてください</p></div>
+
+<h2>使い方</h2>
+<ul>
+<li><strong>地下鉄</strong>：入るときと出るときに、改札でカードをタッチします。</li>
+<li><strong>バス</strong>：乗るときと降りるときの両方でタッチします。降りるときにタッチしないと、乗りつぎの割引が付かなかったり、次に乗るときに多く引かれたりします。</li>
+<li><strong>残ったお金</strong>：少ない額ならコンビニで払い戻せると案内されています。手数料が500ウォンほどかかります。入れすぎないのがいちばん簡単です。</li>
+</ul>
+
+<h2>例：KlookのT-moneyカード（空港で受け取り） <span class="tag">PR</span></h2>
+<p>旅行の予約サイトKlook（クルック）で先に買って、仁川空港で受け取る商品です。販売ページ（日本語版、2026年12月21日に確認）には、次のように書かれています。</p>
+<ul>
+<li>カードだけのプランと、あらかじめチャージされているプランがある</li>
+<li>カードだけのプランは1枚602円（確認した日の表示）</li>
+<li>受け取る場所は仁川空港。場所と時間は、買ったあとに届くバウチャーで確かめる</li>
+<li>受け取りの24時間前までなら、無料でキャンセルできる。日時の変更はできない</li>
+<li>カードに有効期限はない。チャージは1回に1,000〜90,000ウォン</li>
+<li>レビューは5点中4.6点（7,800件ほど）</li>
+</ul>
+<p><strong>向いている人</strong>：日本円のカード払いで先に用意しておきたい人、着いてすぐウォンの現金がない人。</p>
+<p><strong>向いていない人</strong>：値段だけなら、現地のコンビニで買うのと大きくは変わりません。金浦空港や釜山の金海空港に着く人は、受け取れる場所を販売ページで確かめてください。夜遅くや早朝に着く人も、受け取りの時間を先に確かめてください。</p>
+<p>チャージ済みのプランに入っている金額は、販売ページの中で表示が食い違っていました。買うときに、プランの名前で金額を確かめてください。</p>
+<p><a class="button" href="{href}" target="_blank" rel="{rel}">KlookでT-moneyカードを見る（PR）</a></p>
+
+<h2>あわせて準備するもの</h2>
+<ul>
+<li>地図アプリを使うための通信は、<a href="esim.html">韓国のeSIMの選び方</a>にまとめています。</li>
+<li>泊まる場所から店までの近さは、<a href="hotels.html">泊まる場所で選ぶ</a>で確かめられます。</li>
+</ul>
+</div>
+</section>"""
+    page("tmoney.html", f"交通カード「T-money」の準備｜{SITE}", "韓国の交通カードT-moneyの買える場所、チャージのしかた、使い方をまとめました。", body)
 
 
 def build_esim():
@@ -1274,6 +1342,7 @@ if __name__ == "__main__":
     build_contact()
     build_privacy()
     build_esim()
+    build_tmoney()
     build_hotels(feats)
     import datetime
     today = datetime.date.today().isoformat()

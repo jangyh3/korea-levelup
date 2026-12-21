@@ -422,6 +422,7 @@ def build_index(feats, soon):
 </div>
 <div class="lvboxes">
 <a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
+<a class="lvbox" href="arex.html"><span class="tag">空港から</span><span class="title">仁川空港からソウルへの行き方</span><span class="meta">空港鉄道の直通列車と一般列車の違い、泊まる場所での選び方。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="tmoney.html"><span class="tag">交通</span><span class="title">交通カード「T-money」の準備</span><span class="meta">買える場所、チャージのしかた、地下鉄とバスでの使い方。</span><span class="more">読む →</span></a>
 </div>
 </div>
@@ -823,9 +824,75 @@ AFF = {
     "klook_esim": "https://klook.tpk.lv/jWWVccEO",
     "kkday_esim": "https://kkday.tpk.lv/ar0kWwxA",
     "klook_tmoney": "https://klook.tpk.lv/1p7SafZ2",
+    "klook_arex": "https://klook.tpk.lv/R4I34JLO",
 }
 KKDAY_ESIM_PLAIN = "https://www.kkday.com/ja/product/268527"
 KLOOK_ESIM_PLAIN = "https://www.klook.com/activity/109354-south-korea-esim/"
+
+
+def build_arex():
+    aff = AFF.get("klook_arex")
+    href = aff or "https://www.klook.com/ja/activity/1163-airport-to-seoul-city-center-arex-train-incheon/"
+    rel = "sponsored nofollow noopener" if aff else "nofollow noopener"
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 旅の準備 ／ 仁川空港からソウルへの行き方</p>
+<h1 class="page-title">仁川空港からソウルへの行き方</h1>
+<p class="lead">仁川（インチョン）空港からソウルの中心へは、空港鉄道「AREX（エーレックス）」で行けます。直通列車と一般列車の2種類があり、泊まる場所によって向いているほうが変わります。</p>
+<p class="note">情報の確認日 2026年12月21日 ／ このページは広告（アフィリエイトのリンク）を含みます。運営者は、紹介している商品を自分では使っていません。料金と時間は、販売ページと公開されている案内をまとめたものです。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap prose flat">
+<h2>直通列車と一般列車の違い</h2>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th></th><th>直通列車</th><th>一般列車</th></tr></thead>
+<tbody>
+<tr><th>止まる駅</th><td>空港の第2・第1ターミナルとソウル駅だけ</td><td>各駅（弘大入口など）</td></tr>
+<tr><th>ソウル駅までの時間</th><td>第1ターミナルから約43分、第2ターミナルから約51分</td><td>1時間前後</td></tr>
+<tr><th>料金の目安</th><td>大人 13,000ウォン</td><td>4,000〜5,000ウォン台</td></tr>
+<tr><th>座席</th><td>全席指定</td><td>地下鉄と同じ自由席</td></tr>
+<tr><th>本数</th><td>20〜40分おき</td><td>直通列車より多い</td></tr>
+<tr><th>乗り方</th><td>専用のチケット（QRコード）</td><td>T-moneyカードか1回用の切符</td></tr>
+</tbody></table></div>
+
+<h2>泊まる場所で選ぶ</h2>
+<p>直通列車が止まるのはソウル駅だけです。泊まる場所によっては、一般列車のほうが早く着きます。次は路線図から考えた目安です。</p>
+<ul>
+<li><strong>弘大（ホンデ）に泊まる</strong>：一般列車が向いています。弘大入口駅に直接止まるので、乗りかえがありません。</li>
+<li><strong>明洞、東大門、鍾路3街に泊まる</strong>：どちらでも行けます。ソウル駅で地下鉄1号線か4号線に乗りかえます。座って行きたい人、荷物が大きい人は直通列車が楽です。</li>
+<li><strong>ソウル駅の近くに泊まる、KTXで釜山などへ向かう</strong>：直通列車が向いています。</li>
+<li><strong>江南（カンナム）に泊まる</strong>：鉄道だと乗りかえが増えます。空港バスも候補になります。</li>
+</ul>
+<p>エリアごとの特徴は、<a href="hotels.html">泊まる場所で選ぶ</a>にまとめています。</p>
+
+<h2>例：KlookのAREX直通列車チケット <span class="tag">PR</span></h2>
+<p>旅行の予約サイトKlook（クルック）で先に買える、直通列車のチケットです。販売ページ（日本語版、2026年12月21日に確認）には、次のように書かれています。</p>
+<ul>
+<li>仁川空港（第1・第2ターミナル）とソウル駅のあいだで使える。空港行きにも、ソウル行きにも使える</li>
+<li>確認した日の表示は、大人1,359円（オンライン割引のあと）</li>
+<li>Klookのアプリで乗る日と席を選んで有効化すると、QRコードが出る。それを専用の改札で読み取らせる</li>
+<li>買ったあとの変更、キャンセル、払い戻しはできない</li>
+<li>有効化したチケットは、別のターミナルでは使えない</li>
+<li>何人分かをまとめて買うと、同じ日・同じ時刻でいっしょに有効化される</li>
+<li>レビューは5点中4.8点（8万1千件以上）</li>
+</ul>
+<p><strong>向いている人</strong>：直通列車に乗ると決めている人。駅の窓口で買うより少し安く、日本円で先に払えます。</p>
+<p><strong>向いていない人</strong>：キャンセルができないので、どの列車で行くかまだ決めていない人。弘大に泊まる人は、一般列車のほうが便利です。子どもの料金は現地で買うほうが安いと販売ページに書かれています。</p>
+<p><a class="button" href="{href}" target="_blank" rel="{rel}">KlookでAREX直通列車のチケットを見る（PR）</a></p>
+
+<h2>一般列車に乗るとき</h2>
+<p>一般列車は地下鉄と同じ乗り方です。交通カードのT-moneyをタッチして乗ります。カードの買い方とチャージのしかたは、<a href="tmoney.html">交通カード「T-money」の準備</a>にまとめています。</p>
+
+<h2>気をつけること</h2>
+<ul>
+<li><strong>夜遅くに着く便</strong>：終電のあとは鉄道が使えません。深夜のバスかタクシーになります。着く時間が遅い人は、先に終電の時刻を確かめてください。</li>
+<li><strong>金浦（キンポ）空港に着く便</strong>：直通列車は金浦空港には止まりません。金浦空港からは、一般列車か地下鉄で行きます。</li>
+<li><strong>ターミナル</strong>：仁川空港には第1と第2があり、航空会社で決まります。帰りは、どちらで降りるかを先に確かめてください。</li>
+</ul>
+</div>
+</section>"""
+    page("arex.html", f"仁川空港からソウルへの行き方｜{SITE}", "仁川空港からソウルへ行く空港鉄道AREXの、直通列車と一般列車の違いと選び方をまとめました。", body)
 
 
 def build_tmoney():
@@ -887,6 +954,7 @@ def build_tmoney():
 <h2>あわせて準備するもの</h2>
 <ul>
 <li>地図アプリを使うための通信は、<a href="esim.html">韓国のeSIMの選び方</a>にまとめています。</li>
+<li>空港からソウルまでの移動は、<a href="arex.html">仁川空港からソウルへの行き方</a>にまとめています。</li>
 <li>泊まる場所から店までの近さは、<a href="hotels.html">泊まる場所で選ぶ</a>で確かめられます。</li>
 </ul>
 </div>
@@ -1343,6 +1411,7 @@ if __name__ == "__main__":
     build_privacy()
     build_esim()
     build_tmoney()
+    build_arex()
     build_hotels(feats)
     import datetime
     today = datetime.date.today().isoformat()

@@ -1128,6 +1128,8 @@ AREA_IMG = {
 HOTEL_AFF = {
     "myeongdong": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fsearch%3Fcity%3D14690%26area%3D31235",
                    "https://www12.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "明洞"),
+    "jongno3": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fsearch%3Fpoi%3D23000",
+                "https://www11.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "鍾路3街駅のまわり"),
 }
 
 

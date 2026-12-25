@@ -1140,6 +1140,8 @@ HOTEL_AFF = {
                   "https://www13.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "広安里"),
     "haeundae": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fhaeundae-gu%2Fmaps%2Fbusan-kr.html",
                  "https://www19.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "海雲台"),
+    "hongdae": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fhongdae%2Fmaps%2Fseoul-kr.html",
+                "https://www10.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "弘大"),
 }
 
 

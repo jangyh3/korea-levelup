@@ -1132,6 +1132,8 @@ HOTEL_AFF = {
                 "https://www11.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "鍾路3街駅のまわり"),
     "dongdaemun": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fsearch%3Fcity%3D14690%26area%3D57506",
                    "https://www15.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "東大門"),
+    "gwanghwamun": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fsearch%3Fcity%3D14690%26area%3D31219",
+                    "https://www17.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "光化門"),
 }
 
 

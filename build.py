@@ -1184,6 +1184,137 @@ def hotel_card():
 </a>"""
 
 
+def open_flags(hours):
+    """営業時間の文から、朝8時までに開くか、夜12時を過ぎても開いているかを拾う。"""
+    all_day = "24時間" in hours
+    starts = [int(h) * 60 + int(m) for h, m in re.findall(r"(?<!翌)(\d{1,2}):(\d{2})〜", hours)]
+    morning = all_day or any(4 * 60 <= t <= 8 * 60 for t in starts)
+    late = all_day or "翌" in hours
+    return morning, late
+
+
+def stay_file(key):
+    return f"stay-{key}.html"
+
+
+def build_stays(feats):
+    """エリアごとの詳細ページ。"""
+    for i, (key, name, city, lines, who, text, shops, slugs) in enumerate(HOTEL_AREAS):
+        short = name.replace("釜山・", "")
+        found = area_shops(feats, key)
+        ai = AREA_IMG.get(key)
+        ha = HOTEL_AFF.get(key)
+        book = f'<p class="area-book"><a class="button" href="{e(ha[0])}" target="_blank" rel="sponsored nofollow noopener">agodaで{e(ha[2])}のホテルを見る（PR）</a><img border="0" width="1" height="1" src="{e(ha[1])}" alt=""></p>' if ha else ""
+        flags = {s["id"]: open_flags(s.get("hours", "")) for f, s, st, d in found}
+        n_morning = sum(1 for f, s, st, d in found if flags[s["id"]][0])
+        n_late = sum(1 for f, s, st, d in found if flags[s["id"]][1])
+        n_lv3 = sum(1 for f, s, st, d in found if shop_level(f, s) == 3)
+        groups = {}
+        for f, s, st, d in found:
+            groups.setdefault(st, []).append((f, s, d))
+
+        def card(f, s, d):
+            n = shop_level(f, s)
+            dist = f"{e(st_name)}から約{d}m" if d else f"{e(st_name)}が最寄り"
+            return f"""<a class="card" href="shop-{s['id']}.html">
+<span class="tag">{e(f['crumb'])}</span>
+<span class="title">{e(s['name'])}</span>
+<span class="meta">{e(s['headline'])}</span>
+<span class="meta">{dist}</span>
+{lv(n) if n else ''}
+</a>"""
+        st_html = ""
+        for st_name, items in groups.items():
+            items = sorted(items, key=lambda x: int(x[2].replace(",", "")) if x[2] else 99999)
+            st_html += f'<div class="stack" style="gap:16px"><h3 class="group-label">{e(st_name)} ・ {len(items)}軒</h3><div class="cards">{"".join(card(f, s, d) for f, s, d in items)}</div></div>'
+        if not found:
+            st_html = '<p class="area-none">最寄り駅がこのエリアの掲載店は、今のところありません。地下鉄で行ける店は、下の「近い特集」から探してください。</p>'
+
+        def tlist(idx):
+            rows = "".join(
+                f'<li><a href="shop-{s["id"]}.html">{e(s["name"])}</a><span>{e(f["crumb"])} ・ {e(s.get("hours", "").split("。")[0])}</span></li>'
+                for f, s, st, d in found if flags[s["id"]][idx])
+            return f'<ul class="time-list">{rows}</ul>' if rows else '<p class="area-none">今のところ、当てはまる掲載店はありません。</p>'
+
+        cnt = {}
+        for f, s, st, d in found:
+            cnt.setdefault(f["slug"], [f, 0])[1] += 1
+        by = {f["slug"]: f for f in feats}
+        dish = "".join(f'<a class="chip-link" href="{f["slug"]}.html">{e(f["crumb"])}（{n}軒）</a>' for f, n in sorted(cnt.values(), key=lambda x: -x[1]))
+        near = "".join(f'<a class="chip-link" href="{by[x]["slug"]}.html">{e(by[x]["crumb"])}</a>' for x in slugs if x in by and x not in cnt)
+        others = "".join(
+            f'<a class="lvbox" href="{stay_file(k)}"><span class="tag">{e(c)}</span><span class="title">{e(n.replace("釜山・", ""))}</span><span class="meta">{e(w)}</span><span class="more">見る →</span></a>'
+            for k, n, c, l, w, *_ in HOTEL_AREAS if c == city and k != key)
+        airport = '<li>仁川空港からの移動は、<a href="arex.html">仁川空港からソウルへの行き方</a>にまとめています。</li>' if city == "ソウル" else '<li>釜山の金海（キメ）空港からは、軽電鉄と地下鉄を乗りついで行けます。乗りかえの駅は、地図アプリで確かめてください。</li>'
+        pr = "このページは広告（アフィリエイトのリンク）を含みます。「PR」と書いたボタンは、予約サイトagodaのホテル一覧を開きます。" if ha else ""
+        style = f' style="--photo:url({ai[0]})"' if ai else ""
+        credit = f'<p class="note">写真：{e(ai[1])} / {e(ai[2])}</p>' if ai else ""
+        body = f"""<section class="band wash tight{' photo-band' if ai else ''}"{style}>
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ <a href="hotels.html">ホテルのエリア</a> ／ {e(short)}</p>
+<span class="tag">{e(city)}</span>
+<h1 class="page-title">{e(short)}に泊まる</h1>
+<p class="lead">{e(who)}に向いているエリアです。{e(lines)}。</p>
+<p class="note">情報の確認日 2026年12月25日 ／ {pr}運営者は、このエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>どんなエリアか</h2></div>
+<p class="area-text wide">{e(text)}</p>
+<div class="stat-row">
+<div class="stat"><strong>{len(found)}</strong><span>軒が駅から歩ける</span></div>
+<div class="stat"><strong>{n_morning}</strong><span>軒が朝8時までに開く</span></div>
+<div class="stat"><strong>{n_late}</strong><span>軒が夜12時を過ぎても開いている</span></div>
+<div class="stat"><strong>{n_lv3}</strong><span>軒がLv.3（日本語の情報がほとんどない店）</span></div>
+</div>
+{book}
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>駅ごとの掲載店</h2><p>店の案内に書いた最寄り駅で分けています。距離は地図アプリの表示です。</p></div>
+{st_html}
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>時間で探す</h2><p>営業時間の文から自動で拾っています。曜日によって違う店があるので、行く前に各店のページで確かめてください。</p></div>
+<div class="time-cols">
+<div><h3 class="group-label">朝8時までに開く店（{n_morning}軒）</h3>{tlist(0)}</div>
+<div><h3 class="group-label">夜12時を過ぎても開いている店（{n_late}軒）</h3>{tlist(1)}</div>
+</div>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>料理で探す</h2><p>このエリアの駅から歩ける店がある特集です。</p></div>
+<p class="area-feats">{dish or '<span>今のところありません。</span>'}</p>
+{f'<p class="area-feats"><span>地下鉄で少し移動すれば行ける特集</span>{near}</p>' if near else ''}
+</div>
+</section>
+<section class="band">
+<div class="wrap prose flat">
+<h2>行き方と準備</h2>
+<ul>
+{airport}
+<li>地下鉄とバスに乗るための交通カードは、<a href="tmoney.html">交通カード「T-money」の準備</a>にまとめています。</li>
+<li>地図アプリを使うための通信は、<a href="esim.html">韓国のeSIMの選び方</a>にまとめています。</li>
+<li>同じエリアでも、駅からの距離や坂道で歩きやすさが変わります。予約サイトの地図で、最寄り駅の出口からの道を見てください。</li>
+</ul>
+{credit}
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>{e(city)}のほかのエリア</h2><p><a href="hotels.html">すべてのエリアを比べる →</a></p></div>
+<div class="lvboxes">{others}</div>
+</div>
+</section>"""
+        page(stay_file(key), f"{short}に泊まる｜食べ歩きに便利なホテルのエリア｜{SITE}",
+             f"{short}に泊まると歩いて行ける店を、駅ごと、朝と深夜の時間ごとにまとめました。掲載店は{len(found)}軒です。", body, image=(ai[0] if ai else ""))
+
+
 def build_hotels(feats):
     by = {f["slug"]: f for f in feats}
     cards = {"ソウル": "", "釜山": ""}
@@ -1218,6 +1349,7 @@ def build_hotels(feats):
 <p class="area-feats"><span>近い特集</span>{feats_l}</p>
 {book}
 {body_list}
+<p class="area-more"><a href="{stay_file(key)}">{e(short)}をくわしく見る（駅ごとの店、朝と深夜に開く店） →</a></p>
 </article>"""
     def jump(city):
         return "".join(f'<a href="#{k}">{e(n.replace("釜山・", ""))}</a>' for k, n, c, *_ in HOTEL_AREAS if c == city)
@@ -1441,6 +1573,7 @@ if __name__ == "__main__":
     build_tmoney()
     build_arex()
     build_hotels(feats)
+    build_stays(feats)
     import datetime
     today = datetime.date.today().isoformat()
     urls = "".join(f"<url><loc>{BASE_URL}{'' if f == 'index.html' else f}</loc><lastmod>{today}</lastmod></url>\n" for f in PAGES)

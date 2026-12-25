@@ -305,3 +305,7 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 #seongsu .area-photo { background-position: center 62%; }
 #gangnam .area-photo { background-position: center 70%; }
 #hongdae .area-photo { background-position: center 75%; }
+
+.area-book { margin: 0; position: relative; }
+.area-book .button { display: inline-flex; }
+.area-book img { position: absolute; width: 1px; height: 1px; opacity: 0; }

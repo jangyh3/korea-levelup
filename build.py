@@ -1123,6 +1123,14 @@ AREA_IMG = {
 }
 
 
+# ホテルの予約サイトへのリンク（A8.net経由。行き先はagodaのエリア別のホテル一覧）
+# エリアのキー: (リンク, 計測用の画像, ボタンに出す地名)
+HOTEL_AFF = {
+    "myeongdong": ("https://px.a8.net/svt/ejp?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2&a8ejpredirect=https%3A%2F%2Fwww.agoda.com%2Fja-jp%2Fsearch%3Fcity%3D14690%26area%3D31235",
+                   "https://www12.a8.net/0.gif?a8mat=4BIZ52+4UG10Y+4X1W+BW8O2", "明洞"),
+}
+
+
 def area_shops(feats, key):
     """そのエリアの駅が最寄りの掲載店。(特集, 店, 駅, 距離) を駅の順で返す。"""
     out = []
@@ -1181,6 +1189,8 @@ def build_hotels(feats):
         body_list = f'<details class="area-shops"{" open" if len(found) <= 10 else ""}><summary>最寄り駅がこのエリアの掲載店を見る（{len(found)}軒）</summary><div class="st-groups">{glist}</div></details>' if found else '<p class="area-none">最寄り駅がこのエリアの掲載店は、今のところありません。</p>'
         ai = AREA_IMG.get(key)
         photo = f'<div class="area-photo" style="--photo:url({ai[0]})"><span>写真：{e(ai[1])} / {e(ai[2])}</span></div>' if ai else ""
+        ha = HOTEL_AFF.get(key)
+        book = f'<p class="area-book"><a class="button" href="{e(ha[0])}" target="_blank" rel="sponsored nofollow noopener">agodaで{e(ha[2])}のホテルを見る（PR）</a><img border="0" width="1" height="1" src="{e(ha[1])}" alt=""></p>' if ha else ""
         cards[city] += f"""<article class="area-card{' has-photo' if ai else ''}" id="{key}">
 {photo}
 <header class="area-head">
@@ -1190,6 +1200,7 @@ def build_hotels(feats):
 <p class="area-who"><span>向いている人</span>{e(who)}</p>
 <p class="area-text">{e(text)}</p>
 <p class="area-feats"><span>近い特集</span>{feats_l}</p>
+{book}
 {body_list}
 </article>"""
     def jump(city):
@@ -1203,7 +1214,7 @@ def build_hotels(feats):
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 食べ歩きに便利なホテルのエリア</p>
 <h1 class="page-title">食べ歩きに便利なホテルのエリア</h1>
 <p class="lead">どこに泊まるかで、行ける店が変わります。このサイトに載せている店に歩いて行けるかどうかで、ソウルの7つのエリアと釜山の3つのエリアを比べました。</p>
-<p class="note">情報の確認日 2026年12月19日 ／ 運営者は、これらのエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
+<p class="note">情報の確認日 2026年12月25日 ／ このページは広告（アフィリエイトのリンク）を含みます。「PR」と書いたボタンは、予約サイトagodaのエリア別のホテル一覧を開きます。運営者は、これらのエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
 <div class="city-tabs"><a href="#seoul"><strong>ソウル</strong><span>7エリア</span></a><a href="#busan"><strong>釜山</strong><span>3エリア</span></a></div>
 </div>
 </section>
@@ -1282,7 +1293,7 @@ def build_privacy():
 <p class="crumbs"><a href="index.html">トップ</a> ／ プライバシーポリシー・免責事項</p>
 <h1 class="page-title">プライバシーポリシー・免責事項</h1>
 <p class="lead">このサイト「{SITE}」での、個人情報の取り扱いと、掲載している情報についての考え方をまとめています。</p>
-<p class="note">制定日 2026年12月10日 ／ 改定日 2026年12月19日 ／ 運営者 {OPERATOR}</p>
+<p class="note">制定日 2026年12月10日 ／ 改定日 2026年12月25日 ／ 運営者 {OPERATOR}</p>
 </div>
 </section>
 <section class="band">
@@ -1297,11 +1308,12 @@ def build_privacy():
 <li><strong>Google Fonts</strong>：文字の表示に使っています。</li>
 <li><strong>GitHub Pages</strong>：このサイトを置いているサービスです。アクセスの記録が残ることがあります。</li>
 <li><strong>Travelpayouts</strong>：旅行のアフィリエイトのサービスです。全ページに同社のプログラム（Drive）を入れています。ページの内容に合わせて、ホテルやツアーなどの予約サイトへのリンクや案内が自動で表示されることがあります。そのために、閲覧しているページや端末の情報が同社に送られ、Cookieが使われることがあります。</li>
+<li><strong>A8.net</strong>：アフィリエイトのサービスです。広告のリンクがあるページでは、リンクが表示された回数を数えるための小さい画像が、同社のサーバーから読み込まれます。</li>
 <li><strong>地図アプリへのリンク</strong>：「地図で見る」を押すと、外部の地図サービスのページが開きます。</li>
 </ul>
 
 <h2>広告について</h2>
-<p>このサイトは、アフィリエイトプログラム（Travelpayouts）を利用しています（2026年12月19日から）。今後、第三者が配信する広告サービス（Google AdSenseなど）を利用する場合があります。</p>
+<p>このサイトは、アフィリエイトプログラム（Travelpayouts、A8.net）を利用しています（Travelpayoutsは2026年12月19日から、A8.netは2026年12月25日から）。今後、第三者が配信する広告サービス（Google AdSenseなど）を利用する場合があります。</p>
 <ul>
 <li>広告を配信する事業者は、読者の興味に合った広告を表示するために、Cookieを使うことがあります。Cookieには、名前、住所、メールアドレス、電話番号は含まれません。</li>
 <li>Googleなどの第三者配信事業者は、Cookieを使って、読者がこのサイトやほかのサイトを訪れた記録にもとづいた広告を配信します。</li>

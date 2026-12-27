@@ -1376,9 +1376,8 @@ def build_hotels(feats):
 <p class="area-who"><span>向いている人</span>{e(who)}</p>
 <p class="area-text">{e(text)}</p>
 <p class="area-feats"><span>近い特集</span>{feats_l}</p>
-{book}
 {body_list}
-<p class="area-more"><a href="{stay_file(key)}">{e(short)}をくわしく見る（駅ごとの店、朝と深夜に開く店） →</a></p>
+<p class="area-book"><a class="button" href="{stay_file(key)}">{e(short)}をくわしく見る →</a><span class="area-book-note">駅ごとの店と動画、朝と深夜に開く店{"、ホテルの探し方" if ha else ""}</span></p>
 </article>"""
     def jump(city):
         return "".join(f'<a href="#{k}">{e(n.replace("釜山・", ""))}</a>' for k, n, c, *_ in HOTEL_AREAS if c == city)
@@ -1391,7 +1390,7 @@ def build_hotels(feats):
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 食べ歩きに便利なホテルのエリア</p>
 <h1 class="page-title">食べ歩きに便利なホテルのエリア</h1>
 <p class="lead">どこに泊まるかで、行ける店が変わります。このサイトに載せている店に歩いて行けるかどうかで、ソウルの7つのエリアと釜山の3つのエリアを比べました。</p>
-<p class="note">情報の確認日 2026年12月25日 ／ このページは広告（アフィリエイトのリンク）を含みます。「PR」と書いたボタンは、予約サイトagodaのエリア別のホテル一覧を開きます。運営者は、これらのエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
+<p class="note">情報の確認日 2026年12月25日 ／ 予約サイトへのリンク（PR）は、それぞれのエリアのページにあります。運営者は、これらのエリアのホテルに泊まって確かめたわけではありません。路線と、掲載している店の場所をもとにまとめています。特定のホテルの紹介はしていません。</p>
 <div class="city-tabs"><a href="#seoul"><strong>ソウル</strong><span>7エリア</span></a><a href="#busan"><strong>釜山</strong><span>3エリア</span></a></div>
 </div>
 </section>

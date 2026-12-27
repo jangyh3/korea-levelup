@@ -340,3 +340,12 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .dish strong { font-size: 15px; font-weight: 900; padding: 0 14px; }
 .dish span:not(.thumb) { font-size: 12px; color: var(--mute); padding: 0 14px; }
 .dish:hover { border-color: var(--accent); }
+
+.book-box { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; background: #eef3ff; border: 1px solid #c9d7fb; border-radius: 16px; padding: 22px 26px; position: relative; }
+.book-box > div { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.book-box strong { font-size: 20px; font-weight: 900; line-height: 1.4; }
+.book-box p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.7; }
+.book-box .tag { background: #fff; }
+.book-box .button { flex: none; font-size: 16px; padding: 0 26px; min-height: 52px; }
+.book-box img { position: absolute; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 760px) { .book-box { padding: 18px; } .book-box .button { width: 100%; justify-content: center; } }

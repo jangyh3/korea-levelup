@@ -1204,7 +1204,7 @@ def build_stays(feats):
         found = area_shops(feats, key)
         ai = AREA_IMG.get(key)
         ha = HOTEL_AFF.get(key)
-        book = f'<p class="area-book"><a class="button" href="{e(ha[0])}" target="_blank" rel="sponsored nofollow noopener">agodaで{e(ha[2])}のホテルを見る（PR）</a><img border="0" width="1" height="1" src="{e(ha[1])}" alt=""></p>' if ha else ""
+        book = ""
         flags = {s["id"]: open_flags(s.get("hours", "")) for f, s, st, d in found}
         n_morning = sum(1 for f, s, st, d in found if flags[s["id"]][0])
         n_late = sum(1 for f, s, st, d in found if flags[s["id"]][1])
@@ -1263,6 +1263,17 @@ def build_stays(feats):
             f'<a class="lvbox" href="{stay_file(k)}"><span class="tag">{e(c)}</span><span class="title">{e(n.replace("釜山・", ""))}</span><span class="meta">{e(w)}</span><span class="more">見る →</span></a>'
             for k, n, c, l, w, *_ in HOTEL_AREAS if c == city and k != key)
         airport = '<li>仁川空港からの移動は、<a href="arex.html">仁川空港からソウルへの行き方</a>にまとめています。</li>' if city == "ソウル" else '<li>釜山の金海（キメ）空港からは、軽電鉄と地下鉄を乗りついで行けます。乗りかえの駅は、地図アプリで確かめてください。</li>'
+        def bookbox(title, text, pixel=False):
+            if not ha:
+                return ""
+            px = f'<img border="0" width="1" height="1" src="{e(ha[1])}" alt="">' if pixel else ""
+            return f"""<aside class="book-box">
+<div><span class="tag">PR</span><strong>{title}</strong><p>{text}</p></div>
+<a class="button" href="{e(ha[0])}" target="_blank" rel="sponsored nofollow noopener">agodaで{e(ha[2])}のホテルを見る →</a>{px}
+</aside>"""
+        st_names = "、".join(list(groups.keys())[:3])
+        book = bookbox(f"{e(short)}のホテルを探す", f"このエリアに泊まると、掲載店{len(found)}軒が駅から歩けます。予約サイトagodaの、{e(ha[2])}のホテル一覧を開きます。" if ha else "", pixel=True)
+        book2 = bookbox(f"この店に歩いて行ける場所に泊まる", f"ホテルを選ぶときは、{e(st_names)}の近くかどうかを地図で確かめてください。" if ha else "")
         pr = "このページは広告（アフィリエイトのリンク）を含みます。「PR」と書いたボタンは、予約サイトagodaのホテル一覧を開きます。" if ha else ""
         style = f' style="--photo:url({ai[0]})"' if ai else ""
         credit = f'<p class="note">写真：{e(ai[1])} / {e(ai[2])}</p>' if ai else ""
@@ -1301,6 +1312,7 @@ def build_stays(feats):
 <div><h3 class="group-label">朝8時までに開く店（{n_morning}軒）</h3>{tlist(0)}</div>
 <div><h3 class="group-label">夜12時を過ぎても開いている店（{n_late}軒）</h3>{tlist(1)}</div>
 </div>
+{book2}
 </div>
 </section>
 <section class="band wash">

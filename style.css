@@ -323,3 +323,20 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .card .lv { align-self: flex-start; margin-top: auto; }
 @media (max-width: 760px) { .stat-row { grid-template-columns: repeat(2, 1fr); } .time-cols { grid-template-columns: 1fr; } }
 .band.wash .chip-link { background: #fff; border: 1px solid var(--line-strong); }
+
+.vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+.vcard { background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.vcard .video-frame { flex: none; width: 100%; border-radius: 0; }
+.vthumb { display: block; aspect-ratio: 16 / 9; background: var(--wash) var(--photo) center / cover no-repeat; }
+.vbody { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; }
+.vtags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.vbody .title { font-weight: 900; font-size: 19px; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.vbody .title:hover { color: var(--accent); text-decoration: underline; }
+.vbody .meta { font-size: 14px; color: var(--mute); }
+.vcap { font-size: 12px; color: var(--mute); margin-top: 4px; }
+.dishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr)); gap: 16px; }
+.dish { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden; color: var(--ink); text-decoration: none; padding-bottom: 12px; }
+.dish .thumb { display: block; height: 96px; background: var(--line) var(--photo) center / cover no-repeat; margin-bottom: 6px; }
+.dish strong { font-size: 15px; font-weight: 900; padding: 0 14px; }
+.dish span:not(.thumb) { font-size: 12px; color: var(--mute); padding: 0 14px; }
+.dish:hover { border-color: var(--accent); }

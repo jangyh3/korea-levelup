@@ -1216,17 +1216,32 @@ def build_stays(feats):
         def card(f, s, d):
             n = shop_level(f, s)
             dist = f"{e(st_name)}から約{d}m" if d else f"{e(st_name)}が最寄り"
-            return f"""<a class="card" href="shop-{s['id']}.html">
-<span class="tag">{e(f['crumb'])}</span>
-<span class="title">{e(s['name'])}</span>
+            vs = [v for v in ordered_videos(s) if v.get("embed", True)]
+            if vs:
+                v = vs[0]
+                start = v.get("start")
+                src = f"https://www.youtube-nocookie.com/embed/{v['id']}" + (f"?start={start}" if start else "")
+                top = f'<div class="video-frame"><iframe src="{src}" title="{e(s["name"])}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                cap = f'<span class="vcap">動画：{e(v["channel"])}（{e(v["published"])}）{" ・ " + mmss(start) + "ごろから" if start else ""}</span>'
+            elif f.get("image"):
+                top = f'<a class="vthumb" href="shop-{s["id"]}.html"{photo_style(f, 800)} aria-hidden="true" tabindex="-1"></a>'
+                cap = '<span class="vcap">写真は特集のイメージです</span>'
+            else:
+                top, cap = "", ""
+            return f"""<article class="vcard">
+{top}
+<div class="vbody">
+<div class="vtags"><span class="tag">{e(f['crumb'])}</span>{lv(n) if n else ''}</div>
+<a class="title" href="shop-{s['id']}.html">{e(s['name'])}</a>
 <span class="meta">{e(s['headline'])}</span>
 <span class="meta">{dist}</span>
-{lv(n) if n else ''}
-</a>"""
+{cap}
+</div>
+</article>"""
         st_html = ""
         for st_name, items in groups.items():
             items = sorted(items, key=lambda x: int(x[2].replace(",", "")) if x[2] else 99999)
-            st_html += f'<div class="stack" style="gap:16px"><h3 class="group-label">{e(st_name)} ・ {len(items)}軒</h3><div class="cards">{"".join(card(f, s, d) for f, s, d in items)}</div></div>'
+            st_html += f'<div class="stack" style="gap:16px"><h3 class="group-label">{e(st_name)} ・ {len(items)}軒</h3><div class="vcards">{"".join(card(f, s, d) for f, s, d in items)}</div></div>'
         if not found:
             st_html = '<p class="area-none">最寄り駅がこのエリアの掲載店は、今のところありません。地下鉄で行ける店は、下の「近い特集」から探してください。</p>'
 
@@ -1240,7 +1255,9 @@ def build_stays(feats):
         for f, s, st, d in found:
             cnt.setdefault(f["slug"], [f, 0])[1] += 1
         by = {f["slug"]: f for f in feats}
-        dish = "".join(f'<a class="chip-link" href="{f["slug"]}.html">{e(f["crumb"])}（{n}軒）</a>' for f, n in sorted(cnt.values(), key=lambda x: -x[1]))
+        dish = "".join(
+            f'<a class="dish" href="{f["slug"]}.html">{f"<span class=thumb{photo_style(f, 800)}></span>" if f.get("image") else "<span class=thumb></span>"}<strong>{e(f["crumb"])}</strong><span>このエリアに{n}軒</span></a>'
+            for f, n in sorted(cnt.values(), key=lambda x: -x[1]))
         near = "".join(f'<a class="chip-link" href="{by[x]["slug"]}.html">{e(by[x]["crumb"])}</a>' for x in slugs if x in by and x not in cnt)
         others = "".join(
             f'<a class="lvbox" href="{stay_file(k)}"><span class="tag">{e(c)}</span><span class="title">{e(n.replace("釜山・", ""))}</span><span class="meta">{e(w)}</span><span class="more">見る →</span></a>'
@@ -1273,7 +1290,7 @@ def build_stays(feats):
 </section>
 <section class="band wash">
 <div class="wrap stack">
-<div class="section-head"><h2>駅ごとの掲載店</h2><p>店の案内に書いた最寄り駅で分けています。距離は地図アプリの表示です。</p></div>
+<div class="section-head"><h2>駅ごとの掲載店</h2><p>店の案内に書いた最寄り駅で分けています。距離は地図アプリの表示です。それぞれの店が登場するYouTubeの動画を、その場で再生できます。</p></div>
 {st_html}
 </div>
 </section>
@@ -1289,7 +1306,7 @@ def build_stays(feats):
 <section class="band wash">
 <div class="wrap stack">
 <div class="section-head"><h2>料理で探す</h2><p>このエリアの駅から歩ける店がある特集です。</p></div>
-<p class="area-feats">{dish or '<span>今のところありません。</span>'}</p>
+<div class="dishes">{dish or '<p class="area-none">今のところありません。</p>'}</div>
 {f'<p class="area-feats"><span>地下鉄で少し移動すれば行ける特集</span>{near}</p>' if near else ''}
 </div>
 </section>

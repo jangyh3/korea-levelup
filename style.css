@@ -384,3 +384,6 @@ section[id^="m-"] { scroll-margin-top: 16px; }
 .goods.mini { padding: 16px 18px; gap: 6px; }
 .goods.mini h3 { font-size: 16px; line-height: 1.5; }
 .goods.mini p { font-size: 13px; line-height: 1.7; color: var(--sub); }
+
+.goods h3 a { color: inherit; text-decoration: none; }
+.goods h3 a:hover { text-decoration: underline; }

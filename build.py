@@ -1283,72 +1283,91 @@ def drink_link(f):
     t = DRINK_FEATS.get(f["slug"])
     if not t:
         return ""
-    return f'<p class="small" style="margin:4px 0 12px"><a class="text-link" href="drinks.html">{e(t)}：韓国のお酒の基本 →</a></p>'
+    key = next((k for k, *_r in DRINKS if any(sl == f["slug"] for sl, w in _r[4])), "")
+    href = f"drink-{key}.html" if key else "drinks.html"
+    return f'<p class="small" style="margin:4px 0 12px"><a class="text-link" href="{href}">{e(t)}：合うお酒を見る →</a></p>'
+
+
+DRINKS = [
+    ("soju", "焼酎（ソジュ）", "소주", "緑の瓶のお酒",
+     "韓国でいちばん飲まれているお酒です。緑色の小さい瓶（360ml）に入っていて、小さいグラスで飲みます。アルコールは16〜17度くらいのものが多く、日本の焼酎より低めで、少し甘みがあります。水やお湯で割らず、そのまま冷やして飲みます。",
+     "チャミスル、チョウムチョロム、セロなどが全国で売られています。地域ごとの銘柄もあり、釜山ではテソン、済州島ではハルラサンをよく見かけます。果物の味がついた甘い焼酎もあります。",
+     [("samgyeopsal", "脂の多い豚ばら肉を焼いて、冷たい焼酎を飲む。韓国でいちばん定番の組み合わせです。"),
+      ("gopchang", "牛の小腸は脂が多いので、すっきりした焼酎がよく合うと言われます。"),
+      ("hoe", "韓国では、刺身には日本酒ではなく焼酎を合わせるのがふつうです。"),
+      ("dwaeji-galbi", "甘いたれの豚カルビに、甘みの少ない焼酎を合わせます。"),
+      ("jokbal", "豚足はこってりしているので、焼酎でさっぱりさせます。"),
+      ("gukbap", "スープのご飯と一緒に焼酎を少し飲む「パンジュ」という習慣があります。")],
+     [("소주 한 병 주세요", "ソジュ ハンビョン ジュセヨ", "焼酎を1本ください"), ("참이슬로 주세요", "チャミスルロ ジュセヨ", "チャミスルでください"), ("잔 하나 더 주세요", "チャン ハナ ト ジュセヨ", "グラスをもう1つください")]),
+    ("makgeolli", "マッコリ", "막걸리", "米の白いお酒",
+     "米を発酵させて作る、白くにごったお酒です。アルコールは6度くらいで、少し甘く、弱い炭酸があります。下に白い部分がたまるので、瓶をゆっくり逆さにして混ぜてから開けます。やかんや大きい器に入れて出す店もあります。",
+     "火を入れていない「生（セン）マッコリ」は、味がよいかわりに日持ちが短いお酒です。地域ごとに銘柄があり、ソウルでは長寿（チャンス）マッコリをよく見かけます。栗、とうもろこし、ゆずなどの味がついたものもあります。",
+     [("jeon", "チヂミとマッコリは、韓国で「雨の日に食べたくなる」と言われる組み合わせです。"),
+      ("makgeolli", "いろいろなマッコリを選べる店と、全州のお膳の店をまとめた特集です。"),
+      ("samhap", "発酵させたえいとマッコリの組み合わせは「ホンタク」と呼ばれます。"),
+      ("jokbal", "豚足や緑豆のチヂミを出す市場の店では、マッコリを合わせる人も多いです。")],
+     [("막걸리 한 병 주세요", "マッコルリ ハンビョン ジュセヨ", "マッコリを1本ください"), ("달지 않은 걸로 주세요", "タルジ アヌン ゴルロ ジュセヨ", "甘くないものをください"), ("파전 하나 주세요", "パジョン ハナ ジュセヨ", "ねぎのチヂミを1つください")]),
+    ("beer", "ビール", "맥주", "軽い味のビール",
+     "カス、テラ、ケリー、クラウドなどの銘柄があります。日本のビールより軽い味のものが多く、辛い料理と一緒に飲みやすいです。チキンとビールの組み合わせは「チメク」と呼ばれます。",
+     "ビールに焼酎を少し入れて飲む「ソメク」という飲み方もあります。飲みやすいぶん酔いやすいので、試すときは少しずつにしてください。",
+     [("chicken", "揚げたチキンとビールの「チメク」は、韓国の夜の定番です。"),
+      ("dakbal", "とても辛い鶏の足には、冷たいビールを合わせる人が多いです。"),
+      ("pojangmacha", "屋台では、ビールか焼酎を1本頼んで、つまみを選びます。"),
+      ("tteokbokki", "辛いトッポッキと天ぷらに、ビールを合わせる店もあります。")],
+     [("맥주 한 병 주세요", "メクチュ ハンビョン ジュセヨ", "ビールを1本ください"), ("생맥주 있어요?", "センメクチュ イッソヨ", "生ビールはありますか"), ("오백 하나 주세요", "オベク ハナ ジュセヨ", "生ビール（500ml）を1つください")]),
+    ("cheongha", "清河・百歳酒・果実酒", "청하・백세주・과실주", "焼酎より軽いお酒",
+     "焼酎が強いと感じる人に向いたお酒です。清河（チョンハ）は、日本酒に近いすっきりした味で、アルコールは13度くらいです。百歳酒（ペクセジュ）は、薬草を使った少し甘いお酒です。",
+     "果実酒では、黒いきいちごの覆盆子酒（ポップンジャジュ）、梅のお酒などがあります。甘くて飲みやすいお酒です。",
+     [("hoe", "刺身に焼酎は強い、という人は、すっきりした清河を選べます。"),
+      ("ganjang-gejang", "しょうゆ漬けのかにの濃い味に、軽いお酒を合わせます。"),
+      ("gul", "かきなどの貝には、すっきりしたお酒が合うと言われます。"),
+      ("agujjim", "辛いあんこうの蒸しものには、甘みのあるお酒を合わせる人もいます。")],
+     [("청하 한 병 주세요", "チョンハ ハンビョン ジュセヨ", "清河を1本ください"), ("백세주 있어요?", "ペクセジュ イッソヨ", "百歳酒はありますか"), ("복분자주 있어요?", "ポップンジャジュ イッソヨ", "覆盆子酒はありますか")]),
+    ("traditional", "伝統の蒸留酒", "증류식 소주", "度数の高い焼酎",
+     "緑の瓶の焼酎とは別に、米などを蒸留して作る昔ながらの焼酎があります。安東（アンドン）焼酎が知られていて、アルコールは20度台から40度台まであります。香りが強く、値段も高めです。",
+     "伝統酒を集めたバーや、醸造所が開いている店で飲めます。度数が高いので、少しずつ飲むお酒です。",
+     [("makgeolli", "マッコリの店特集の「新しいマッコリの店」は、伝統のお酒を広くそろえています。"),
+      ("samhap", "においの強いえいの料理には、香りの強い伝統のお酒を合わせる店もあります。")],
+     [("전통주 추천해 주세요", "チョントンジュ チュチョネ ジュセヨ", "伝統のお酒をすすめてください"), ("잔으로도 돼요?", "チャヌロド テヨ", "グラス1杯でも頼めますか"), ("도수가 몇 도예요?", "トスガ ミョット エヨ", "アルコールは何度ですか")]),
+]
+DRINK_NOTE = '<strong>お酒は20歳になってから。</strong> 飲みすぎに気をつけて、自分のペースで楽しんでください。妊娠中や授乳中の飲酒、飲酒運転はやめましょう。'
 
 
 def build_drinks(feats):
     by = {f["slug"]: f for f in feats}
-    def fl(slug):
-        f = by.get(slug)
-        return f'<a href="{slug}.html">{e(f["title"])}</a>' if f else ""
-    kinds = [
-        ("焼酎（ソジュ）", "소주", "緑の瓶のお酒",
-         "韓国でいちばん飲まれているお酒です。緑色の小さい瓶（360ml）に入っていて、小さいグラスで飲みます。アルコールは16〜17度くらいのものが多く、日本の焼酎より低めで、少し甘みがあります。水やお湯で割らず、そのまま冷やして飲みます。",
-         "チャミスル、チョウムチョロム、セロなどが全国で売られています。地域ごとの銘柄もあり、釜山ではテソン、済州島ではハルラサンをよく見かけます。果物の味がついた甘い焼酎もあります。",
-         ["samgyeopsal", "gopchang", "hoe", "dwaeji-galbi"]),
-        ("マッコリ", "막걸리", "米の白いお酒",
-         "米を発酵させて作る、白くにごったお酒です。アルコールは6度くらいで、少し甘く、弱い炭酸があります。下に白い部分がたまるので、瓶をゆっくり逆さにして混ぜてから開けます。やかんや大きい器に入れて出す店もあります。",
-         "火を入れていない「生（セン）マッコリ」は、味がよいかわりに日持ちが短いお酒です。地域ごとに銘柄があり、ソウルでは長寿（チャンス）マッコリをよく見かけます。栗、とうもろこし、ゆずなどの味がついたものもあります。",
-         ["jeon", "samhap", "jokbal"]),
-        ("ビール", "맥주", "軽い味のビール",
-         "カス、テラ、ケリー、クラウドなどの銘柄があります。日本のビールより軽い味のものが多く、辛い料理と一緒に飲みやすいです。チキンとビールの組み合わせは「チメク」と呼ばれます。",
-         "ビールに焼酎を少し入れて飲む「ソメク」という飲み方もあります。飲みやすいぶん酔いやすいので、試すときは少しずつにしてください。",
-         ["chicken", "pojangmacha"]),
-        ("清河・百歳酒・果実酒", "청하・백세주・과실주", "焼酎より軽いお酒",
-         "焼酎が強いと感じる人に向いたお酒です。清河（チョンハ）は、日本酒に近いすっきりした味で、アルコールは13度くらいです。百歳酒（ペクセジュ）は、薬草を使った少し甘いお酒です。",
-         "果実酒では、黒いきいちごの覆盆子酒（ポップンジャジュ）、梅のお酒などがあります。甘くて飲みやすいお酒です。",
-         ["hoe", "ganjang-gejang"]),
-        ("伝統の蒸留酒", "증류식 소주", "度数の高い焼酎",
-         "緑の瓶の焼酎とは別に、米などを蒸留して作る昔ながらの焼酎があります。安東（アンドン）焼酎が知られていて、アルコールは20度台から40度台まであります。香りが強く、値段も高めです。",
-         "伝統酒を集めたバーや、醸造所が開いている店で飲めます。度数が高いので、少しずつ飲むお酒です。",
-         []),
-    ]
-    cards = ""
-    for name, ko, tag, d1, d2, slugs in kinds:
-        links = " ／ ".join(x for x in (fl(s) for s in slugs) if x)
-        cards += f"""<article class="goods">
-<div class="vtags"><span class="tag">{e(tag)}</span></div>
-<h3>{e(name)}</h3>
-<p class="goods-sub" lang="ko">{e(ko)}</p>
-<p>{e(d1)}</p>
-<p>{e(d2)}</p>
-{f'<p class="goods-who">合う料理の特集：{links}</p>' if links else ''}
-</article>"""
-    phrases = [("소주 한 병 주세요", "ソジュ ハンビョン ジュセヨ", "焼酎を1本ください"), ("막걸리 한 병 주세요", "マッコルリ ハンビョン ジュセヨ", "マッコリを1本ください"),
-               ("맥주 한 병 주세요", "メクチュ ハンビョン ジュセヨ", "ビールを1本ください"), ("잔 하나 더 주세요", "チャン ハナ ト ジュセヨ", "グラスをもう1つください"),
-               ("술은 안 마셔요", "スルン アン マショヨ", "お酒は飲みません"), ("사이다 하나 주세요", "サイダ ハナ ジュセヨ", "サイダーを1つください")]
-    prow = "".join(f'<tr><td lang="ko">{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in phrases)
-    mk = by.get("makgeolli")
-    mk_box = f'<a class="lvbox" href="makgeolli.html"><span class="tag">特集</span><span class="title">{e(mk["title"])}</span><span class="meta">{e(mk["summary"])}</span><span class="more">見る →</span></a>' if mk else ""
+    has_goods = "drinks" in GOODS and goods_has_links("drinks")
     goods = ""
-    if "drinks" in GOODS and goods_has_links("drinks"):
+    if has_goods:
         goods = f"""<section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2>家で飲むなら <span class="tag">PR</span></h2><p>日本で買える韓国のお酒です。お酒は20歳になってから。運営者は飲んでいません。値段や度数は販売ページで確かめてください。{GOODS_PR}</p></div>
 <div class="goods-grid mini">{goods_mini("drinks", limit=6)}</div>
 </div>
 </section>"""
+    # 一覧
+    cards = ""
+    for key, name, ko, tag, d1, d2, pairs, ph in DRINKS:
+        pairs = [(s, w) for s, w in pairs if s in by]
+        dishes = "、".join(by[s]["crumb"] for s, w in pairs[:4])
+        cards += f"""<article class="goods">
+<div class="vtags"><span class="tag">{e(tag)}</span></div>
+<h3><a href="drink-{key}.html">{e(name)}</a></h3>
+<p class="goods-sub" lang="ko">{e(ko)}</p>
+<p>{e(d1)}</p>
+<p class="goods-who">合う料理：{e(dishes)}</p>
+<div class="goods-btns"><a class="button small" href="drink-{key}.html">{e(name.split('（')[0])}に合う料理と店を見る →</a></div>
+</article>"""
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ 韓国のお酒の基本</p>
 <h1 class="page-title">韓国のお酒の基本</h1>
-<p class="lead">焼酎（ソジュ）、マッコリ、ビール。韓国の店で出てくるお酒の違いと、頼み方、合う料理をまとめました。料理の特集とあわせて読むと、店で迷いません。</p>
-<p class="note"><strong>お酒は20歳になってから。</strong> 飲みすぎに気をつけて、自分のペースで楽しんでください。妊娠中や授乳中の飲酒、飲酒運転はやめましょう。情報の確認日 2026年12月29日。{'このページは広告（アフィリエイトのリンク）を含みます。' if goods else ''}</p>
+<p class="lead">焼酎（ソジュ）、マッコリ、ビール。韓国の店で出てくるお酒を5つに分けました。それぞれのページで、合う料理と、その料理が食べられる店を紹介しています。</p>
+<p class="note">{DRINK_NOTE} 情報の確認日 2026年12月29日。{'このページは広告（アフィリエイトのリンク）を含みます。' if has_goods else ''}</p>
 </div>
 </section>
 <section class="band">
 <div class="wrap stack">
-<div class="section-head"><h2>お酒の種類</h2><p>度数は目安です。銘柄によって違います。</p></div>
+<div class="section-head"><h2>お酒を選ぶ</h2><p>度数は目安です。銘柄によって違います。</p></div>
 <div class="goods-grid">{cards}</div>
 </div>
 </section>
@@ -1358,14 +1377,10 @@ def build_drinks(feats):
 <h2>店での頼み方</h2>
 <ul>
 <li><strong>瓶で頼みます。</strong> 焼酎、マッコリ、ビールは、1本ずつ瓶で頼むのがふつうです。グラスは人数ぶん出てきます。</li>
-<li><strong>銘柄を聞かれることがあります。</strong> 焼酎を頼むと「どれにしますか」と聞かれることがあります。決まっていなければ、冷蔵庫を指さして選べます。</li>
-<li><strong>お酒を飲まなくても入れます。</strong> 屋台やお酒が中心の店をのぞけば、料理だけで問題ありません。サイダーやコーラを頼めます。</li>
-<li><strong>値段は店で違います。</strong> メニューや壁に書かれています。書かれていないときは、頼む前に聞くと安心です。</li>
+<li><strong>銘柄を聞かれることがあります。</strong> 決まっていなければ、冷蔵庫を指さして選べます。</li>
+<li><strong>お酒を飲まなくても入れます。</strong> 屋台やお酒が中心の店をのぞけば、料理だけで問題ありません。「술은 안 마셔요（スルン アン マショヨ）」で「お酒は飲みません」と伝えられます。</li>
+<li><strong>値段は店で違います。</strong> 書かれていないときは、頼む前に聞くと安心です。</li>
 </ul>
-<div class="table-scroll"><table class="phrases">
-<thead><tr><th>韓国語</th><th>読み方</th><th>意味</th></tr></thead>
-<tbody>{prow}</tbody>
-</table></div>
 <h2>知っておくと楽な習慣</h2>
 <p>韓国では、相手のグラスに注ぎ合う、年上の人の前では横を向いて飲む、といった習慣があると言われます。旅行者が知らなくても困ることはまずありません。すすめられても、飲めないときは断って大丈夫です。</p>
 <h2>年齢の決まり</h2>
@@ -1377,14 +1392,67 @@ def build_drinks(feats):
 <li><strong>生マッコリは持ち帰りに向きません。</strong> 日持ちが短く、冷やしておく必要があります。持ち帰るなら、火を入れた常温のものを選びます。</li>
 </ul>
 </div>
+</section>"""
+    page("drinks.html", f"韓国のお酒の基本｜{SITE}", "焼酎（ソジュ）、マッコリ、ビールなど、韓国の店で出てくるお酒の違いと頼み方、合う料理、日本に持ち帰るときの決まりをまとめました。", body)
+
+    # お酒ごとの詳細
+    for key, name, ko, tag, d1, d2, pairs, ph in DRINKS:
+        short = name.split("（")[0]
+        pairs = [(s, w) for s, w in pairs if s in by]
+        dish = "".join(
+            f'<a class="dish" href="#p-{s}">{f"<span class=thumb{photo_style(by[s], 800)}></span>" if by[s].get("image") else "<span class=thumb></span>"}<strong>{e(by[s]["crumb"])}</strong><span>{len(by[s]["shops"])}軒</span></a>'
+            for s, w in pairs)
+        secs = ""
+        total = 0
+        for i, (s, w) in enumerate(pairs):
+            f = by[s]
+            cand = sorted(f["shops"], key=lambda x: (shop_level(f, x) or 9, -len([v for v in x.get("videos", []) if v.get("embed", True)])))
+            cand = [x for x in cand if any(v.get("embed", True) for v in x.get("videos", []))][:3]
+            total += len(cand)
+            secs += f"""<section class="band{' wash' if i % 2 == 0 else ''}" id="p-{s}">
+<div class="wrap stack">
+<div class="section-head"><h2>{e(f['crumb'])} × {e(short)}</h2><p>{e(w)}</p></div>
+<div class="vcards">{"".join(vcard(f, x, x.get("find", "").split("。")[0]) for x in cand)}</div>
+<a class="text-link" href="{s}.html">{e(f['title'])}の{len(f['shops'])}軒をすべて見る →</a>
+</div>
+</section>"""
+        prow = "".join(f'<tr><td lang="ko">{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in ph)
+        others = "".join(f'<a class="chip-link" href="drink-{k}.html">{e(n.split("（")[0])}</a>' for k, n, *_ in DRINKS if k != key)
+        body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="drinks.html">韓国のお酒の基本</a> ／ {e(short)}</p>
+<div class="badges"><span class="tag">{e(tag)}</span></div>
+<h1 class="page-title">{e(short)}に合う料理と店</h1>
+<p class="lead" lang="ko" style="font-weight:700">{e(ko)}</p>
+<p class="lead">{e(d1)}</p>
+<p class="lead">{e(d2)}</p>
+<p class="note">{DRINK_NOTE}</p>
+</div>
 </section>
 <section class="band">
 <div class="wrap stack">
-<div class="section-head"><h2>お酒と合う料理の特集</h2></div>
-<div class="lvboxes">{mk_box}{"".join(f'<a class="lvbox" href="{s}.html"><span class="tag">特集</span><span class="title">{e(by[s]["title"])}</span><span class="meta">{e(t)}</span><span class="more">見る →</span></a>' for s, t in DRINK_FEATS.items() if s in by and s != "makgeolli")}</div>
+<div class="section-head"><h2>{e(short)}に合う料理</h2><p>料理を選ぶと、その料理の店に進みます。店は、それぞれの特集から行きやすい順に3軒まで選んでいます。</p></div>
+<div class="dishes">{dish}</div>
+</div>
+</section>
+{secs}
+<section class="band">
+<div class="wrap prose flat">
+<h2>注文のひと言</h2>
+<div class="table-scroll"><table class="phrases">
+<thead><tr><th>韓国語</th><th>読み方</th><th>意味</th></tr></thead>
+<tbody>{prow}</tbody>
+</table></div>
+<p class="small">一般的な言い方です。合う料理の説明は、韓国でよく言われる組み合わせをまとめたものです。好みで自由に選んでください。</p>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>ほかのお酒</h2></div>
+<div class="chips">{others}<a class="chip-link" href="drinks.html">お酒の基本に戻る</a></div>
 </div>
 </section>"""
-    page("drinks.html", f"韓国のお酒の基本｜{SITE}", "焼酎（ソジュ）、マッコリ、ビールなど、韓国の店で出てくるお酒の違いと頼み方、合う料理、日本に持ち帰るときの決まりをまとめました。", body)
+        page(f"drink-{key}.html", f"{short}に合う料理と店｜{SITE}", f"韓国の{short}の特徴と、合う料理、その料理が食べられる店を動画つきで紹介します。", body, image=by[pairs[0][0]].get("image", "") if pairs else "")
 
 
 def build_esim():

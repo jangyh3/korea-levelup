@@ -173,18 +173,61 @@ def build_markets(feats, soon):
         return
     ms = sorted(hub["markets"], key=lambda m: m["order"], reverse=True)
     wait = [x for x in soon if x["kind"] == "market"]
-    rows = "".join(f"""<tr><th scope="row"><a href="{m['slug']}.html">{e(m['title'])}</a></th><td>{e(m['area'].replace(' ・ ', ' '))}</td><td>{e(m.get('station', ''))}</td><td>{e(m.get('known_for', ''))}</td><td>{lv(m['level'])}</td><td>{len(m['shops'])}軒</td></tr>""" for m in ms)
-    cards = "".join(feature_card(m) for m in ms) + "".join(soon_card(x) for x in wait)
+    rows = "".join(f"""<tr><th scope="row"><a href="#m-{m['slug']}">{e(m['title'])}</a></th><td>{e(m['area'].replace(' ・ ', ' '))}</td><td>{e(m.get('station', ''))}</td><td>{e(m.get('known_for', ''))}</td><td>{lv(m['level'])}</td><td>{len(m['shops'])}軒</td></tr>""" for m in ms)
+    tiles = ""
+    for city in ("ソウル", "釜山"):
+        cm = [m for m in ms if m["area"].startswith(city)]
+        if not cm:
+            continue
+        t = "".join(
+            f'<a class="entry" href="#m-{m["slug"]}"{photo_style(m, 800) if m.get("image") else ""}><span class="entry-title">{e(m["title"])}</span><span class="entry-text">{e(m.get("known_for", "").split("、")[0])}など ・ {len(m["shops"])}軒</span></a>'
+            for m in cm)
+        tiles += f'<div class="stack" style="gap:12px"><h3 class="group-label">{city}の市場（{len(cm)}）</h3><div class="entries markets">{t}</div></div>'
+    blocks = ""
+    for i, m in enumerate(ms):
+        photo = f'<div class="area-photo"{photo_style(m, 1600)}><span>写真：{e(m["image_credit"])} / {e(m.get("image_source", ""))}</span></div>' if m.get("image") else ""
+        vc = "".join(vcard(m, sh) for sh in m["shops"])
+        blocks += f"""<section class="band{' wash' if i % 2 == 0 else ''}" id="m-{m['slug']}">
+<div class="wrap stack">
+<article class="market-block">
+{photo}
+<div class="market-head">
+<div class="stack" style="gap:8px">
+<div class="vtags"><span class="tag">{e(m['area'])}</span>{lv(m['level'])}</div>
+<h2>{e(m['title'])}</h2>
+<p class="market-meta">最寄り駅：{e(m.get('station', ''))}　／　名物：{e(m.get('known_for', ''))}</p>
+<p class="market-sum">{e(m['summary'])}</p>
+</div>
+<a class="button" href="{m['slug']}.html">{e(m['title'])}のページへ →</a>
+</div>
+</article>
+<h3 class="group-label">市場の中の店 ・ {len(m['shops'])}軒</h3>
+<div class="vcards">{vc}</div>
+<a class="text-link" href="{m['slug']}.html">{e(m['title'])}の行き方と、店ごとのくわしい案内を見る →</a>
+</div>
+</section>"""
+    wait_sec = f"""<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>準備中の市場</h2></div>
+<div class="cards">{"".join(soon_card(x) for x in wait)}</div>
+</div>
+</section>""" if wait else ""
     body = f"""<section class="band wash tight photo-band"{photo_style(hub)}>
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 市場特集</p>
 <div class="badges">{feat_badges(hub)}</div>
 <h1 class="page-title">市場特集</h1>
-<p class="lead">ソウルにも釜山にも、観光客がほとんど来ない地元の市場がたくさんあります。市場ごとにページを分けて、中の店を一軒ずつ、見つけ方から注文のしかたまで案内します。韓国のYouTuberの動画に登場する店を中心に選んでいます。</p>
+<p class="lead">ソウルにも釜山にも、観光客がほとんど来ない地元の市場がたくさんあります。このページで、市場ごとに中の店と動画をまとめて見られます。韓国のYouTuberの動画に登場する店を中心に選んでいます。</p>
 {legend()}
 </div>
 </section>
 <section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>市場を選ぶ</h2><p>市場を選ぶと、このページの中のその市場の所へ移動します。</p></div>
+{tiles}
+</div>
+</section>
+<section class="band wash">
 <div class="wrap stack">
 <div class="section-head"><h2>市場を比べる</h2><p>場所と名物から、行く市場を選べます。</p></div>
 <div class="table-scroll"><table class="compare">
@@ -193,12 +236,8 @@ def build_markets(feats, soon):
 </table></div>
 </div>
 </section>
-<section class="band wash">
-<div class="wrap stack">
-<div class="section-head"><h2>市場ごとのページ</h2><p>市場を選ぶと、中の店の一覧に移動します。準備中の市場も載せています。</p></div>
-<div class="cards">{cards}</div>
-</div>
-</section>"""
+{blocks}
+{wait_sec}"""
     page("markets.html", f"市場特集｜{SITE}", "ソウルと釜山の地元の市場を、市場ごとのページで案内する特集。場所・最寄り駅・名物・レベルで比べられます。", body, current="features.html")
 
 

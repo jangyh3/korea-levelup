@@ -357,3 +357,15 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 @media (max-width: 860px) { .entries .entry:last-child { grid-column: auto; } }
 .entries.regions .entry { min-height: 200px; }
 .group-label a { font-size: 13px; font-weight: 700; margin-left: 8px; }
+
+.entries.markets { grid-template-columns: repeat(4, 1fr); }
+.entries.markets .entry { min-height: 150px; background-color: #3a4150; }
+@media (max-width: 860px) { .entries.markets { grid-template-columns: repeat(2, 1fr); } }
+.market-block { border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; background: #fff; }
+.market-block .area-photo { border-radius: 0; }
+.market-head { display: flex; gap: 20px 32px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding: 24px 28px; }
+.market-head > div { flex: 1 1 420px; min-width: 0; }
+.market-head h2 { font-size: 28px; font-weight: 900; margin: 0; }
+.market-meta { margin: 0; font-size: 14px; color: var(--mute); }
+.market-sum { margin: 0; font-size: 16px; line-height: 1.8; max-width: 720px; }
+section[id^="m-"] { scroll-margin-top: 16px; }

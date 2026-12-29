@@ -1029,6 +1029,10 @@ def build_tmoney():
 # 物販の商品。links は {"rakuten": (リンク, 計測用の画像), "amazon": (リンク, "")} の形。リンクがない商品は、説明だけを出す。
 GOODS = {
     "ramyeon": [
+        {"name": "選べる韓国ラーメン 10袋セット", "ko": "", "maker": "いろいろなメーカー", "tag": "食べ比べ",
+         "desc": "20種類の袋麺から、好きなものを10袋選べるセットです。商品名には、辛ラーメン、ノグリ、ブルダック炒め麺、チャパゲティ、安城湯麺などが入っています。このページで紹介している麺を、1袋ずつ食べ比べたい人に向いています。",
+         "who": "はじめての人、箱買いは多いと感じる人。運営者は買っていません。選べる種類、値段、送料、賞味期限は、販売ページで確かめてください。",
+         "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00re344.2bo110bd.g00re344.2bo129b5%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fkshouhin%252Feraberuset-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fkshouhin%252Fi%252F10010331%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "https://www17.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT")}},
         {"name": "辛ラーメン", "ko": "신라면", "maker": "農心", "tag": "辛いスープ",
          "desc": "牛肉のだしに唐辛子をきかせた、韓国を代表する袋麺です。ラーメン特集の店でも、この麺を使う店が多くあります。卵、ねぎ、餅、チーズを足すと、店の味に近づきます。",
          "who": "まず1つ試したい人。辛いものが苦手な人は、粉のスープを半分にすると食べやすくなります。下のボタンの商品は、40個入りの箱（120g×40個、韓国産）です。量が多いので、少しだけ試したい人は、近くのスーパーで買うほうが向いています。", "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fauc-syoku%252F10000275%252F%26m%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fauc-syoku%252F10000275%252F", "https://www17.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1")}},
@@ -1171,7 +1175,7 @@ def build_goods():
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="ramyeon.html">韓国ラーメン特集</a> ／ 家で作る韓国ラーメン</p>
 <h1 class="page-title">家で作る韓国ラーメン</h1>
-<p class="lead">韓国のラーメンの店は、袋麺を店の味に仕上げて出します。同じ袋麺は日本でも買えるので、家でも近い味が作れます。定番の8つを、辛さと味の違いでまとめました。</p>
+<p class="lead">韓国のラーメンの店は、袋麺を店の味に仕上げて出します。同じ袋麺は日本でも買えるので、家でも近い味が作れます。定番の8つを、辛さと味の違いでまとめました。食べ比べができるセットも載せています。</p>
 <p class="note">情報の確認日 2026年12月29日 ／ {pr if goods_has_links("ramyeon") else ""}{used}</p>
 </div>
 </section>

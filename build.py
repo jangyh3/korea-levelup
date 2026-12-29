@@ -382,7 +382,7 @@ def build_index(feats, soon):
         + entry("features.html", "img/samgyeopsal.jpg", "料理で選ぶ", f"{len(dishes)}の特集")
         + entry("seasons.html", season_img, "季節で選ぶ", f"いまは{now[1]}の特集 {len(now_feats)}つ")
         + entry("hotels.html", HOTEL_CARD_IMAGE, "泊まる場所で選ぶ", f"ソウルと釜山の{len(HOTEL_AREAS)}エリア")
-        + entry("regions.html", "img/region-busan.jpg", "地域で選ぶ", f"ソウル、釜山など{len(REGIONS)}つの地域")
+        + entry("drinks.html", "img/drinks-cheers.jpg", "お酒で選ぶ", "焼酎、マッコリ、ビールに合う料理と店")
     )
     lvcount = {n: sum(1 for f in feats for s in f["shops"] if shop_level(f, s) == n) for n in LEVELS}
     lvnote = {1: "はじめての人も行きやすい店。", 2: "日本語の記事はあるが、まだ少ない店。", 3: "韓国語の情報と動画が頼りの店。"}
@@ -482,7 +482,6 @@ def build_index(feats, soon):
 <p>店を探して歩くために、先に用意しておきたいものです。</p>
 </div>
 <div class="lvboxes">
-<a class="lvbox" href="drinks.html"><span class="tag">お酒</span><span class="title">韓国のお酒の基本</span><span class="meta">焼酎、マッコリ、ビールの違いと頼み方、合う料理。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="packing.html"><span class="tag">持ち物</span><span class="title">韓国旅行の持ち物</span><span class="meta">キャリーケースの大きさ、変換プラグ、持ち帰れない食品の注意。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="arex.html"><span class="tag">空港から</span><span class="title">仁川空港からソウルへの行き方</span><span class="meta">空港鉄道の直通列車と一般列車の違い、泊まる場所での選び方。</span><span class="more">読む →</span></a>

@@ -361,6 +361,26 @@ def build_index(feats, soon):
 <a class="text-link" href="seasons.html">季節ごとの特集を見る →</a>
 </div>
 </section>"""
+    rcount = {k: 0 for k, *_ in REGIONS}
+    rfeat = {k: set() for k, *_ in REGIONS}
+    for f in feats:
+        for sh in f["shops"]:
+            k, _c = region_of(sh, f)
+            rcount[k] += 1
+            rfeat[k].add(f["slug"])
+    rtiles = "".join(
+        f'<a class="entry" href="regions.html#{k}" style="--photo:url({img})"><span class="entry-title">{e(n)}</span><span class="entry-text">{rcount[k]}軒 ・ {len(rfeat[k])}の特集</span></a>'
+        for k, n, w, img, b, a in REGIONS)
+    region_sec = f"""<section class="band" id="region">
+<div class="wrap stack">
+<div class="section-head">
+<h2>地域の特集</h2>
+<p>旅行の行き先から選べます。ソウル以外の街の店も、少しずつ増やしています。</p>
+</div>
+<div class="entries regions">{rtiles}</div>
+<a class="text-link" href="regions.html">地域ごとの特集を見る →</a>
+</div>
+</section>"""
     body = f"""<section class="band wash hero photo-band"{photo_style(hero_f) if hero_f else ""}>
 <div class="wrap">
 <div class="hero-text">
@@ -383,6 +403,7 @@ def build_index(feats, soon):
 </section>
 
 {season_now}
+{region_sec}
 <section class="band dark" id="features">
 <div class="wrap stack">
 <div class="section-head">
@@ -1208,6 +1229,16 @@ REGIONS = [
 ]
 
 
+REGION_PLAN = {
+    "busan": ["ミルミョン（小麦の冷たい麺）", "ナッコプセ（たこ・ホルモン・えびの鍋）"],
+    "gyeonggi": ["水原のカルビ", "仁川のチャイナタウンのチャジャンミョン"],
+    "daegu": ["マクチャン（ホルモン焼き）", "ナプチャクマンドゥ（平たい餃子）", "蒸しカルビ"],
+    "jeju": ["黒豚の焼肉"],
+    "jeolla": ["全州のビビンバとコンナムルクッパ", "麗水のカンジャンケジャン"],
+}
+REGION_NEXT = ["江原道（江陵のスンドゥブ、束草のいかのスンデ）", "慶州・浦項"]
+
+
 def region_of(s, f=None):
     """店の案内文と属性（市場の特集は特集の地域も）から、地域のキーと街の名前を返す。"""
     t = s.get("find", "") + " " + " ".join(str(v) for v in s.get("attrs", {}).values())
@@ -1314,7 +1345,7 @@ def build_regions(feats):
         citytext = "　載せている街：" + e("、".join(cities)) + "。" if len(cities) > 1 else ""
         body = f"""<section class="band wash tight photo-band" style="--photo:url({img})">
 <div class="wrap stack" style="gap:16px">
-<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="regions.html">地域で探す</a> ／ {e(name)}</p>
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ <a href="regions.html">地域の特集</a> ／ {e(name)}</p>
 <h1 class="page-title">{e(name)}の店</h1>
 <p class="lead">{e(blurb)}</p>
 <p class="note">情報の確認日 2026年12月29日 ／ 掲載店は、韓国の地図アプリと動画の情報をもとにしています。現地では確かめていません。</p>
@@ -1341,26 +1372,54 @@ def build_regions(feats):
 {stay_sec}
 <section class="band{'' if stay_sec else ' wash'}">
 <div class="wrap stack">
-<div class="section-head"><h2>ほかの地域</h2><p><a href="regions.html">地域の一覧へ →</a></p></div>
+<div class="section-head"><h2>ほかの地域</h2><p><a href="regions.html">地域の特集の一覧へ →</a></p></div>
 <div class="lvboxes">{others}</div>
 </div>
 </section>"""
-        page(region_file(key), f"{name}の店｜地域で探す｜{SITE}", f"{name}の掲載店{len(items)}軒を、料理ごとにまとめました。{blurb}", body, image=img)
+        page(region_file(key), f"{name}の店｜地域の特集｜{SITE}", f"{name}の掲載店{len(items)}軒を、料理ごとにまとめました。{blurb}", body, image=img)
     total = sum(len(v) for v in by_region.values())
-    body = f"""<section class="band wash tight">
-<div class="wrap stack" style="gap:16px">
-<p class="crumbs"><a href="index.html">トップ</a> ／ 地域で探す</p>
-<h1 class="page-title">地域で探す</h1>
-<p class="lead">掲載している{total}軒を、地域ごとにまとめました。ソウル以外の街の店も、少しずつ増やしています。</p>
-</div>
-</section>
-<section class="band">
+    secs = ""
+    jump = ""
+    for i, (key, name, words, img, blurb, access) in enumerate(REGIONS):
+        items = by_region[key]
+        cnt = {}
+        for f, s2, c in items:
+            cnt.setdefault(f["slug"], [f, 0])[1] += 1
+        fs = [f for f, n in sorted(cnt.values(), key=lambda x: -x[1])]
+        fcards = "".join(feature_card(f) for f in fs)
+        plan = "".join(f"<li>{e(x)}</li>" for x in REGION_PLAN.get(key, []))
+        plan_html = f'<div class="season-plan"><h3 class="group-label">これから作る特集</h3><ul>{plan}</ul></div>' if plan else ""
+        jump += f'<a href="#{key}">{e(name)}（{len(fs)}）</a>'
+        secs += f"""<section class="band{' wash' if i % 2 else ''}" id="{key}">
 <div class="wrap stack">
-<div class="entries regions">{cards}</div>
-<p class="note">地域は、店の住所と最寄り駅から自動で分けています。</p>
+<div class="section-head"><h2>{e(name)}<span class="season-months">{len(items)}軒 ・ {len(fs)}の特集</span></h2><p>{e(blurb)}</p></div>
+<div class="cards">{fcards}</div>
+<a class="text-link" href="{region_file(key)}">{e(name)}の店を動画つきで見る →</a>
+{plan_html}
 </div>
 </section>"""
-    page("regions.html", f"地域で探す｜{SITE}", "ソウル、釜山、仁川・京畿道、大邱、済州島、全羅道の掲載店を、地域ごとにまとめました。", body)
+    nxt = "".join(f"<li>{e(x)}</li>" for x in REGION_NEXT)
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ 地域の特集</p>
+<h1 class="page-title">地域の特集</h1>
+<p class="lead">掲載している{total}軒を、地域ごとにまとめました。旅行の行き先に合わせて、その地域に店がある特集を選んでください。</p>
+<p class="region-jump">地域で探す：{jump}</p>
+</div>
+</section>
+<section class="band tight">
+<div class="wrap stack">
+<div class="entries regions">{cards}</div>
+</div>
+</section>
+{secs}
+<section class="band{' wash' if len(REGIONS) % 2 else ''}">
+<div class="wrap stack">
+<div class="section-head"><h2>これから作る地域</h2><p>地域は、店の住所と最寄り駅から自動で分けています。</p></div>
+<div class="season-plan"><ul>{nxt}</ul></div>
+</div>
+</section>"""
+    page("regions.html", f"地域の特集｜{SITE}", "ソウル、釜山、仁川・京畿道、大邱、済州島、全羅道の掲載店を、地域ごとにまとめました。", body)
 
 
 def open_flags(hours):

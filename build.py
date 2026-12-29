@@ -343,7 +343,7 @@ def build_index(feats, soon):
         + entry("features.html", "img/samgyeopsal.jpg", "料理で選ぶ", f"{len(dishes)}の特集")
         + entry("seasons.html", season_img, "季節で選ぶ", f"いまは{now[1]}の特集 {len(now_feats)}つ")
         + entry("hotels.html", HOTEL_CARD_IMAGE, "泊まる場所で選ぶ", f"ソウルと釜山の{len(HOTEL_AREAS)}エリア")
-        + entry("regions.html", "img/area-gwangalli.jpg", "地域で選ぶ", f"ソウル、釜山など{len(REGIONS)}つの地域")
+        + entry("regions.html", "img/region-busan.jpg", "地域で選ぶ", f"ソウル、釜山など{len(REGIONS)}つの地域")
     )
     lvcount = {n: sum(1 for f in feats for s in f["shops"] if shop_level(f, s) == n) for n in LEVELS}
     lvnote = {1: "はじめての人も行きやすい店。", 2: "日本語の記事はあるが、まだ少ない店。", 3: "韓国語の情報と動画が頼りの店。"}
@@ -1211,7 +1211,7 @@ REGIONS = [
     ("seoul", "ソウル", [], "img/region-seoul.jpg",
      "掲載店がいちばん多い街です。泊まるエリアか、料理から探せます。",
      "仁川空港から空港鉄道で1時間ほど。市内は地下鉄で回れます。"),
-    ("busan", "釜山", ["釜山"], "img/area-gwangalli.jpg",
+    ("busan", "釜山", ["釜山"], "img/region-busan.jpg",
      "テジクッパ、刺身、ふぐやしじみのスープなど、海の街の料理がそろいます。",
      "ソウル駅からKTXで2時間半ほどが目安です。市内は地下鉄で回れます。日本からの直行便もあります。"),
     ("gyeonggi", "仁川・京畿道", ["仁川", "議政府", "平沢", "水原"], "img/region-gyeonggi.jpg",
@@ -1236,6 +1236,7 @@ REGION_CREDIT = {
     "daegu": ("hyungname", "Pixabay"),
     "jeju": ("kjw1896314", "Pixabay"),
     "gyeonggi": ("miraebacci", "Pixabay"),
+    "busan": ("33284462", "Pixabay"),
 }
 REGION_PLAN = {
     "busan": ["ミルミョン（小麦の冷たい麺）", "ナッコプセ（たこ・ホルモン・えびの鍋）"],

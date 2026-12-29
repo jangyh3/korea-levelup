@@ -785,8 +785,6 @@ def build_feature(f):
 </div>
 </section>
 {compare_block(f)}
-{ramyeon_home_block() if f['slug'] == 'ramyeon' else ''}
-{home_goods_block('yukgaejang', '韓国に行けないときに、家でユッケジャンの味を楽しめる商品です。下のボタンは広告（アフィリエイトのリンク）で、楽天市場の商品ページを開きます。') if f['slug'] == 'yukgaejang' else ''}
 <section class="band" style="padding-top:48px">
 <div class="wrap layout">
 <div class="main-col">
@@ -802,8 +800,44 @@ def build_feature(f):
 <dl>{info}</dl>
 </aside>
 </div>
-</section>"""
+</section>
+{feature_goods(f)}"""
     page(f"{f['slug']}.html", f"{f['title']}｜{SITE}", f["summary"], body, image=f.get("image", ""))
+
+
+# 特集ごとの「家で食べるなら」（物販の広告）。特集の slug → (商品のグループ, 説明, くわしいページ)
+FEATURE_GOODS = {
+    "ramyeon": ("ramyeon", "韓国に行けないときに、店で使われている袋麺を家で作れます。", ("ramyeon-home.html", "家で作る韓国ラーメンを見る →")),
+    "yukgaejang": ("yukgaejang", "韓国に行けないときに、家でユッケジャンの味を楽しめる商品です。", None),
+}
+GOODS_PR = "下のボタンは広告（アフィリエイトのリンク）で、楽天市場の商品ページを開きます。"
+
+
+def feature_goods(f):
+    fg = FEATURE_GOODS.get(f["slug"])
+    if not fg or not goods_has_links(fg[0]):
+        return ""
+    more = f'<a class="text-link" href="{fg[2][0]}">{e(fg[2][1])}</a>' if fg[2] else ""
+    return f"""<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>家で食べるなら <span class="tag">PR</span></h2><p>{e(fg[1])}{GOODS_PR}</p></div>
+<div class="goods-grid">{goods_cards(fg[0], only_linked=True, limit=3)}</div>
+{more}
+</div>
+</section>"""
+
+
+def shop_goods(f):
+    fg = FEATURE_GOODS.get(f["slug"])
+    if not fg or not goods_has_links(fg[0]):
+        return ""
+    more = f'<p><a class="text-link" href="{fg[2][0]}">{e(fg[2][1])}</a></p>' if fg[2] else ""
+    return f"""<section class="shop-section">
+<h2>家で食べるなら <span class="tag">PR</span></h2>
+<p class="small">{e(fg[1])}この店の商品ではありません。{GOODS_PR}</p>
+<div class="goods-grid">{goods_cards(fg[0], only_linked=True, limit=2)}</div>
+{more}
+</section>"""
 
 
 def build_shop(f, s):
@@ -856,6 +890,7 @@ def build_shop(f, s):
 <p>{e(s['menu'])}</p>
 </section>
 {phrase_block}
+{shop_goods(f)}
 </div>
 <aside class="side-col">
 <h2>店舗情報</h2>

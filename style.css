@@ -379,3 +379,8 @@ section[id^="m-"] { scroll-margin-top: 16px; }
 .goods-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; position: relative; }
 .goods-btns img { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .button.small { min-height: 42px; font-size: 14px; padding: 0 18px; }
+
+.goods-grid.mini { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px; }
+.goods.mini { padding: 16px 18px; gap: 6px; }
+.goods.mini h3 { font-size: 16px; line-height: 1.5; }
+.goods.mini p { font-size: 13px; line-height: 1.7; color: var(--sub); }

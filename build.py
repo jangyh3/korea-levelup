@@ -820,8 +820,8 @@ def feature_goods(f):
     more = f'<a class="text-link" href="{fg[2][0]}">{e(fg[2][1])}</a>' if fg[2] else ""
     return f"""<section class="band wash">
 <div class="wrap stack">
-<div class="section-head"><h2>家で食べるなら <span class="tag">PR</span></h2><p>{e(fg[1])}{GOODS_PR}</p></div>
-<div class="goods-grid">{goods_cards(fg[0], only_linked=True, limit=3)}</div>
+<div class="section-head"><h2>家で食べるなら <span class="tag">PR</span></h2><p>{e(fg[1])}運営者は食べていません。値段や原材料は販売ページで確かめてください。{GOODS_PR}</p></div>
+<div class="goods-grid mini">{goods_mini(fg[0])}</div>
 {more}
 </div>
 </section>"""
@@ -834,8 +834,8 @@ def shop_goods(f):
     more = f'<p><a class="text-link" href="{fg[2][0]}">{e(fg[2][1])}</a></p>' if fg[2] else ""
     return f"""<section class="shop-section">
 <h2>家で食べるなら <span class="tag">PR</span></h2>
-<p class="small">{e(fg[1])}この店の商品ではありません。{GOODS_PR}</p>
-<div class="goods-grid">{goods_cards(fg[0], only_linked=True, limit=2)}</div>
+<p class="small">{e(fg[1])}この店の商品ではありません。運営者は食べていません。値段や原材料は販売ページで確かめてください。{GOODS_PR}</p>
+<div class="goods-grid mini">{goods_mini(fg[0])}</div>
 {more}
 </section>"""
 
@@ -1064,11 +1064,11 @@ def build_tmoney():
 # 物販の商品。links は {"rakuten": (リンク, 計測用の画像), "amazon": (リンク, "")} の形。リンクがない商品は、説明だけを出す。
 GOODS = {
     "ramyeon": [
-        {"name": "選べる韓国ラーメン 10袋セット", "ko": "", "maker": "いろいろなメーカー", "tag": "食べ比べ",
+        {"short": "20種類から10袋を選べます。食べ比べをしたい人に。", "name": "選べる韓国ラーメン 10袋セット", "ko": "", "maker": "いろいろなメーカー", "tag": "食べ比べ",
          "desc": "20種類の袋麺から、好きなものを10袋選べるセットです。商品名には、辛ラーメン、ノグリ、ブルダック炒め麺、チャパゲティ、安城湯麺などが入っています。このページで紹介している麺を、1袋ずつ食べ比べたい人に向いています。",
          "who": "はじめての人、箱買いは多いと感じる人。運営者は買っていません。選べる種類、値段、送料、賞味期限は、販売ページで確かめてください。",
          "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00re344.2bo110bd.g00re344.2bo129b5%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fkshouhin%252Feraberuset-10%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fkshouhin%252Fi%252F10010331%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "https://www17.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT")}},
-        {"name": "辛ラーメン", "ko": "신라면", "maker": "農心", "tag": "辛いスープ",
+        {"short": "韓国を代表する辛い袋麺。40個入りの箱です。", "name": "辛ラーメン", "ko": "신라면", "maker": "農心", "tag": "辛いスープ",
          "desc": "牛肉のだしに唐辛子をきかせた、韓国を代表する袋麺です。ラーメン特集の店でも、この麺を使う店が多くあります。卵、ねぎ、餅、チーズを足すと、店の味に近づきます。",
          "who": "まず1つ試したい人。辛いものが苦手な人は、粉のスープを半分にすると食べやすくなります。下のボタンの商品は、40個入りの箱（120g×40個、韓国産）です。量が多いので、少しだけ試したい人は、近くのスーパーで買うほうが向いています。", "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fauc-syoku%252F10000275%252F%26m%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fauc-syoku%252F10000275%252F", "https://www17.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1")}},
         {"name": "チャパゲティ", "ko": "짜파게티", "maker": "農心", "tag": "汁なし",
@@ -1114,15 +1114,15 @@ GOODS = {
          "who": "屋台や市場を中心に回る人。", "links": {}},
     ],
     "yukgaejang": [
-        {"name": "bibigo ユッケジャン（500g×5個）", "ko": "비비고 육개장", "maker": "CJ（韓国の食品メーカー）", "tag": "韓国のブランド",
+        {"short": "韓国のメーカーCJの袋入りスープ。ご飯と食べる基本の形です。", "name": "bibigo ユッケジャン（500g×5個）", "ko": "비비고 육개장", "maker": "CJ（韓国の食品メーカー）", "tag": "韓国のブランド",
          "desc": "韓国の食品メーカーCJのブランド「bibigo（ビビゴ）」の、袋に入ったユッケジャンです。牛肉、長ねぎ、里芋の茎が入った辛口のスープで、販売ページでは約10人前と書かれています。売っているのは、楽天市場のCJの公式ストアです。ご飯と一緒に食べる、基本の形のユッケジャンです。",
          "who": "運営者は食べていません。値段、送料、賞味期限、アレルギーの表示は、販売ページで確かめてください。",
          "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00sbz34.2bo115c8.g00sbz34.2bo12bf1%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fcjjapan%252Fcjj022-5set%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fcjjapan%252Fi%252F10001221%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "https://www16.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT")}},
-        {"name": "農心 ユッケジャン カップ麺（86g×24個）", "ko": "육개장 사발면", "maker": "農心（韓国の食品メーカー）", "tag": "カップ麺",
+        {"short": "韓国の定番のカップ麺。店の味とは別の、ユッケジャン味のラーメンです。", "name": "農心 ユッケジャン カップ麺（86g×24個）", "ko": "육개장 사발면", "maker": "農心（韓国の食品メーカー）", "tag": "カップ麺",
          "desc": "辛ラーメンと同じ会社、農心（ノンシム）のカップ麺です。韓国では昔からある定番で、ユッケジャンの味をつけた辛いスープに、細い麺が入っています。店のユッケジャンとは別の食べ物で、「ユッケジャン味のカップラーメン」です。24個入りの箱での販売です。",
          "who": "運営者は食べていません。箱買いなので、量が多い点に気をつけてください。値段、送料、賞味期限、アレルギーの表示は、販売ページで確かめてください。",
          "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT&rakuten=y&a8ejpredirect=https%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2Fg00uahc4.2bo119ab.g00uahc4.2bo125ab%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BWGDT%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Fiitokoshop%252Fns008_24box%252F%26m%3Dhttp%253A%252F%252Fm.rakuten.co.jp%252Fiitokoshop%252Fi%252F10001051%252F%26rafcid%3Dwsc_i_is_a9f492a7-8ef9-40e2-ab89-4bc43a1ee283", "https://www17.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BWGDT")}},
-        {"name": "韓国うどん ユッケジャンスープ味（4食セット）", "ko": "", "maker": "ファイブ・イー・ライフ（大阪）", "tag": "家で食べる",
+        {"short": "日本の会社が作る韓国ふうの商品。スープと麺で食べます。", "name": "韓国うどん ユッケジャンスープ味（4食セット）", "ko": "", "maker": "ファイブ・イー・ライフ（大阪）", "tag": "日本のブランド",
          "desc": "ユッケジャンの味の濃縮スープと、うどんの麺が4食分入ったセットです。韓国の店の商品ではなく、日本の会社が作っている韓国ふうの商品です。業務用の簡易パッケージで、メール便でポストに届きます。この特集の「ユッカル」（スープに麺を入れる食べ方）に近い形です。",
          "who": "運営者は食べていません。原材料に小麦・ごま・大豆・鶏肉・豚肉を含むと、販売ページに書かれています。値段、送料、賞味期限は、販売ページで確かめてください。",
          "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Frabbit%252F10003556%252F%26m%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Frabbit%252F10003556%252F", "https://www16.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1")}},
@@ -1139,6 +1139,20 @@ def home_goods_block(group, lead):
 <div class="goods-grid">{goods_cards(group, only_linked=True)}</div>
 </div>
 </section>"""
+
+
+def goods_mini(group, limit=3):
+    out = ""
+    for g in [g for g in GOODS[group] if g["links"]][:limit]:
+        url, px = g["links"]["rakuten"]
+        pixel = f'<img border="0" width="1" height="1" src="{e(px)}" alt="">' if px else ""
+        out += f"""<article class="goods mini">
+<div class="vtags"><span class="tag">{e(g['tag'])}</span></div>
+<h3>{e(g['name'])}</h3>
+<p>{e(g.get('short') or g['desc'])}</p>
+<div class="goods-btns"><a class="button small" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">楽天市場で見る（PR）</a>{pixel}</div>
+</article>"""
+    return out
 
 
 def goods_has_links(group):

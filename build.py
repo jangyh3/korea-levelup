@@ -1360,12 +1360,12 @@ def build_drinks(feats):
 <p class="goods-who">合う料理：{e(dishes)}</p>
 <div class="goods-btns"><a class="button small" href="drink-{key}.html">{e(name.split('（')[0])}に合う料理と店を見る →</a></div>
 </article>"""
-    body = f"""<section class="band wash tight">
+    body = f"""<section class="band wash tight photo-band" style="--photo:url(img/drinks-cheers.jpg)">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ 韓国のお酒の基本</p>
 <h1 class="page-title">韓国のお酒の基本</h1>
 <p class="lead">焼酎（ソジュ）、マッコリ、ビール。韓国の店で出てくるお酒を5つに分けました。それぞれのページで、合う料理と、その料理が食べられる店を紹介しています。</p>
-<p class="note">{DRINK_NOTE} 情報の確認日 2026年12月29日。{'このページは広告（アフィリエイトのリンク）を含みます。' if has_goods else ''}</p>
+<p class="note">{DRINK_NOTE} 情報の確認日 2026年12月29日。写真：The Creativv / Unsplash（イメージです）{'　このページは広告（アフィリエイトのリンク）を含みます。' if has_goods else ''}</p>
 </div>
 </section>
 <section class="band">
@@ -1396,7 +1396,7 @@ def build_drinks(feats):
 </ul>
 </div>
 </section>"""
-    page("drinks.html", f"韓国のお酒の基本｜{SITE}", "焼酎（ソジュ）、マッコリ、ビールなど、韓国の店で出てくるお酒の違いと頼み方、合う料理、日本に持ち帰るときの決まりをまとめました。", body)
+    page("drinks.html", f"韓国のお酒の基本｜{SITE}", "焼酎（ソジュ）、マッコリ、ビールなど、韓国の店で出てくるお酒の違いと頼み方、合う料理、日本に持ち帰るときの決まりをまとめました。", body, image="img/drinks-cheers.jpg")
 
     # お酒ごとの詳細
     for key, name, ko, tag, d1, d2, pairs, ph in DRINKS:

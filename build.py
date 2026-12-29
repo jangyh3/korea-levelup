@@ -1283,7 +1283,7 @@ def drink_link(f):
     t = DRINK_FEATS.get(f["slug"])
     if not t:
         return ""
-    key = next((k for k, *_r in DRINKS if any(sl == f["slug"] for sl, w in _r[4])), "")
+    key = next((k for k, *_r in DRINKS if any(sl == f["slug"] for sl, w in _r[5])), "")
     href = f"drink-{key}.html" if key else "drinks.html"
     return f'<p class="small" style="margin:4px 0 12px"><a class="text-link" href="{href}">{e(t)}：合うお酒を見る →</a></p>'
 

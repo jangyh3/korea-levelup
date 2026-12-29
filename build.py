@@ -482,6 +482,7 @@ def build_index(feats, soon):
 <p>店を探して歩くために、先に用意しておきたいものです。</p>
 </div>
 <div class="lvboxes">
+<a class="lvbox" href="drinks.html"><span class="tag">お酒</span><span class="title">韓国のお酒の基本</span><span class="meta">焼酎、マッコリ、ビールの違いと頼み方、合う料理。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="packing.html"><span class="tag">持ち物</span><span class="title">韓国旅行の持ち物</span><span class="meta">キャリーケースの大きさ、変換プラグ、持ち帰れない食品の注意。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="arex.html"><span class="tag">空港から</span><span class="title">仁川空港からソウルへの行き方</span><span class="meta">空港鉄道の直通列車と一般列車の違い、泊まる場所での選び方。</span><span class="more">読む →</span></a>
@@ -796,6 +797,7 @@ def build_feature(f):
 <h2>この特集の店</h2>
 {toc}
 {STAY.get(f['slug'], '')}
+{drink_link(f)}
 <h2 style="margin-top:8px">{e(f['info_heading'])}</h2>
 <dl>{info}</dl>
 </aside>
@@ -1270,6 +1272,119 @@ def build_goods():
 </div>
 </section>"""
     page("packing.html", f"韓国旅行の持ち物｜{SITE}", "市場や路地を歩いて回る韓国旅行で役に立つ持ち物を、理由と一緒にまとめました。変換プラグ、キャリーケース、持ち帰れない食品の注意。", body)
+
+
+DRINK_FEATS = {"jeon": "チヂミにはマッコリ", "samgyeopsal": "サムギョプサルには焼酎", "pojangmacha": "屋台で飲むお酒", "samhap": "サムハプにはマッコリ",
+               "hoe": "刺身には焼酎", "chicken": "チキンにはビール", "gopchang": "コプチャンには焼酎", "jokbal": "チョッパルには焼酎やマッコリ", "dakbal": "タッパルには焼酎",
+               "dwaeji-galbi": "テジカルビには焼酎", "makgeolli": "マッコリの種類と頼み方"}
+
+
+def drink_link(f):
+    t = DRINK_FEATS.get(f["slug"])
+    if not t:
+        return ""
+    return f'<p class="small" style="margin:4px 0 12px"><a class="text-link" href="drinks.html">{e(t)}：韓国のお酒の基本 →</a></p>'
+
+
+def build_drinks(feats):
+    by = {f["slug"]: f for f in feats}
+    def fl(slug):
+        f = by.get(slug)
+        return f'<a href="{slug}.html">{e(f["title"])}</a>' if f else ""
+    kinds = [
+        ("焼酎（ソジュ）", "소주", "緑の瓶のお酒",
+         "韓国でいちばん飲まれているお酒です。緑色の小さい瓶（360ml）に入っていて、小さいグラスで飲みます。アルコールは16〜17度くらいのものが多く、日本の焼酎より低めで、少し甘みがあります。水やお湯で割らず、そのまま冷やして飲みます。",
+         "チャミスル、チョウムチョロム、セロなどが全国で売られています。地域ごとの銘柄もあり、釜山ではテソン、済州島ではハルラサンをよく見かけます。果物の味がついた甘い焼酎もあります。",
+         ["samgyeopsal", "gopchang", "hoe", "dwaeji-galbi"]),
+        ("マッコリ", "막걸리", "米の白いお酒",
+         "米を発酵させて作る、白くにごったお酒です。アルコールは6度くらいで、少し甘く、弱い炭酸があります。下に白い部分がたまるので、瓶をゆっくり逆さにして混ぜてから開けます。やかんや大きい器に入れて出す店もあります。",
+         "火を入れていない「生（セン）マッコリ」は、味がよいかわりに日持ちが短いお酒です。地域ごとに銘柄があり、ソウルでは長寿（チャンス）マッコリをよく見かけます。栗、とうもろこし、ゆずなどの味がついたものもあります。",
+         ["jeon", "samhap", "jokbal"]),
+        ("ビール", "맥주", "軽い味のビール",
+         "カス、テラ、ケリー、クラウドなどの銘柄があります。日本のビールより軽い味のものが多く、辛い料理と一緒に飲みやすいです。チキンとビールの組み合わせは「チメク」と呼ばれます。",
+         "ビールに焼酎を少し入れて飲む「ソメク」という飲み方もあります。飲みやすいぶん酔いやすいので、試すときは少しずつにしてください。",
+         ["chicken", "pojangmacha"]),
+        ("清河・百歳酒・果実酒", "청하・백세주・과실주", "焼酎より軽いお酒",
+         "焼酎が強いと感じる人に向いたお酒です。清河（チョンハ）は、日本酒に近いすっきりした味で、アルコールは13度くらいです。百歳酒（ペクセジュ）は、薬草を使った少し甘いお酒です。",
+         "果実酒では、黒いきいちごの覆盆子酒（ポップンジャジュ）、梅のお酒などがあります。甘くて飲みやすいお酒です。",
+         ["hoe", "ganjang-gejang"]),
+        ("伝統の蒸留酒", "증류식 소주", "度数の高い焼酎",
+         "緑の瓶の焼酎とは別に、米などを蒸留して作る昔ながらの焼酎があります。安東（アンドン）焼酎が知られていて、アルコールは20度台から40度台まであります。香りが強く、値段も高めです。",
+         "伝統酒を集めたバーや、醸造所が開いている店で飲めます。度数が高いので、少しずつ飲むお酒です。",
+         []),
+    ]
+    cards = ""
+    for name, ko, tag, d1, d2, slugs in kinds:
+        links = " ／ ".join(x for x in (fl(s) for s in slugs) if x)
+        cards += f"""<article class="goods">
+<div class="vtags"><span class="tag">{e(tag)}</span></div>
+<h3>{e(name)}</h3>
+<p class="goods-sub" lang="ko">{e(ko)}</p>
+<p>{e(d1)}</p>
+<p>{e(d2)}</p>
+{f'<p class="goods-who">合う料理の特集：{links}</p>' if links else ''}
+</article>"""
+    phrases = [("소주 한 병 주세요", "ソジュ ハンビョン ジュセヨ", "焼酎を1本ください"), ("막걸리 한 병 주세요", "マッコルリ ハンビョン ジュセヨ", "マッコリを1本ください"),
+               ("맥주 한 병 주세요", "メクチュ ハンビョン ジュセヨ", "ビールを1本ください"), ("잔 하나 더 주세요", "チャン ハナ ト ジュセヨ", "グラスをもう1つください"),
+               ("술은 안 마셔요", "スルン アン マショヨ", "お酒は飲みません"), ("사이다 하나 주세요", "サイダ ハナ ジュセヨ", "サイダーを1つください")]
+    prow = "".join(f'<tr><td lang="ko">{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in phrases)
+    mk = by.get("makgeolli")
+    mk_box = f'<a class="lvbox" href="makgeolli.html"><span class="tag">特集</span><span class="title">{e(mk["title"])}</span><span class="meta">{e(mk["summary"])}</span><span class="more">見る →</span></a>' if mk else ""
+    goods = ""
+    if "drinks" in GOODS and goods_has_links("drinks"):
+        goods = f"""<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>家で飲むなら <span class="tag">PR</span></h2><p>日本で買える韓国のお酒です。お酒は20歳になってから。運営者は飲んでいません。値段や度数は販売ページで確かめてください。{GOODS_PR}</p></div>
+<div class="goods-grid mini">{goods_mini("drinks", limit=6)}</div>
+</div>
+</section>"""
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 韓国のお酒の基本</p>
+<h1 class="page-title">韓国のお酒の基本</h1>
+<p class="lead">焼酎（ソジュ）、マッコリ、ビール。韓国の店で出てくるお酒の違いと、頼み方、合う料理をまとめました。料理の特集とあわせて読むと、店で迷いません。</p>
+<p class="note"><strong>お酒は20歳になってから。</strong> 飲みすぎに気をつけて、自分のペースで楽しんでください。妊娠中や授乳中の飲酒、飲酒運転はやめましょう。情報の確認日 2026年12月29日。{'このページは広告（アフィリエイトのリンク）を含みます。' if goods else ''}</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>お酒の種類</h2><p>度数は目安です。銘柄によって違います。</p></div>
+<div class="goods-grid">{cards}</div>
+</div>
+</section>
+{goods}
+<section class="band wash">
+<div class="wrap prose flat">
+<h2>店での頼み方</h2>
+<ul>
+<li><strong>瓶で頼みます。</strong> 焼酎、マッコリ、ビールは、1本ずつ瓶で頼むのがふつうです。グラスは人数ぶん出てきます。</li>
+<li><strong>銘柄を聞かれることがあります。</strong> 焼酎を頼むと「どれにしますか」と聞かれることがあります。決まっていなければ、冷蔵庫を指さして選べます。</li>
+<li><strong>お酒を飲まなくても入れます。</strong> 屋台やお酒が中心の店をのぞけば、料理だけで問題ありません。サイダーやコーラを頼めます。</li>
+<li><strong>値段は店で違います。</strong> メニューや壁に書かれています。書かれていないときは、頼む前に聞くと安心です。</li>
+</ul>
+<div class="table-scroll"><table class="phrases">
+<thead><tr><th>韓国語</th><th>読み方</th><th>意味</th></tr></thead>
+<tbody>{prow}</tbody>
+</table></div>
+<h2>知っておくと楽な習慣</h2>
+<p>韓国では、相手のグラスに注ぎ合う、年上の人の前では横を向いて飲む、といった習慣があると言われます。旅行者が知らなくても困ることはまずありません。すすめられても、飲めないときは断って大丈夫です。</p>
+<h2>年齢の決まり</h2>
+<p>日本では、お酒は20歳からです。韓国では、19歳になる年の1月1日から飲めると定められています。若く見える人は、店で身分証（パスポート）を見せるよう言われることがあります。決まりは変わることがあるので、最新の情報は公的な案内で確かめてください。</p>
+<h2>日本に持ち帰るとき</h2>
+<ul>
+<li><strong>免税で持ち帰れるのは、20歳以上の人1人につき3本までです</strong>（1本760mlとして数えます）。これを超えると税金がかかります。くわしくは、<a href="https://www.customs.go.jp/kaigairyoko/menzei.htm" target="_blank" rel="noopener">税関の「海外旅行者の免税範囲」</a>を見てください。</li>
+<li><strong>お酒は預ける荷物に入れます。</strong> 液体は、機内に持ち込める量に決まりがあります。度数の高いお酒は、預けられる量にも決まりがあるので、航空会社の案内で確かめてください。</li>
+<li><strong>生マッコリは持ち帰りに向きません。</strong> 日持ちが短く、冷やしておく必要があります。持ち帰るなら、火を入れた常温のものを選びます。</li>
+</ul>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>お酒と合う料理の特集</h2></div>
+<div class="lvboxes">{mk_box}{"".join(f'<a class="lvbox" href="{s}.html"><span class="tag">特集</span><span class="title">{e(by[s]["title"])}</span><span class="meta">{e(t)}</span><span class="more">見る →</span></a>' for s, t in DRINK_FEATS.items() if s in by and s != "makgeolli")}</div>
+</div>
+</section>"""
+    page("drinks.html", f"韓国のお酒の基本｜{SITE}", "焼酎（ソジュ）、マッコリ、ビールなど、韓国の店で出てくるお酒の違いと頼み方、合う料理、日本に持ち帰るときの決まりをまとめました。", body)
 
 
 def build_esim():
@@ -2139,6 +2254,7 @@ if __name__ == "__main__":
     build_tmoney()
     build_arex()
     build_goods()
+    build_drinks(feats)
     build_hotels(feats)
     build_stays(feats)
     build_regions(feats)

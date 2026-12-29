@@ -1217,7 +1217,7 @@ REGIONS = [
     ("gyeonggi", "仁川・京畿道", ["仁川", "議政府", "平沢", "水原"], "img/budae-jjigae.jpg",
      "ソウルから電車で日帰りできる街です。プデチゲの発祥の地、議政府と松炭があります。",
      "ソウルから地下鉄1号線や水仁・盆唐線などで行けます。街によって1〜2時間かかります。"),
-    ("daegu", "大邱", ["大邱"], "img/gukbap.jpg",
+    ("daegu", "大邱", ["大邱"], "img/region-daegu.jpg",
      "市場の屋台と、タロクッパの街です。",
      "ソウル駅からKTXで2時間ほどが目安です。釜山からは1時間ほどです。市内は地下鉄で回れます。"),
     ("jeju", "済州島", ["済州"], "img/hoe.jpg",
@@ -1233,6 +1233,7 @@ REGIONS = [
 REGION_CREDIT = {
     "jeolla": ("nikluv", "Pixabay"),
     "seoul": ("choe", "Pixabay"),
+    "daegu": ("hyungname", "Pixabay"),
 }
 REGION_PLAN = {
     "busan": ["ミルミョン（小麦の冷たい麺）", "ナッコプセ（たこ・ホルモン・えびの鍋）"],

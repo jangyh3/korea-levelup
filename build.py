@@ -1220,7 +1220,7 @@ REGIONS = [
     ("daegu", "大邱", ["大邱"], "img/region-daegu.jpg",
      "市場の屋台と、タロクッパの街です。",
      "ソウル駅からKTXで2時間ほどが目安です。釜山からは1時間ほどです。市内は地下鉄で回れます。"),
-    ("jeju", "済州島", ["済州"], "img/hoe.jpg",
+    ("jeju", "済州島", ["済州"], "img/region-jeju.jpg",
      "コギククス、トンベゴギ、さばの刺身など、島だけの料理があります。",
      "ソウルの金浦空港から飛行機で1時間ほどが目安です。島の中には地下鉄がないので、バスかタクシー、レンタカーで回ります。"),
     ("jeolla", "全羅道", ["木浦", "羅州", "光州", "長興", "麗水"], "img/region-jeolla.jpg",
@@ -1234,6 +1234,7 @@ REGION_CREDIT = {
     "jeolla": ("nikluv", "Pixabay"),
     "seoul": ("choe", "Pixabay"),
     "daegu": ("hyungname", "Pixabay"),
+    "jeju": ("kjw1896314", "Pixabay"),
 }
 REGION_PLAN = {
     "busan": ["ミルミョン（小麦の冷たい麺）", "ナッコプセ（たこ・ホルモン・えびの鍋）"],

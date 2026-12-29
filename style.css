@@ -387,3 +387,5 @@ section[id^="m-"] { scroll-margin-top: 16px; }
 
 .goods h3 a { color: inherit; text-decoration: none; }
 .goods h3 a:hover { text-decoration: underline; }
+
+.goods-photo { display: block; margin: -22px -24px 6px; height: 150px; background-size: cover; background-position: center; border-radius: 13px 13px 0 0; }

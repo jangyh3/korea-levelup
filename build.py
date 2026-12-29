@@ -1330,6 +1330,7 @@ DRINKS = [
       ("samhap", "においの強いえいの料理には、香りの強い伝統のお酒を合わせる店もあります。")],
      [("전통주 추천해 주세요", "チョントンジュ チュチョネ ジュセヨ", "伝統のお酒をすすめてください"), ("잔으로도 돼요?", "チャヌロド テヨ", "グラス1杯でも頼めますか"), ("도수가 몇 도예요?", "トスガ ミョット エヨ", "アルコールは何度ですか")]),
 ]
+DRINK_IMG = {"soju": ("img/drink-soju.jpg", "Eiliv Aceron / Unsplash"), "beer": ("img/drink-beer.jpg", "Tetiana Padurets / Unsplash"), "makgeolli": ("img/makgeolli.jpg", "macintoy / Pixabay")}
 DRINK_NOTE = '<strong>お酒は20歳になってから。</strong> 飲みすぎに気をつけて、自分のペースで楽しんでください。妊娠中や授乳中の飲酒、飲酒運転はやめましょう。'
 
 
@@ -1349,7 +1350,9 @@ def build_drinks(feats):
     for key, name, ko, tag, d1, d2, pairs, ph in DRINKS:
         pairs = [(s, w) for s, w in pairs if s in by]
         dishes = "、".join(by[s]["crumb"] for s, w in pairs[:4])
+        ph_img = f'<a class="goods-photo" href="drink-{key}.html" style="background-image:url({DRINK_IMG[key][0]})" aria-hidden="true" tabindex="-1"></a>' if key in DRINK_IMG else ""
         cards += f"""<article class="goods">
+{ph_img}
 <div class="vtags"><span class="tag">{e(tag)}</span></div>
 <h3><a href="drink-{key}.html">{e(name)}</a></h3>
 <p class="goods-sub" lang="ko">{e(ko)}</p>
@@ -1418,7 +1421,10 @@ def build_drinks(feats):
 </section>"""
         prow = "".join(f'<tr><td lang="ko">{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in ph)
         others = "".join(f'<a class="chip-link" href="drink-{k}.html">{e(n.split("（")[0])}</a>' for k, n, *_ in DRINKS if k != key)
-        body = f"""<section class="band wash tight">
+        di = DRINK_IMG.get(key)
+        head_cls = f'band wash tight photo-band" style="--photo:url({di[0]})' if di else "band wash tight"
+        credit_d = f" 写真：{e(di[1])}（イメージです）" if di else ""
+        body = f"""<section class="{head_cls}">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="drinks.html">韓国のお酒の基本</a> ／ {e(short)}</p>
 <div class="badges"><span class="tag">{e(tag)}</span></div>
@@ -1426,7 +1432,7 @@ def build_drinks(feats):
 <p class="lead" lang="ko" style="font-weight:700">{e(ko)}</p>
 <p class="lead">{e(d1)}</p>
 <p class="lead">{e(d2)}</p>
-<p class="note">{DRINK_NOTE}</p>
+<p class="note">{DRINK_NOTE}{credit_d}</p>
 </div>
 </section>
 <section class="band">
@@ -1452,7 +1458,7 @@ def build_drinks(feats):
 <div class="chips">{others}<a class="chip-link" href="drinks.html">お酒の基本に戻る</a></div>
 </div>
 </section>"""
-        page(f"drink-{key}.html", f"{short}に合う料理と店｜{SITE}", f"韓国の{short}の特徴と、合う料理、その料理が食べられる店を動画つきで紹介します。", body, image=by[pairs[0][0]].get("image", "") if pairs else "")
+        page(f"drink-{key}.html", f"{short}に合う料理と店｜{SITE}", f"韓国の{short}の特徴と、合う料理、その料理が食べられる店を動画つきで紹介します。", body, image=(di[0] if di else (by[pairs[0][0]].get("image", "") if pairs else "")))
 
 
 def build_esim():

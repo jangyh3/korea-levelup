@@ -369,3 +369,13 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 .market-meta { margin: 0; font-size: 14px; color: var(--mute); }
 .market-sum { margin: 0; font-size: 16px; line-height: 1.8; max-width: 720px; }
 section[id^="m-"] { scroll-margin-top: 16px; }
+
+.goods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 20px; }
+.goods { background: #fff; border: 1px solid var(--line-strong); border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+.goods h3 { font-size: 20px; font-weight: 900; margin: 0; }
+.goods p { margin: 0; font-size: 15px; line-height: 1.8; }
+.goods-sub { font-size: 13px !important; color: var(--mute); }
+.goods-who { font-size: 14px !important; color: var(--sub); border-left: 3px solid var(--line-strong); padding-left: 12px; }
+.goods-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; position: relative; }
+.goods-btns img { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.button.small { min-height: 42px; font-size: 14px; padding: 0 18px; }

@@ -482,6 +482,7 @@ def build_index(feats, soon):
 <p>店を探して歩くために、先に用意しておきたいものです。</p>
 </div>
 <div class="lvboxes">
+<a class="lvbox" href="packing.html"><span class="tag">持ち物</span><span class="title">韓国旅行の持ち物</span><span class="meta">キャリーケースの大きさ、変換プラグ、持ち帰れない食品の注意。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="esim.html"><span class="tag">通信</span><span class="title">韓国のeSIMの選び方</span><span class="meta">データ専用か番号付きか、容量と日数の選び方、使うときの流れ。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="arex.html"><span class="tag">空港から</span><span class="title">仁川空港からソウルへの行き方</span><span class="meta">空港鉄道の直通列車と一般列車の違い、泊まる場所での選び方。</span><span class="more">読む →</span></a>
 <a class="lvbox" href="tmoney.html"><span class="tag">交通</span><span class="title">交通カード「T-money」の準備</span><span class="meta">買える場所、チャージのしかた、地下鉄とバスでの使い方。</span><span class="more">読む →</span></a>
@@ -784,6 +785,7 @@ def build_feature(f):
 </div>
 </section>
 {compare_block(f)}
+{ramyeon_home_block() if f['slug'] == 'ramyeon' else ''}
 <section class="band" style="padding-top:48px">
 <div class="wrap layout">
 <div class="main-col">
@@ -1021,6 +1023,174 @@ def build_tmoney():
 </div>
 </section>"""
     page("tmoney.html", f"交通カード「T-money」の準備｜{SITE}", "韓国の交通カードT-moneyの買える場所、チャージのしかた、使い方をまとめました。", body)
+
+
+# 物販の商品。links は {"rakuten": (リンク, 計測用の画像), "amazon": (リンク, "")} の形。リンクがない商品は、説明だけを出す。
+GOODS = {
+    "ramyeon": [
+        {"name": "辛ラーメン", "ko": "신라면", "maker": "農心", "tag": "辛いスープ",
+         "desc": "牛肉のだしに唐辛子をきかせた、韓国を代表する袋麺です。ラーメン特集の店でも、この麺を使う店が多くあります。卵、ねぎ、餅、チーズを足すと、店の味に近づきます。",
+         "who": "まず1つ試したい人。辛いものが苦手な人は、粉のスープを半分にすると食べやすくなります。", "links": {}},
+        {"name": "チャパゲティ", "ko": "짜파게티", "maker": "農心", "tag": "汁なし",
+         "desc": "黒いみそ（チャジャン）味の汁なしの麺です。辛くありません。ゆでた湯を少しだけ残して、粉のソースと油を混ぜて作ります。",
+         "who": "辛いものが苦手な人、子どもと食べる人。", "links": {}},
+        {"name": "ノグリ", "ko": "너구리", "maker": "農心", "tag": "太い麺",
+         "desc": "うどんのように太い麺と、海鮮のだしのスープの袋麺です。昆布が1枚入っています。チャパゲティと一緒に作る「チャパグリ」という食べ方でも知られています。",
+         "who": "もちもちした太い麺が好きな人。", "links": {}},
+        {"name": "安城湯麺（アンソンタンミョン）", "ko": "안성탕면", "maker": "農心", "tag": "やさしい味",
+         "desc": "みそを使った、まろやかなスープの袋麺です。辛さはひかえめで、韓国では昔からある定番です。豆もやしや卵を入れる食べ方が合います。",
+         "who": "辛ラーメンでは辛すぎる人。", "links": {}},
+        {"name": "ジンラーメン", "ko": "진라면", "maker": "オットゥギ", "tag": "辛さを選べる",
+         "desc": "辛ラーメンと並ぶ定番の袋麺です。「マイルド」と「辛口」の2種類があります。",
+         "who": "家族で辛さの好みが分かれる人。", "links": {}},
+        {"name": "ビビン麺", "ko": "비빔면", "maker": "パルド", "tag": "冷たい和え麺",
+         "desc": "ゆでた麺を冷たい水でしめて、甘くて辛いたれを混ぜて食べます。韓国では夏の定番です。きゅうりやゆで卵をのせます。",
+         "who": "夏に食べたい人、汁なしが好きな人。", "links": {}},
+        {"name": "ブルダック炒め麺", "ko": "불닭볶음면", "maker": "三養", "tag": "とても辛い",
+         "desc": "鶏肉の辛い炒めものの味の、汁なしの麺です。とても辛いことで世界的に知られています。チーズやマヨネーズを足すと、辛さがやわらぎます。",
+         "who": "辛いものに自信がある人。はじめての人は、たれを半分から試してください。", "links": {}},
+        {"name": "トゥムセラーメン", "ko": "틈새라면", "maker": "パルド", "tag": "とても辛い",
+         "desc": "ラーメン特集に載せた、明洞の「トゥムセ・ラミョン」の名前が付いた袋麺です。店の看板の辛いスープを再現した商品として売られています。",
+         "who": "明洞の店に行く前に味を知っておきたい人、行けない人。", "links": {}},
+    ],
+    "packing": [
+        {"name": "キャリーケース", "ko": "", "maker": "", "tag": "荷物",
+         "desc": "2〜3泊なら、飛行機の中に持ち込める大きさ（40リットル前後）で足ります。ただ、市場やスーパーで食べ物を買うと、帰りは荷物が増えます。お土産を買うつもりなら、ひとまわり大きいものか、広げられるタイプが安心です。",
+         "who": "格安の航空会社は、持ち込める重さが少なめです。大きさと重さの決まりは、航空会社の案内で確かめてください。", "links": {}},
+        {"name": "変換プラグ", "ko": "", "maker": "", "tag": "電源",
+         "desc": "韓国のコンセントは、丸いピンが2本の形（CタイプとSEタイプ）で、日本のプラグはそのままでは挿せません。変換プラグが1つあれば使えます。",
+         "who": "韓国の電圧は220ボルトです。スマホやパソコンの充電器は、ほとんどが対応しています（「100-240V」と書かれています）。ドライヤーなどは、対応していないものがあるので、表示を確かめてください。", "links": {}},
+        {"name": "モバイルバッテリー", "ko": "", "maker": "", "tag": "電源",
+         "desc": "このサイトの店は、地図アプリで場所を確かめながら歩く前提で案内しています。地図と動画を見ていると、電池の減りが早くなります。",
+         "who": "モバイルバッテリーは、預ける荷物には入れられません。機内に持ち込む決まり（容量や個数）は、航空会社の案内で確かめてください。", "links": {}},
+        {"name": "圧縮袋・折りたためるバッグ", "ko": "", "maker": "", "tag": "荷物",
+         "desc": "帰りに荷物が増えたときの備えです。服を圧縮袋に入れると、食べ物やお土産の場所が作れます。",
+         "who": "お菓子や袋麺をたくさん買って帰りたい人。", "links": {}},
+        {"name": "保冷バッグ", "ko": "", "maker": "", "tag": "持ち帰り",
+         "desc": "キムチやおかずを買って帰る人は、におい漏れと温度の対策になります。汁のあるものは機内に持ち込めないことが多いので、預ける荷物に入れます。",
+         "who": "肉の入った食品（ハム、ソーセージ、肉入りの餃子など）は、日本に持ち込めないものがほとんどです。買う前に、動物検疫所の案内で確かめてください。", "links": {}},
+        {"name": "歩きやすい靴・折りたたみ傘", "ko": "", "maker": "", "tag": "街歩き",
+         "desc": "市場の通りや路地は、ぬれていたり、段差があったりします。1日に何軒も回るなら、歩きやすい靴が楽です。",
+         "who": "屋台や市場を中心に回る人。", "links": {}},
+    ],
+}
+
+
+def goods_has_links(group):
+    return any(g["links"] for g in GOODS[group])
+
+
+def goods_cards(group, only_linked=False, limit=None):
+    out = ""
+    items = [g for g in GOODS[group] if g["links"] or not only_linked]
+    for g in items[:limit]:
+        btns = ""
+        for shop, label in (("rakuten", "楽天市場で見る"), ("amazon", "Amazonで見る")):
+            if shop in g["links"]:
+                url, px = g["links"][shop]
+                pixel = f'<img border="0" width="1" height="1" src="{e(px)}" alt="">' if px else ""
+                btns += f'<a class="button small" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">{label}（PR）</a>{pixel}'
+        sub = " ・ ".join(x for x in (g["ko"], g["maker"]) if x)
+        out += f"""<article class="goods">
+<div class="vtags"><span class="tag">{e(g['tag'])}</span></div>
+<h3>{e(g['name'])}</h3>
+{f'<p class="goods-sub">{e(sub)}</p>' if sub else ''}
+<p>{e(g['desc'])}</p>
+<p class="goods-who">{e(g['who'])}</p>
+{f'<div class="goods-btns">{btns}</div>' if btns else ''}
+</article>"""
+    return out
+
+
+def prep_boxes(skip=""):
+    rows = [
+        ("packing.html", "持ち物", "韓国旅行の持ち物", "キャリーケースの大きさ、変換プラグ、持ち帰れない食品の注意。"),
+        ("esim.html", "通信", "韓国のeSIMの選び方", "データ専用か番号付きか、容量と日数の選び方。"),
+        ("arex.html", "空港から", "仁川空港からソウルへの行き方", "空港鉄道の直通列車と一般列車の違い。"),
+        ("tmoney.html", "交通", "交通カード「T-money」の準備", "買える場所、チャージのしかた、使い方。"),
+    ]
+    return "".join(
+        f'<a class="lvbox" href="{h}"><span class="tag">{e(t)}</span><span class="title">{e(n)}</span><span class="meta">{e(m)}</span><span class="more">読む →</span></a>'
+        for h, t, n, m in rows if h != skip)
+
+
+def prep_section(wash=False):
+    return f"""<section class="band{' wash' if wash else ''}">
+<div class="wrap stack">
+<div class="section-head"><h2>旅の準備</h2><p>出発の前に用意しておくものをまとめています。</p></div>
+<div class="lvboxes">{prep_boxes()}</div>
+</div>
+</section>"""
+
+
+def ramyeon_home_block():
+    linked = goods_has_links("ramyeon")
+    cards = goods_cards("ramyeon", only_linked=True, limit=3) if linked else ""
+    pr = '<span class="tag">PR</span>' if linked else ""
+    return f"""<section class="band" style="padding:48px 0">
+<div class="wrap stack">
+<aside class="book-box">
+<div>{pr}<strong>家で作るなら</strong><p>店で使われている袋麺は、日本でも買えます。辛さの違いと、店の味に近づける具の入れ方をまとめました。</p></div>
+<a class="button" href="ramyeon-home.html">家で作る韓国ラーメンを見る →</a>
+</aside>
+{f'<div class="goods-grid">{cards}</div>' if cards else ''}
+</div>
+</section>"""
+
+
+def build_goods():
+    pr = "このページは広告（アフィリエイトのリンク）を含みます。「PR」と書いたボタンは、販売サイトの商品ページを開きます。"
+    used = "運営者は、ここに載せた商品をすべて自分で試したわけではありません。商品の説明は、一般に知られている特徴をまとめたものです。"
+    body = f"""<section class="band wash tight photo-band" style="--photo:url(img/ramyeon.jpg)">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="ramyeon.html">韓国ラーメン特集</a> ／ 家で作る韓国ラーメン</p>
+<h1 class="page-title">家で作る韓国ラーメン</h1>
+<p class="lead">韓国のラーメンの店は、袋麺を店の味に仕上げて出します。同じ袋麺は日本でも買えるので、家でも近い味が作れます。定番の8つを、辛さと味の違いでまとめました。</p>
+<p class="note">情報の確認日 2026年12月29日 ／ {pr if goods_has_links("ramyeon") else ""}{used}</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>定番の袋麺</h2><p>日本で売っているものは、韓国で売っているものと味が少し違うことがあります。</p></div>
+<div class="goods-grid">{goods_cards("ramyeon")}</div>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap prose flat">
+<h2>店の味に近づける作り方</h2>
+<ul>
+<li><strong>水の量と時間は、袋に書かれたとおりにします。</strong> 韓国の袋麺は、水が多いと味がぼやけます。</li>
+<li><strong>小さい鍋で1人前ずつ作ります。</strong> 韓国では、鍋のまま食卓に出して食べる人も多いです。</li>
+<li><strong>具を足します。</strong> ラーメン特集の店で使われている具は、卵、ねぎ、餅、餃子、チーズ、豆もやしです。卵は、最後に落としてあまり混ぜないと、スープがにごりません。</li>
+<li><strong>ご飯を入れます。</strong> 麺を食べたあとのスープにご飯を入れるのが、韓国の定番の食べ方です。</li>
+</ul>
+<h2>店で食べるなら</h2>
+<p>袋麺を店の味に仕上げて出す店は、<a href="ramyeon.html">韓国ラーメン特集</a>にまとめています。ハムとソーセージの鍋に麺を入れる料理は、<a href="budae-jjigae.html">プデチゲ特集</a>で紹介しています。</p>
+</div>
+</section>"""
+    page("ramyeon-home.html", f"家で作る韓国ラーメン｜{SITE}", "日本で買える韓国の袋麺8つを、辛さと味の違いでまとめました。店の味に近づける作り方も紹介します。", body, image="img/ramyeon.jpg")
+
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 旅の準備 ／ 韓国旅行の持ち物</p>
+<h1 class="page-title">韓国旅行の持ち物</h1>
+<p class="lead">このサイトは、市場や路地の店を歩いて回る旅を案内しています。その旅で役に立つ持ち物を、理由と一緒にまとめました。</p>
+<p class="note">情報の確認日 2026年12月29日 ／ {pr if goods_has_links("packing") else ""}{used} 飛行機と持ち込みの決まりは変わることがあるので、航空会社と公的な案内で確かめてください。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>持ち物の一覧</h2><p>パスポートや財布など、どの旅行でもいるものは省いています。</p></div>
+<div class="goods-grid">{goods_cards("packing")}</div>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>あわせて準備するもの</h2></div>
+<div class="lvboxes">{prep_boxes(skip="packing.html")}</div>
+</div>
+</section>"""
+    page("packing.html", f"韓国旅行の持ち物｜{SITE}", "市場や路地を歩いて回る韓国旅行で役に立つ持ち物を、理由と一緒にまとめました。変換プラグ、キャリーケース、持ち帰れない食品の注意。", body)
 
 
 def build_esim():
@@ -1418,7 +1588,8 @@ def build_regions(feats):
 </section>
 {shop_sec}
 {stay_sec}
-<section class="band{'' if stay_sec else ' wash'}">
+{prep_section(wash=not stay_sec)}
+<section class="band{' wash' if stay_sec else ''}">
 <div class="wrap stack">
 <div class="section-head"><h2>ほかの地域</h2><p><a href="regions.html">地域の特集の一覧へ →</a></p></div>
 <div class="lvboxes">{others}</div>
@@ -1461,7 +1632,8 @@ def build_regions(feats):
 </div>
 </section>
 {secs}
-<section class="band{' wash' if len(REGIONS) % 2 else ''}">
+{prep_section(wash=bool(len(REGIONS) % 2))}
+<section class="band{'' if len(REGIONS) % 2 else ' wash'}">
 <div class="wrap stack">
 <div class="section-head"><h2>これから作る地域</h2><p>地域は、店の住所と最寄り駅から自動で分けています。</p></div>
 <div class="season-plan"><ul>{nxt}</ul></div>
@@ -1620,7 +1792,8 @@ def build_stays(feats):
 {credit}
 </div>
 </section>
-<section class="band wash">
+{prep_section(wash=True)}
+<section class="band">
 <div class="wrap stack">
 <div class="section-head"><h2>{e(city)}のほかのエリア</h2><p><a href="hotels.html">すべてのエリアを比べる →</a></p></div>
 <div class="lvboxes">{others}</div>
@@ -1713,10 +1886,10 @@ def build_hotels(feats):
 <ul>
 <li>行きたい店を先に2〜3軒決めて、その店の「地図で見る」から場所を確かめると、エリアを選びやすくなります。</li>
 <li>同じエリアでも、駅からの距離や坂道で歩きやすさが変わります。予約サイトの地図で、最寄り駅の出口からの道を見てください。</li>
-<li>通信の準備は、<a href="esim.html">韓国のeSIMの選び方</a>にまとめています。</li>
 </ul>
 </div>
-</section>"""
+</section>
+{prep_section(wash=True)}"""
     page("hotels.html", f"食べ歩きに便利なホテルのエリア｜{SITE}", "ソウルと釜山で、地元の店に歩いて行けるホテルのエリアを10か所比べました。鍾路3街、東大門、明洞、光化門、聖水、江南、弘大、釜山の南浦洞、広安里、海雲台。", body, image=HOTEL_CARD_IMAGE)
 
 
@@ -1886,6 +2059,7 @@ if __name__ == "__main__":
     build_esim()
     build_tmoney()
     build_arex()
+    build_goods()
     build_hotels(feats)
     build_stays(feats)
     build_regions(feats)

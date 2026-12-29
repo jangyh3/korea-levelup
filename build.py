@@ -1330,7 +1330,7 @@ DRINKS = [
       ("samhap", "においの強いえいの料理には、香りの強い伝統のお酒を合わせる店もあります。")],
      [("전통주 추천해 주세요", "チョントンジュ チュチョネ ジュセヨ", "伝統のお酒をすすめてください"), ("잔으로도 돼요?", "チャヌロド テヨ", "グラス1杯でも頼めますか"), ("도수가 몇 도예요?", "トスガ ミョット エヨ", "アルコールは何度ですか")]),
 ]
-DRINK_IMG = {"soju": ("img/drink-soju.jpg", "Eiliv Aceron / Unsplash"), "beer": ("img/drink-beer.jpg", "Tetiana Padurets / Unsplash"), "makgeolli": ("img/makgeolli.jpg", "macintoy / Pixabay")}
+DRINK_IMG = {"soju": ("img/drink-soju2.jpg", "earthtrip / Pixabay"), "beer": ("img/drink-beer.jpg", "Tetiana Padurets / Unsplash"), "makgeolli": ("img/makgeolli.jpg", "macintoy / Pixabay")}
 DRINK_NOTE = '<strong>お酒は20歳になってから。</strong> 飲みすぎに気をつけて、自分のペースで楽しんでください。妊娠中や授乳中の飲酒、飲酒運転はやめましょう。'
 
 

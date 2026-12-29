@@ -786,6 +786,7 @@ def build_feature(f):
 </section>
 {compare_block(f)}
 {ramyeon_home_block() if f['slug'] == 'ramyeon' else ''}
+{home_goods_block('yukgaejang', '韓国に行けないときに、家でユッケジャンの味を楽しめる商品です。下のボタンは広告（アフィリエイトのリンク）で、楽天市場の商品ページを開きます。') if f['slug'] == 'yukgaejang' else ''}
 <section class="band" style="padding-top:48px">
 <div class="wrap layout">
 <div class="main-col">
@@ -1073,7 +1074,24 @@ GOODS = {
          "desc": "市場の通りや路地は、ぬれていたり、段差があったりします。1日に何軒も回るなら、歩きやすい靴が楽です。",
          "who": "屋台や市場を中心に回る人。", "links": {}},
     ],
+    "yukgaejang": [
+        {"name": "韓国うどん ユッケジャンスープ味（4食セット）", "ko": "", "maker": "ファイブ・イー・ライフ（大阪）", "tag": "家で食べる",
+         "desc": "ユッケジャンの味の濃縮スープと、うどんの麺が4食分入ったセットです。韓国の店の商品ではなく、日本の会社が作っている韓国ふうの商品です。業務用の簡易パッケージで、メール便でポストに届きます。この特集の「ユッカル」（スープに麺を入れる食べ方）に近い形です。",
+         "who": "運営者は食べていません。原材料に小麦・ごま・大豆・鶏肉・豚肉を含むと、販売ページに書かれています。値段、送料、賞味期限は、販売ページで確かめてください。",
+         "links": {"rakuten": ("https://rpx.a8.net/svt/ejp?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26122507090_4BIZ52_3PD4AA_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Frabbit%252F10003556%252F%26m%3Dhttps%253A%252F%252Fitem.rakuten.co.jp%252Frabbit%252F10003556%252F", "https://www16.a8.net/0.gif?a8mat=4BIZ52+3PD4AA+2HOM+BW8O1")}},
+    ],
 }
+
+
+def home_goods_block(group, lead):
+    if not goods_has_links(group):
+        return ""
+    return f"""<section class="band" style="padding:48px 0">
+<div class="wrap stack">
+<div class="section-head"><h2>家で食べるなら <span class="tag">PR</span></h2><p>{e(lead)}</p></div>
+<div class="goods-grid">{goods_cards(group, only_linked=True)}</div>
+</div>
+</section>"""
 
 
 def goods_has_links(group):

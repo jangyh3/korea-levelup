@@ -352,3 +352,8 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
 
 .area-book { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
 .area-book-note { font-size: 13px; color: var(--mute); }
+
+@media (min-width: 861px) { .entries { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) { .entries .entry:last-child { grid-column: auto; } }
+.entries.regions .entry { min-height: 200px; }
+.group-label a { font-size: 13px; font-weight: 700; margin-left: 8px; }

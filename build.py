@@ -343,6 +343,7 @@ def build_index(feats, soon):
         + entry("features.html", "img/samgyeopsal.jpg", "料理で選ぶ", f"{len(dishes)}の特集")
         + entry("seasons.html", season_img, "季節で選ぶ", f"いまは{now[1]}の特集 {len(now_feats)}つ")
         + entry("hotels.html", HOTEL_CARD_IMAGE, "泊まる場所で選ぶ", f"ソウルと釜山の{len(HOTEL_AREAS)}エリア")
+        + entry("regions.html", "img/area-gwangalli.jpg", "地域で選ぶ", f"ソウル、釜山など{len(REGIONS)}つの地域")
     )
     lvcount = {n: sum(1 for f in feats for s in f["shops"] if shop_level(f, s) == n) for n in LEVELS}
     lvnote = {1: "はじめての人も行きやすい店。", 2: "日本語の記事はあるが、まだ少ない店。", 3: "韓国語の情報と動画が頼りの店。"}
@@ -1184,6 +1185,181 @@ def hotel_card():
 </a>"""
 
 
+# 地域別のページ。(キー, 名前, 見分ける言葉, 写真, ひとこと, 行き方)
+REGIONS = [
+    ("seoul", "ソウル", [], "img/stay.jpg",
+     "掲載店がいちばん多い街です。泊まるエリアか、料理から探せます。",
+     "仁川空港から空港鉄道で1時間ほど。市内は地下鉄で回れます。"),
+    ("busan", "釜山", ["釜山"], "img/area-gwangalli.jpg",
+     "テジクッパ、刺身、ふぐやしじみのスープなど、海の街の料理がそろいます。",
+     "ソウル駅からKTXで2時間半ほどが目安です。市内は地下鉄で回れます。日本からの直行便もあります。"),
+    ("gyeonggi", "仁川・京畿道", ["仁川", "議政府", "平沢", "水原"], "img/budae-jjigae.jpg",
+     "ソウルから電車で日帰りできる街です。プデチゲの発祥の地、議政府と松炭があります。",
+     "ソウルから地下鉄1号線や水仁・盆唐線などで行けます。街によって1〜2時間かかります。"),
+    ("daegu", "大邱", ["大邱"], "img/gukbap.jpg",
+     "市場の屋台と、タロクッパの街です。",
+     "ソウル駅からKTXで2時間ほどが目安です。釜山からは1時間ほどです。市内は地下鉄で回れます。"),
+    ("jeolla", "全羅道", ["木浦", "羅州", "光州", "長興", "麗水"], "img/samhap.jpg",
+     "ホンオのサムハプの本場です。木浦、羅州、光州、長興、麗水の店を載せています。",
+     "ソウルからKTXで2〜3時間ほどが目安です。街と街のあいだは離れていて、車がないと行きにくい店もあります。"),
+]
+
+
+def region_of(s, f=None):
+    """店の案内文と属性（市場の特集は特集の地域も）から、地域のキーと街の名前を返す。"""
+    t = s.get("find", "") + " " + " ".join(str(v) for v in s.get("attrs", {}).values())
+    if f and f.get("kind") == "market":
+        t += " " + f.get("area", "")
+    for key, name, words, *_ in REGIONS:
+        for w in words:
+            if w in t:
+                return key, w
+    return "seoul", "ソウル"
+
+
+def region_file(key):
+    return f"region-{key}.html"
+
+
+def vcard(f, s, meta=""):
+    n = shop_level(f, s)
+    vs = [v for v in ordered_videos(s) if v.get("embed", True)]
+    if vs:
+        v = vs[0]
+        start = v.get("start")
+        src = f"https://www.youtube-nocookie.com/embed/{v['id']}" + (f"?start={start}" if start else "")
+        top = f'<div class="video-frame"><iframe src="{src}" title="{e(s["name"])}が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+        cap = f'<span class="vcap">動画：{e(v["channel"])}（{e(v["published"])}）{" ・ " + mmss(start) + "ごろから" if start else ""}</span>'
+    elif f.get("image"):
+        top = f'<a class="vthumb" href="shop-{s["id"]}.html"{photo_style(f, 800)} aria-hidden="true" tabindex="-1"></a>'
+        cap = '<span class="vcap">写真は特集のイメージです</span>'
+    else:
+        top, cap = "", ""
+    metaline = f'<span class="meta">{e(meta)}</span>' if meta else ""
+    return f"""<article class="vcard">
+{top}
+<div class="vbody">
+<div class="vtags"><span class="tag">{e(f['crumb'])}</span>{lv(n) if n else ''}</div>
+<a class="title" href="shop-{s['id']}.html">{e(s['name'])}</a>
+<span class="meta">{e(s['headline'])}</span>
+{metaline}
+{cap}
+</div>
+</article>"""
+
+
+def build_regions(feats):
+    """地域別のページと、その入口のページ。"""
+    by_region = {key: [] for key, *_ in REGIONS}
+    for f in feats:
+        for s in f["shops"]:
+            key, city = region_of(s, f)
+            by_region[key].append((f, s, city))
+    cards = ""
+    for key, name, words, img, blurb, access in REGIONS:
+        items = by_region[key]
+        nfeat = len({f["slug"] for f, s, c in items})
+        cards += f'<a class="entry" href="{region_file(key)}" style="--photo:url({img})"><span class="entry-title">{e(name)}</span><span class="entry-text">{len(items)}軒 ・ {nfeat}の特集</span></a>'
+        cnt = {}
+        for f, s, c in items:
+            cnt.setdefault(f["slug"], [f, []])[1].append((s, c))
+        groups = sorted(cnt.values(), key=lambda x: -len(x[1]))
+        dish = ""
+        for f, lst in groups:
+            href = f["slug"] + ".html" if key == "seoul" else "#f-" + f["slug"]
+            thumb = f"<span class=thumb{photo_style(f, 800)}></span>" if f.get("image") else "<span class=thumb></span>"
+            dish += f'<a class="dish" href="{href}">{thumb}<strong>{e(f["crumb"])}</strong><span>{e(name)}に{len(lst)}軒</span></a>'
+        n_lv3 = sum(1 for f, s, c in items if shop_level(f, s) == 3)
+        cities = []
+        for f, s, c in items:
+            if c not in cities:
+                cities.append(c)
+        city_of = "ソウル" if key == "seoul" else ("釜山" if key == "busan" else "")
+        stays = "".join(
+            f'<a class="lvbox" href="{stay_file(k)}"><span class="tag">泊まる場所</span><span class="title">{e(n.replace("釜山・", ""))}</span><span class="meta">{e(w)}</span><span class="more">{len(area_shops(feats, k))}軒が歩ける →</span></a>'
+            for k, n, c, l, w, *_ in HOTEL_AREAS if c == city_of)
+        stay_sec = f"""<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>泊まるエリアから探す</h2><p>駅ごとの店と、朝や深夜に開く店をまとめています。</p></div>
+<div class="lvboxes">{stays}</div>
+</div>
+</section>""" if stays else ""
+        if key == "seoul":
+            shop_sec = """<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>ソウルの店の一覧</h2><p>ソウルは店が多いので、このページには並べていません。レベルや特集で絞って見られます。</p></div>
+<p><a class="button" href="shops.html">すべての店の一覧を見る →</a></p>
+</div>
+</section>"""
+            fourth = (len([1 for k, n, c, *_ in HOTEL_AREAS if c == "ソウル"]), "の泊まるエリア")
+        else:
+            multi = len(cities) > 1
+            blocks = ""
+            for f, lst in groups:
+                vc = "".join(vcard(f, s2, c2 if multi else "") for s2, c2 in lst)
+                blocks += f'<div class="stack" style="gap:16px" id="f-{f["slug"]}"><h3 class="group-label">{e(f["crumb"])} ・ {len(lst)}軒 <a href="{f["slug"]}.html">特集を見る →</a></h3><div class="vcards">{vc}</div></div>'
+            shop_sec = f"""<section class="band">
+<div class="wrap stack">
+<div class="section-head"><h2>料理ごとの店</h2><p>それぞれの店が登場するYouTubeの動画を、その場で再生できます。</p></div>
+{blocks}
+</div>
+</section>"""
+            fourth = (len(cities), "の街")
+        others = "".join(
+            f'<a class="lvbox" href="{region_file(k)}"><span class="tag">地域</span><span class="title">{e(n)}</span><span class="meta">{e(b)}</span><span class="more">{len(by_region[k])}軒を見る →</span></a>'
+            for k, n, w, i, b, a in REGIONS if k != key)
+        citytext = "　載せている街：" + e("、".join(cities)) + "。" if len(cities) > 1 else ""
+        body = f"""<section class="band wash tight photo-band" style="--photo:url({img})">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ <a href="regions.html">地域で探す</a> ／ {e(name)}</p>
+<h1 class="page-title">{e(name)}の店</h1>
+<p class="lead">{e(blurb)}</p>
+<p class="note">情報の確認日 2026年12月29日 ／ 掲載店は、韓国の地図アプリと動画の情報をもとにしています。現地では確かめていません。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="stat-row">
+<div class="stat"><strong>{len(items)}</strong><span>軒を載せています</span></div>
+<div class="stat"><strong>{nfeat}</strong><span>の特集に店があります</span></div>
+<div class="stat"><strong>{n_lv3}</strong><span>軒がLv.3（日本語の情報がほとんどない店）</span></div>
+<div class="stat"><strong>{fourth[0]}</strong><span>{fourth[1]}</span></div>
+</div>
+<p class="area-text wide"><strong>行き方</strong>：{e(access)}{citytext}</p>
+</div>
+</section>
+<section class="band wash">
+<div class="wrap stack">
+<div class="section-head"><h2>料理で探す</h2><p>{e(name)}に店がある特集です。</p></div>
+<div class="dishes">{dish}</div>
+</div>
+</section>
+{shop_sec}
+{stay_sec}
+<section class="band{'' if stay_sec else ' wash'}">
+<div class="wrap stack">
+<div class="section-head"><h2>ほかの地域</h2><p><a href="regions.html">地域の一覧へ →</a></p></div>
+<div class="lvboxes">{others}</div>
+</div>
+</section>"""
+        page(region_file(key), f"{name}の店｜地域で探す｜{SITE}", f"{name}の掲載店{len(items)}軒を、料理ごとにまとめました。{blurb}", body, image=img)
+    total = sum(len(v) for v in by_region.values())
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ 地域で探す</p>
+<h1 class="page-title">地域で探す</h1>
+<p class="lead">掲載している{total}軒を、地域ごとにまとめました。ソウル以外の街の店も、少しずつ増やしています。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack">
+<div class="entries regions">{cards}</div>
+<p class="note">地域は、店の住所と最寄り駅から自動で分けています。</p>
+</div>
+</section>"""
+    page("regions.html", f"地域で探す｜{SITE}", "ソウル、釜山、仁川・京畿道、大邱、全羅道の掲載店を、地域ごとにまとめました。", body)
+
+
 def open_flags(hours):
     """営業時間の文から、朝8時までに開くか、夜12時を過ぎても開いているかを拾う。"""
     all_day = "24時間" in hours
@@ -1602,6 +1778,7 @@ if __name__ == "__main__":
     build_arex()
     build_hotels(feats)
     build_stays(feats)
+    build_regions(feats)
     import datetime
     today = datetime.date.today().isoformat()
     urls = "".join(f"<url><loc>{BASE_URL}{'' if f == 'index.html' else f}</loc><lastmod>{today}</lastmod></url>\n" for f in PAGES)

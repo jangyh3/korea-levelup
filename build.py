@@ -1208,7 +1208,7 @@ def hotel_card():
 
 # 地域別のページ。(キー, 名前, 見分ける言葉, 写真, ひとこと, 行き方)
 REGIONS = [
-    ("seoul", "ソウル", [], "img/stay.jpg",
+    ("seoul", "ソウル", [], "img/region-seoul.jpg",
      "掲載店がいちばん多い街です。泊まるエリアか、料理から探せます。",
      "仁川空港から空港鉄道で1時間ほど。市内は地下鉄で回れます。"),
     ("busan", "釜山", ["釜山"], "img/area-gwangalli.jpg",
@@ -1223,12 +1223,17 @@ REGIONS = [
     ("jeju", "済州島", ["済州"], "img/hoe.jpg",
      "コギククス、トンベゴギ、さばの刺身など、島だけの料理があります。",
      "ソウルの金浦空港から飛行機で1時間ほどが目安です。島の中には地下鉄がないので、バスかタクシー、レンタカーで回ります。"),
-    ("jeolla", "全羅道", ["木浦", "羅州", "光州", "長興", "麗水"], "img/samhap.jpg",
+    ("jeolla", "全羅道", ["木浦", "羅州", "光州", "長興", "麗水"], "img/region-jeolla.jpg",
      "ホンオのサムハプの本場です。木浦、羅州、光州、長興、麗水の店を載せています。",
      "ソウルからKTXで2〜3時間ほどが目安です。街と街のあいだは離れていて、車がないと行きにくい店もあります。"),
 ]
 
 
+# 地域の写真のクレジット（特集やエリアの写真を使い回していないもの）
+REGION_CREDIT = {
+    "jeolla": ("nikluv", "Pixabay"),
+    "seoul": ("choe", "Pixabay"),
+}
 REGION_PLAN = {
     "busan": ["ミルミョン（小麦の冷たい麺）", "ナッコプセ（たこ・ホルモン・えびの鍋）"],
     "gyeonggi": ["水原のカルビ", "仁川のチャイナタウンのチャジャンミョン"],
@@ -1348,7 +1353,7 @@ def build_regions(feats):
 <p class="crumbs"><a href="index.html">トップ</a> ／ <a href="features.html">特集</a> ／ <a href="regions.html">地域の特集</a> ／ {e(name)}</p>
 <h1 class="page-title">{e(name)}の店</h1>
 <p class="lead">{e(blurb)}</p>
-<p class="note">情報の確認日 2026年12月29日 ／ 掲載店は、韓国の地図アプリと動画の情報をもとにしています。現地では確かめていません。</p>
+<p class="note">情報の確認日 2026年12月29日 ／ 掲載店は、韓国の地図アプリと動画の情報をもとにしています。現地では確かめていません。{("　写真：" + e(REGION_CREDIT[key][0]) + " / " + e(REGION_CREDIT[key][1])) if key in REGION_CREDIT else ""}</p>
 </div>
 </section>
 <section class="band">

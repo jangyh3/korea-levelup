@@ -280,5 +280,8 @@
     }
   ],
   "station": "3号線 独立門駅",
-  "known_for": "ねじりドーナツ、キンパ、トッカルビ"
+  "known_for": "ねじりドーナツ、キンパ、トッカルビ",
+  "image": "img/market-yeongcheon.jpg",
+  "image_credit": "Jakub Tomasik",
+  "image_source": "Unsplash"
 }

@@ -63,8 +63,8 @@ document.head.appendChild(script);
 </div>
 <div class="pstep">
 <h2><span class="pnum">3</span>韓国は何回目ですか</h2>
-<p class="small">回数に合うレベルの店を先に出します。Lv.1は駅から近くて入りやすい店、Lv.3は路地の奥や、韓国語だけの店です。合う店が少ないときは、上のレベルの店も印を付けて出します。</p>
-<div class="chips" id="plv"><button type="button" class="pchip" data-lv="1">はじめて（Lv.1の店から）</button><button type="button" class="pchip on" data-lv="2">2〜3回目（Lv.2の店まで）</button><button type="button" class="pchip" data-lv="3">4回以上（Lv.3まで全部）</button></div>
+<p class="small">回数によって、先に出す店が変わります。はじめての人にはLv.1（駅から近くて入りやすい店）、2〜3回目の人にはLv.2、4回以上の人にはLv.3（路地の奥や、韓国語だけの店）を先に出します。合う店が少ないときは、ほかのレベルの店も出します。</p>
+<div class="chips" id="plv"><button type="button" class="pchip" data-lv="1">はじめて（Lv.1を先に）</button><button type="button" class="pchip on" data-lv="2">2〜3回目（Lv.2を先に）</button><button type="button" class="pchip" data-lv="3">4回以上（Lv.3を先に）</button></div>
 </div>
 <div class="pstep">
 <h2><span class="pnum">4</span>時間</h2>
@@ -115,16 +115,18 @@ function render(){
   document.getElementById('pcount').textContent='（'+st.foods.length+' / 5）';
   if(!st.stay||!st.foods.length){document.getElementById('pjump').hidden=true;out.innerHTML='<p class="small">'+(!st.stay?'まず、泊まる場所を選んでください。':'食べたいものを選んでください。')+'</p>';return}
   var kind=st.stay.charAt(0),key=st.stay.slice(2),place=kind==='a'?AN[key].n:RN[key];
-  var h='<div class="section-head"><h2>'+esc(place)+'からのおすすめ</h2><p>近い店から順に、料理ごとに3軒まで出しています。「近い」は、泊まるエリアの駅が最寄りの店です。店と店のあいだの移動時間は計算していません。</p></div>';
+  var h='<div class="section-head"><h2>'+esc(place)+'からのおすすめ</h2><p>回数に合うレベルの店を先に、その中で近い店から順に、料理ごとに3軒まで出しています。「近い」は、泊まるエリアの駅が最寄りの店です。店と店のあいだの移動時間は計算していません。</p></div>';
   var total=0;
   st.foods.forEach(function(slug){
     var f=F[slug],all=D.shops.filter(function(s){return s.f===slug});
     var c=all.map(function(s){return [s,rank(s)]}).filter(function(x){return x[1]&&(!st.time||x[0][st.time])});
-    c.sort(function(a,b){return (a[0].lv>st.lv)-(b[0].lv>st.lv)||a[1][0]-b[1][0]||a[1][1]-b[1][1]||a[0].lv-b[0].lv});
+    var pref={1:[0,1,2],2:[1,0,2],3:[2,1,0]}[st.lv];
+    function sc(x){return pref[x[0].lv-1]+(x[1][0]===0?0:1.5)}
+    c.sort(function(a,b){return sc(a)-sc(b)||a[1][1]-b[1][1]});
     var fit=c.filter(function(x){return x[0].lv<=st.lv}).length;
     h+='<div class="pgroup"><h3>'+esc(f.c)+'</h3>';
     if(c.length){ total+=Math.min(3,c.length); h+='<div class="pcards">'+c.slice(0,3).map(function(x){return card(x[0],x[1])}).join('')+'</div>'
-      +(fit<Math.min(3,c.length)?'<p class="note">回数に合うレベルの店が'+fit+'軒だけなので、1つ上のレベルの店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }
+      +(fit<Math.min(3,c.length)?'<p class="note">回数に合うレベルの店が'+fit+'軒だけなので、上のレベルの店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }
     else {
       var inPlace=all.filter(function(s){return rank(s)}).length,why;
       if(!inPlace){ var rs={};all.forEach(function(s){rs[RN[s.r]]=1}); why='この地域には、載せている店がありません。載せているのは '+esc(Object.keys(rs).join('、'))+' の店です。'; }

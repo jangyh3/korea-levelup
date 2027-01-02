@@ -438,6 +438,7 @@ def build_index(feats, soon):
 <p>{len(feats)}の特集、{total}軒を載せています。</p>
 </div>
 <div class="entries">{entries}</div>
+<a class="planner-cta" href="planner.html"><span><strong>食べたいものから、おすすめを出す</strong><span>泊まる場所と料理を選ぶと、近い順に店を出します。</span></span><span class="button">選んでみる →</span></a>
 </div>
 </section>
 
@@ -1461,6 +1462,139 @@ def build_drinks(feats):
         page(f"drink-{key}.html", f"{short}に合う料理と店｜{SITE}", f"韓国の{short}の特徴と、合う料理、その料理が食べられる店を動画つきで紹介します。", body, image=(di[0] if di else (by[pairs[0][0]].get("image", "") if pairs else "")))
 
 
+def build_planner(feats):
+    """選ぶだけで、載せている店からおすすめを出すページ。データはページの中に入れて、外には何も送らない。"""
+    import json as _json
+    near = {}
+    for key, *_ in HOTEL_AREAS:
+        for f, s, st, d in area_shops(feats, key):
+            near.setdefault(s["id"], {})[key] = [st, int(d.replace(",", "")) if d else 0]
+    shops = []
+    for f in feats:
+        for s in f["shops"]:
+            m, l = open_flags(s.get("hours", ""))
+            rk, _city = region_of(s, f)
+            has_v = any(v.get("embed", True) for v in s.get("videos", []))
+            shops.append({"i": s["id"], "n": s["name"], "f": f["slug"], "lv": shop_level(f, s) or 2, "h": s.get("headline", ""),
+                          "w": s.get("find", "").split("。")[0] + "。", "t": s.get("hours", ""), "m": int(m), "l": int(l), "r": rk,
+                          "a": near.get(s["id"], {}), "v": int(has_v)})
+    fl = [{"s": f["slug"], "c": f["crumb"], "k": f.get("kind", "dish"), "n": len(f["shops"])} for f in sorted(feats, key=lambda x: x["order"])]
+    areas = [{"k": k, "n": n.replace("釜山・", ""), "r": "busan" if city == "釜山" else "seoul"} for k, n, city, *_ in HOTEL_AREAS]
+    regs = [{"k": k, "n": n} for k, n, *_ in REGIONS]
+    data = _json.dumps({"shops": shops, "feats": fl, "areas": areas, "regs": regs}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    seoul_a = "".join(f'<button type="button" class="pchip" data-stay="a:{a["k"]}">{e(a["n"])}</button>' for a in areas if a["r"] == "seoul")
+    busan_a = "".join(f'<button type="button" class="pchip" data-stay="a:{a["k"]}">{e(a["n"])}</button>' for a in areas if a["r"] == "busan")
+    other_r = "".join(f'<button type="button" class="pchip" data-stay="r:{r["k"]}">{e(r["n"])}</button>' for r in regs if r["k"] not in ("seoul", "busan"))
+    dish = "".join(f'<button type="button" class="pchip" data-food="{x["s"]}">{e(x["c"])}</button>' for x in fl if x["k"] != "market")
+    market = "".join(f'<button type="button" class="pchip" data-food="{x["s"]}">{e(x["c"])}</button>' for x in fl if x["k"] == "market")
+    body = f"""<section class="band wash tight">
+<div class="wrap stack" style="gap:16px">
+<p class="crumbs"><a href="index.html">トップ</a> ／ おすすめを出す</p>
+<h1 class="page-title">食べたいものから、おすすめを出す</h1>
+<p class="lead">泊まる場所と食べたいものを選ぶと、このサイトに載せている{len(shops)}軒の中から、近い順に店を出します。入力した内容は、どこにも送りません。</p>
+<p class="note">出てくるのは、韓国の地図アプリと動画で確かめた店だけです。現地では確かめていません。行く前に、地図アプリで営業時間を確かめてください。</p>
+</div>
+</section>
+<section class="band">
+<div class="wrap stack" id="planner">
+<div class="pstep">
+<h2><span class="pnum">1</span>泊まる場所</h2>
+<p class="small">決まっていなければ、「エリアは決めていない」を選んでください。</p>
+<p class="plabel">ソウル</p>
+<div class="chips">{seoul_a}<button type="button" class="pchip" data-stay="r:seoul">エリアは決めていない</button></div>
+<p class="plabel">釜山</p>
+<div class="chips">{busan_a}<button type="button" class="pchip" data-stay="r:busan">エリアは決めていない</button></div>
+<p class="plabel">ほかの地域</p>
+<div class="chips">{other_r}</div>
+</div>
+<div class="pstep">
+<h2><span class="pnum">2</span>食べたいもの <span class="small" id="pcount">（5つまで）</span></h2>
+<p class="plabel">料理</p>
+<div class="chips">{dish}</div>
+<p class="plabel">市場</p>
+<div class="chips">{market}</div>
+</div>
+<div class="pstep">
+<h2><span class="pnum">3</span>時間とレベル</h2>
+<p class="plabel">時間</p>
+<div class="chips" id="ptime"><button type="button" class="pchip on" data-time="">こだわらない</button><button type="button" class="pchip" data-time="m">朝8時までに開く店</button><button type="button" class="pchip" data-time="l">夜12時を過ぎても開く店</button></div>
+<p class="plabel">レベル</p>
+<div class="chips" id="plv"><button type="button" class="pchip" data-lv="1">Lv.1だけ（行きやすい）</button><button type="button" class="pchip on" data-lv="2">Lv.2まで</button><button type="button" class="pchip" data-lv="3">Lv.3まで（全部）</button></div>
+</div>
+<a href="#presult" id="pjump" class="pjump" hidden>おすすめを見る ↓</a>
+<div id="presult" class="stack" aria-live="polite"><p class="small">泊まる場所と食べたいものを選ぶと、ここにおすすめが出ます。</p></div>
+<noscript><p class="note">この機能は、ブラウザのJavaScriptを使います。使えない場合は、<a href="features.html">特集の一覧</a>から探してください。</p></noscript>
+</div>
+</section>
+{prep_section(wash=True)}
+<script type="application/json" id="pdata">{data}</script>
+<script>
+(function(){{
+var D=JSON.parse(document.getElementById('pdata').textContent),root=document.getElementById('planner'),out=document.getElementById('presult');
+var st={{stay:'',foods:[],time:'',lv:2}};
+var F={{}};D.feats.forEach(function(f){{F[f.s]=f}});
+var AN={{}};D.areas.forEach(function(a){{AN[a.k]=a}});
+var RN={{}};D.regs.forEach(function(r){{RN[r.k]=r.n}});
+function esc(s){{return String(s).replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+function rank(s){{
+  var kind=st.stay.charAt(0),key=st.stay.slice(2);
+  if(kind==='a'){{ if(s.a[key]) return [0,s.a[key][1]||9999]; if(s.r===AN[key].r) return [1,0]; return null; }}
+  return s.r===key?[1,0]:null;
+}}
+function card(s,rk){{
+  var key=st.stay.slice(2),badge='';
+  if(rk[0]===0) badge='<span class="tag">'+esc(AN[key].n)+'から近い</span>'; 
+  else badge='<span class="tag ghost">'+esc(RN[s.r])+'</span>';
+  var tm=(s.m?'<span class="tag ghost">朝から</span>':'')+(s.l?'<span class="tag ghost">深夜まで</span>':'');
+  return '<article class="pcard"><div class="vtags"><span class="lv lv'+s.lv+'">Lv.'+s.lv+'</span>'+badge+tm+'</div>'
+   +'<h4><a href="shop-'+s.i+'.html">'+esc(s.n)+'</a></h4><p class="phead">'+esc(s.h)+'</p><p>'+esc(s.w)+'</p><p class="ptimes">'+esc(s.t)+'</p>'
+   +'<a class="text-link" href="shop-'+s.i+'.html">'+(s.v?'動画と行き方を見る →':'行き方を見る →')+'</a></article>';
+}}
+function render(){{
+  root.querySelectorAll('[data-stay]').forEach(function(b){{b.classList.toggle('on',b.dataset.stay===st.stay)}});
+  root.querySelectorAll('[data-food]').forEach(function(b){{b.classList.toggle('on',st.foods.indexOf(b.dataset.food)>=0)}});
+  root.querySelectorAll('[data-time]').forEach(function(b){{b.classList.toggle('on',b.dataset.time===st.time)}});
+  root.querySelectorAll('[data-lv]').forEach(function(b){{b.classList.toggle('on',+b.dataset.lv===st.lv)}});
+  document.getElementById('pcount').textContent='（'+st.foods.length+' / 5）';
+  if(!st.stay||!st.foods.length){{document.getElementById('pjump').hidden=true;out.innerHTML='<p class="small">'+(!st.stay?'まず、泊まる場所を選んでください。':'食べたいものを選んでください。')+'</p>';return}}
+  var kind=st.stay.charAt(0),key=st.stay.slice(2),place=kind==='a'?AN[key].n:RN[key];
+  var h='<div class="section-head"><h2>'+esc(place)+'からのおすすめ</h2><p>近い店から順に、料理ごとに3軒まで出しています。「近い」は、泊まるエリアの駅が最寄りの店です。店と店のあいだの移動時間は計算していません。</p></div>';
+  var total=0;
+  st.foods.forEach(function(slug){{
+    var f=F[slug],all=D.shops.filter(function(s){{return s.f===slug}});
+    var c=all.map(function(s){{return [s,rank(s)]}}).filter(function(x){{return x[1]&&x[0].lv<=st.lv&&(!st.time||x[0][st.time])}});
+    c.sort(function(a,b){{return a[1][0]-b[1][0]||a[1][1]-b[1][1]||a[0].lv-b[0].lv}});
+    h+='<div class="pgroup"><h3>'+esc(f.c)+'</h3>';
+    if(c.length){{ total+=Math.min(3,c.length); h+='<div class="pcards">'+c.slice(0,3).map(function(x){{return card(x[0],x[1])}}).join('')+'</div>'
+      +'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }}
+    else {{
+      var inPlace=all.filter(function(s){{return rank(s)}}).length,why;
+      if(!inPlace){{ var rs={{}};all.forEach(function(s){{rs[RN[s.r]]=1}}); why='この地域には、載せている店がありません。載せているのは '+esc(Object.keys(rs).join('、'))+' の店です。'; }}
+      else why='この地域に'+inPlace+'軒ありますが、時間かレベルの条件に合いません。条件をゆるめてみてください。';
+      h+='<p class="note">'+why+' <a href="'+slug+'.html">'+esc(f.c)+'の特集を見る →</a></p>';
+    }}
+    h+='</div>';
+  }});
+  if(kind==='a') h+='<p><a class="button" href="stay-'+key+'.html">'+esc(place)+'のエリアの案内を見る →</a></p>';
+  out.innerHTML=h;
+  var pj=document.getElementById('pjump'); pj.hidden=false; pj.textContent='おすすめを見る（'+total+'軒）↓';
+  try{{history.replaceState(null,'',location.pathname+'#'+[st.stay,st.foods.join(','),st.time,st.lv].join('|'))}}catch(e){{}}
+}}
+root.addEventListener('click',function(ev){{
+  var b=ev.target.closest('.pchip'); if(!b) return;
+  if(b.dataset.stay!==undefined) st.stay=b.dataset.stay;
+  else if(b.dataset.food!==undefined){{ var i=st.foods.indexOf(b.dataset.food); if(i>=0) st.foods.splice(i,1); else if(st.foods.length<5) st.foods.push(b.dataset.food); }}
+  else if(b.dataset.time!==undefined) st.time=b.dataset.time;
+  else if(b.dataset.lv!==undefined) st.lv=+b.dataset.lv;
+  render();
+}});
+try{{ var p=decodeURIComponent(location.hash.slice(1)).split('|'); if(p.length===4){{ if(/^[ar]:[a-z0-9]+$/.test(p[0])&&(p[0].charAt(0)==='a'?AN[p[0].slice(2)]:RN[p[0].slice(2)])) st.stay=p[0]; st.foods=p[1].split(',').filter(function(x){{return F[x]}}).slice(0,5); if(p[2]==='m'||p[2]==='l') st.time=p[2]; if(/^[123]$/.test(p[3])) st.lv=+p[3]; }} }}catch(e){{}}
+render();
+}})();
+</script>"""
+    page("planner.html", f"食べたいものから、おすすめを出す｜{SITE}", "泊まる場所と食べたい料理を選ぶと、韓国レベルアップに載せている店の中から、近い順におすすめを出します。", body)
+
+
 def build_esim():
     aff = AFF.get("klook_esim")
     href = aff or KLOOK_ESIM_PLAIN
@@ -2329,6 +2463,7 @@ if __name__ == "__main__":
     build_arex()
     build_goods()
     build_drinks(feats)
+    build_planner(feats)
     build_hotels(feats)
     build_stays(feats)
     build_regions(feats)

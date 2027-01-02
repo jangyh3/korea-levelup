@@ -1489,13 +1489,15 @@ def build_planner(feats):
     other_r = "".join(f'<button type="button" class="pchip" data-stay="r:{r["k"]}">{e(r["n"])}</button>' for r in regs if r["k"] not in ("seoul", "busan"))
     dish = "".join(f'<button type="button" class="pchip" data-food="{x["s"]}">{e(x["c"])}</button>' for x in fl if x["k"] != "market")
     market = "".join(f'<button type="button" class="pchip" data-food="{x["s"]}">{e(x["c"])}</button>' for x in fl if x["k"] == "market")
-    body = f"""<section class="band wash tight">
+    bf = next((f for f in feats if f["slug"] == "bunsik"), None)
+    pcredit = f" 写真：{e(bf['image_credit'])}（イメージです）" if bf and bf.get("image_credit") else ""
+    body = f"""<section class="band wash tight photo-band" style="--photo:url(img/bunsik.jpg)">
 <div class="wrap stack" style="gap:16px">
 <p class="crumbs"><a href="index.html">トップ</a> ／ 韓国で、何食べる？</p>
 <p class="eyebrow">選ぶだけで、すぐおすすめします</p>
 <h1 class="page-title">韓国で、何食べる？</h1>
 <p class="lead">泊まる場所と、食べたいものを教えてください。{len(shops)}軒の中から、あなたに合う店を、動画つきでおすすめします。</p>
-<p class="note">選んだ内容は、どこにも送りません。出てくるのは、韓国の地図アプリと動画で確かめた店だけです。現地では確かめていないので、行く前に地図アプリで営業時間を確かめてください。</p>
+<p class="note">選んだ内容は、どこにも送りません。出てくるのは、韓国の地図アプリと動画で確かめた店だけです。現地では確かめていないので、行く前に地図アプリで営業時間を確かめてください。{pcredit}</p>
 </div>
 </section>
 <section class="band">
@@ -1603,7 +1605,7 @@ try{{ var p=decodeURIComponent(location.hash.slice(1)).split('|'); if(p.length==
 render();
 }})();
 </script>"""
-    page("planner.html", f"韓国で、何食べる？ 泊まる場所と食べたいものから店を探す｜{SITE}", "泊まる場所と食べたい料理を選ぶと、韓国レベルアップに載せている店の中から、近い順におすすめします。", body)
+    page("planner.html", f"韓国で、何食べる？ 泊まる場所と食べたいものから店を探す｜{SITE}", "泊まる場所と食べたい料理を選ぶと、韓国レベルアップに載せている店の中から、近い順におすすめします。", body, image="img/bunsik.jpg")
 
 
 def build_esim():

@@ -1474,10 +1474,12 @@ def build_planner(feats):
         for s in f["shops"]:
             m, l = open_flags(s.get("hours", ""))
             rk, _city = region_of(s, f)
-            has_v = any(v.get("embed", True) for v in s.get("videos", []))
+            vs = [v for v in ordered_videos(s) if v.get("embed", True)]
+            has_v = bool(vs)
+            y = [vs[0]["id"], vs[0].get("start") or 0, vs[0]["channel"], vs[0]["published"]] if vs else None
             shops.append({"i": s["id"], "n": s["name"], "f": f["slug"], "lv": shop_level(f, s) or 2, "h": s.get("headline", ""),
                           "w": s.get("find", "").split("。")[0] + "。", "t": s.get("hours", ""), "m": int(m), "l": int(l), "r": rk,
-                          "a": near.get(s["id"], {}), "v": int(has_v)})
+                          "a": near.get(s["id"], {}), "v": int(has_v), "y": y})
     fl = [{"s": f["slug"], "c": f["crumb"], "k": f.get("kind", "dish"), "n": len(f["shops"])} for f in sorted(feats, key=lambda x: x["order"])]
     areas = [{"k": k, "n": n.replace("釜山・", ""), "r": "busan" if city == "釜山" else "seoul"} for k, n, city, *_ in HOTEL_AREAS]
     regs = [{"k": k, "n": n} for k, n, *_ in REGIONS]
@@ -1515,11 +1517,13 @@ def build_planner(feats):
 <div class="chips">{market}</div>
 </div>
 <div class="pstep">
-<h2><span class="pnum">3</span>時間とレベル</h2>
-<p class="plabel">時間</p>
+<h2><span class="pnum">3</span>韓国は何回目ですか</h2>
+<p class="small">回数に合うレベルの店を先に出します。Lv.1は駅から近くて入りやすい店、Lv.3は路地の奥や、韓国語だけの店です。合う店が少ないときは、上のレベルの店も印を付けて出します。</p>
+<div class="chips" id="plv"><button type="button" class="pchip" data-lv="1">はじめて（Lv.1の店から）</button><button type="button" class="pchip on" data-lv="2">2〜3回目（Lv.2の店まで）</button><button type="button" class="pchip" data-lv="3">4回以上（Lv.3まで全部）</button></div>
+</div>
+<div class="pstep">
+<h2><span class="pnum">4</span>時間</h2>
 <div class="chips" id="ptime"><button type="button" class="pchip on" data-time="">こだわらない</button><button type="button" class="pchip" data-time="m">朝8時までに開く店</button><button type="button" class="pchip" data-time="l">夜12時を過ぎても開く店</button></div>
-<p class="plabel">レベル</p>
-<div class="chips" id="plv"><button type="button" class="pchip" data-lv="1">Lv.1だけ（行きやすい）</button><button type="button" class="pchip on" data-lv="2">Lv.2まで</button><button type="button" class="pchip" data-lv="3">Lv.3まで（全部）</button></div>
 </div>
 <a href="#presult" id="pjump" class="pjump" hidden>おすすめを見る ↓</a>
 <div id="presult" class="stack" aria-live="polite"><p class="small">泊まる場所と食べたいものを選ぶと、ここにおすすめが出ます。</p></div>
@@ -1545,8 +1549,11 @@ function card(s,rk){{
   var key=st.stay.slice(2),badge='';
   if(rk[0]===0) badge='<span class="tag">'+esc(AN[key].n)+'から近い</span>'; 
   else badge='<span class="tag ghost">'+esc(RN[s.r])+'</span>';
+  if(s.lv>st.lv) badge+='<span class="tag warn">少しむずかしい</span>';
   var tm=(s.m?'<span class="tag ghost">朝から</span>':'')+(s.l?'<span class="tag ghost">深夜まで</span>':'');
-  return '<article class="pcard"><div class="vtags"><span class="lv lv'+s.lv+'">Lv.'+s.lv+'</span>'+badge+tm+'</div>'
+  var vid='';
+  if(s.y){{ var mm=s.y[1]?(Math.floor(s.y[1]/60)+'分'+(s.y[1]%60)+'秒ごろから'):''; vid='<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+s.y[0]+(s.y[1]?'?start='+s.y[1]:'')+'" title="'+esc(s.n)+'が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><span class="vcap">動画：'+esc(s.y[2])+'（'+esc(s.y[3])+'）'+(mm?' ・ '+mm:'')+'</span>'; }}
+  return '<article class="pcard">'+vid+'<div class="vtags"><span class="lv lv'+s.lv+'">Lv.'+s.lv+'</span>'+badge+tm+'</div>'
    +'<h4><a href="shop-'+s.i+'.html">'+esc(s.n)+'</a></h4><p class="phead">'+esc(s.h)+'</p><p>'+esc(s.w)+'</p><p class="ptimes">'+esc(s.t)+'</p>'
    +'<a class="text-link" href="shop-'+s.i+'.html">'+(s.v?'動画と行き方を見る →':'行き方を見る →')+'</a></article>';
 }}
@@ -1562,15 +1569,16 @@ function render(){{
   var total=0;
   st.foods.forEach(function(slug){{
     var f=F[slug],all=D.shops.filter(function(s){{return s.f===slug}});
-    var c=all.map(function(s){{return [s,rank(s)]}}).filter(function(x){{return x[1]&&x[0].lv<=st.lv&&(!st.time||x[0][st.time])}});
-    c.sort(function(a,b){{return a[1][0]-b[1][0]||a[1][1]-b[1][1]||a[0].lv-b[0].lv}});
+    var c=all.map(function(s){{return [s,rank(s)]}}).filter(function(x){{return x[1]&&(!st.time||x[0][st.time])}});
+    c.sort(function(a,b){{return (a[0].lv>st.lv)-(b[0].lv>st.lv)||a[1][0]-b[1][0]||a[1][1]-b[1][1]||a[0].lv-b[0].lv}});
+    var fit=c.filter(function(x){{return x[0].lv<=st.lv}}).length;
     h+='<div class="pgroup"><h3>'+esc(f.c)+'</h3>';
     if(c.length){{ total+=Math.min(3,c.length); h+='<div class="pcards">'+c.slice(0,3).map(function(x){{return card(x[0],x[1])}}).join('')+'</div>'
-      +'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }}
+      +(fit<Math.min(3,c.length)?'<p class="note">回数に合うレベルの店が'+fit+'軒だけなので、1つ上のレベルの店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }}
     else {{
       var inPlace=all.filter(function(s){{return rank(s)}}).length,why;
       if(!inPlace){{ var rs={{}};all.forEach(function(s){{rs[RN[s.r]]=1}}); why='この地域には、載せている店がありません。載せているのは '+esc(Object.keys(rs).join('、'))+' の店です。'; }}
-      else why='この地域に'+inPlace+'軒ありますが、時間かレベルの条件に合いません。条件をゆるめてみてください。';
+      else why='この地域に'+inPlace+'軒ありますが、時間の条件に合いません。「こだわらない」にしてみてください。';
       h+='<p class="note">'+why+' <a href="'+slug+'.html">'+esc(f.c)+'の特集を見る →</a></p>';
     }}
     h+='</div>';

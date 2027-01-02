@@ -1555,7 +1555,7 @@ function card(s,rk){{
   if(s.y){{ var mm=s.y[1]?(Math.floor(s.y[1]/60)+'分'+(s.y[1]%60)+'秒ごろから'):''; vid='<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+s.y[0]+(s.y[1]?'?start='+s.y[1]:'')+'" title="'+esc(s.n)+'が登場する動画" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><span class="vcap">動画：'+esc(s.y[2])+'（'+esc(s.y[3])+'）'+(mm?' ・ '+mm:'')+'</span>'; }}
   return '<article class="pcard">'+vid+'<div class="vtags"><span class="lv lv'+s.lv+'">Lv.'+s.lv+'</span>'+badge+tm+'</div>'
    +'<h4><a href="shop-'+s.i+'.html">'+esc(s.n)+'</a></h4><p class="phead">'+esc(s.h)+'</p><p>'+esc(s.w)+'</p><p class="ptimes">'+esc(s.t)+'</p>'
-   +'<a class="text-link" href="shop-'+s.i+'.html">'+(s.v?'動画と行き方を見る →':'行き方を見る →')+'</a></article>';
+   +'<a class="pcard-btn" href="shop-'+s.i+'.html">'+(s.v?'動画と行き方を見る →':'行き方を見る →')+'</a></article>';
 }}
 function render(){{
   root.querySelectorAll('[data-stay]').forEach(function(b){{b.classList.toggle('on',b.dataset.stay===st.stay)}});
@@ -1576,12 +1576,12 @@ function render(){{
     var fit=c.filter(function(x){{return x[0].lv<=st.lv}}).length;
     h+='<div class="pgroup"><h3>'+esc(f.c)+'</h3>';
     if(c.length){{ total+=Math.min(3,c.length); h+='<div class="pcards">'+c.slice(0,3).map(function(x){{return card(x[0],x[1])}}).join('')+'</div>'
-      +(fit<Math.min(3,c.length)?'<p class="note">入りやすい店（Lv.1・Lv.2）が'+fit+'軒だけなので、Lv.3の店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }}
+      +(fit<Math.min(3,c.length)?'<p class="note">入りやすい店（Lv.1・Lv.2）が'+fit+'軒だけなので、Lv.3の店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<a class="pmore" href="'+slug+'.html"><span>条件に合う店は<strong>'+c.length+'軒</strong>あります</span><span class="pmore-btn">'+esc(f.c)+'の特集で全部見る →</span></a>'; }}
     else {{
       var inPlace=all.filter(function(s){{return rank(s)}}).length,why;
       if(!inPlace){{ var rs={{}};all.forEach(function(s){{rs[RN[s.r]]=1}}); why='この地域には、載せている店がありません。載せているのは '+esc(Object.keys(rs).join('、'))+' の店です。'; }}
       else why='この地域に'+inPlace+'軒ありますが、時間の条件に合いません。「こだわらない」にしてみてください。';
-      h+='<p class="note">'+why+' <a href="'+slug+'.html">'+esc(f.c)+'の特集を見る →</a></p>';
+      h+='<a class="pmore" href="'+slug+'.html"><span>'+why+'</span><span class="pmore-btn">'+esc(f.c)+'の特集を見る →</span></a>';
     }}
     h+='</div>';
   }});

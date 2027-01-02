@@ -438,7 +438,7 @@ def build_index(feats, soon):
 <p>{len(feats)}の特集、{total}軒を載せています。</p>
 </div>
 <div class="entries">{entries}</div>
-<a class="planner-cta" href="planner.html"><span><strong>食べたいものから、おすすめを出す</strong><span>泊まる場所と料理を選ぶと、近い順に店を出します。</span></span><span class="button">選んでみる →</span></a>
+<a class="planner-cta" href="planner.html"><span><strong>韓国で、何食べる？</strong><span>泊まる場所と食べたいものを選ぶだけ。あなたに合う店を出します。</span></span><span class="button">選んでみる →</span></a>
 </div>
 </section>
 
@@ -1491,10 +1491,11 @@ def build_planner(feats):
     market = "".join(f'<button type="button" class="pchip" data-food="{x["s"]}">{e(x["c"])}</button>' for x in fl if x["k"] == "market")
     body = f"""<section class="band wash tight">
 <div class="wrap stack" style="gap:16px">
-<p class="crumbs"><a href="index.html">トップ</a> ／ おすすめを出す</p>
-<h1 class="page-title">食べたいものから、おすすめを出す</h1>
-<p class="lead">泊まる場所と食べたいものを選ぶと、このサイトに載せている{len(shops)}軒の中から、近い順に店を出します。入力した内容は、どこにも送りません。</p>
-<p class="note">出てくるのは、韓国の地図アプリと動画で確かめた店だけです。現地では確かめていません。行く前に、地図アプリで営業時間を確かめてください。</p>
+<p class="crumbs"><a href="index.html">トップ</a> ／ 韓国で、何食べる？</p>
+<p class="eyebrow">選ぶだけで、すぐ出ます</p>
+<h1 class="page-title">韓国で、何食べる？</h1>
+<p class="lead">泊まる場所と、食べたいものを教えてください。{len(shops)}軒の中から、あなたに合う店を動画つきで出します。</p>
+<p class="note">選んだ内容は、どこにも送りません。出てくるのは、韓国の地図アプリと動画で確かめた店だけです。現地では確かめていないので、行く前に地図アプリで営業時間を確かめてください。</p>
 </div>
 </section>
 <section class="band">
@@ -1602,7 +1603,7 @@ try{{ var p=decodeURIComponent(location.hash.slice(1)).split('|'); if(p.length==
 render();
 }})();
 </script>"""
-    page("planner.html", f"食べたいものから、おすすめを出す｜{SITE}", "泊まる場所と食べたい料理を選ぶと、韓国レベルアップに載せている店の中から、近い順におすすめを出します。", body)
+    page("planner.html", f"韓国で、何食べる？ 泊まる場所と食べたいものから店を探す｜{SITE}", "泊まる場所と食べたい料理を選ぶと、韓国レベルアップに載せている店の中から、近い順におすすめを出します。", body)
 
 
 def build_esim():

@@ -63,8 +63,8 @@ document.head.appendChild(script);
 </div>
 <div class="pstep">
 <h2><span class="pnum">3</span>韓国は何回目ですか</h2>
-<p class="small">回数によって、先に出す店が変わります。はじめての人にはLv.1（駅から近くて入りやすい店）、2〜3回目の人にはLv.2、4回以上の人にはLv.3（路地の奥や、韓国語だけの店）を先に出します。合う店が少ないときは、ほかのレベルの店も出します。</p>
-<div class="chips" id="plv"><button type="button" class="pchip" data-lv="1">はじめて（Lv.1を先に）</button><button type="button" class="pchip on" data-lv="2">2〜3回目（Lv.2を先に）</button><button type="button" class="pchip" data-lv="3">4回以上（Lv.3を先に）</button></div>
+<p class="small">回数によって、先に出す店が変わります。3回目までの人には、Lv.1とLv.2（駅から近くて入りやすい店）を先に出します。4回以上の人には、Lv.3（路地の奥や、韓国語だけの店）を先に出します。合う店が少ないときは、ほかのレベルの店も出します。</p>
+<div class="chips" id="plv"><button type="button" class="pchip on" data-lv="2">はじめて〜3回目（入りやすい店を先に）</button><button type="button" class="pchip" data-lv="3">4回以上（Lv.3の店を先に）</button></div>
 </div>
 <div class="pstep">
 <h2><span class="pnum">4</span>時間</h2>
@@ -120,13 +120,13 @@ function render(){
   st.foods.forEach(function(slug){
     var f=F[slug],all=D.shops.filter(function(s){return s.f===slug});
     var c=all.map(function(s){return [s,rank(s)]}).filter(function(x){return x[1]&&(!st.time||x[0][st.time])});
-    var pref={1:[0,1,2],2:[1,0,2],3:[2,1,0]}[st.lv];
+    var pref=st.lv===3?[2,1,0]:[0,1,2];
     function sc(x){return pref[x[0].lv-1]+(x[1][0]===0?0:1.5)}
     c.sort(function(a,b){return sc(a)-sc(b)||a[1][1]-b[1][1]});
     var fit=c.filter(function(x){return x[0].lv<=st.lv}).length;
     h+='<div class="pgroup"><h3>'+esc(f.c)+'</h3>';
     if(c.length){ total+=Math.min(3,c.length); h+='<div class="pcards">'+c.slice(0,3).map(function(x){return card(x[0],x[1])}).join('')+'</div>'
-      +(fit<Math.min(3,c.length)?'<p class="note">回数に合うレベルの店が'+fit+'軒だけなので、上のレベルの店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }
+      +(fit<Math.min(3,c.length)?'<p class="note">入りやすい店（Lv.1・Lv.2）が'+fit+'軒だけなので、Lv.3の店も出しています。「少しむずかしい」の印が付いた店です。</p>':'')+'<p class="small">条件に合う店は'+c.length+'軒です。<a href="'+slug+'.html">'+esc(f.c)+'の特集で全部見る →</a></p>'; }
     else {
       var inPlace=all.filter(function(s){return rank(s)}).length,why;
       if(!inPlace){ var rs={};all.forEach(function(s){rs[RN[s.r]]=1}); why='この地域には、載せている店がありません。載せているのは '+esc(Object.keys(rs).join('、'))+' の店です。'; }
@@ -148,7 +148,7 @@ root.addEventListener('click',function(ev){
   else if(b.dataset.lv!==undefined) st.lv=+b.dataset.lv;
   render();
 });
-try{ var p=decodeURIComponent(location.hash.slice(1)).split('|'); if(p.length===4){ if(/^[ar]:[a-z0-9]+$/.test(p[0])&&(p[0].charAt(0)==='a'?AN[p[0].slice(2)]:RN[p[0].slice(2)])) st.stay=p[0]; st.foods=p[1].split(',').filter(function(x){return F[x]}).slice(0,5); if(p[2]==='m'||p[2]==='l') st.time=p[2]; if(/^[123]$/.test(p[3])) st.lv=+p[3]; } }catch(e){}
+try{ var p=decodeURIComponent(location.hash.slice(1)).split('|'); if(p.length===4){ if(/^[ar]:[a-z0-9]+$/.test(p[0])&&(p[0].charAt(0)==='a'?AN[p[0].slice(2)]:RN[p[0].slice(2)])) st.stay=p[0]; st.foods=p[1].split(',').filter(function(x){return F[x]}).slice(0,5); if(p[2]==='m'||p[2]==='l') st.time=p[2]; if(/^[123]$/.test(p[3])) st.lv=(+p[3]===3?3:2); } }catch(e){}
 render();
 })();
 </script>
